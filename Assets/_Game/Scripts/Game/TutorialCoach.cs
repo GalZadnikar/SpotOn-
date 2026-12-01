@@ -386,7 +386,15 @@ namespace ExpandPuzzle
             m_Top = Mathf.MoveTowards(m_Top, m_WantTop ? 1f : 0f, dt * 3.5f);
             float rootH = m_Root.rect.height;
             float top = Smooth(m_Top);
-            m_Panel.anchoredPosition = new Vector2(0f, Mathf.Lerp(250f, rootH - 560f - 270f, top));
+            // Landscape (web, tablets on their side): there is little height, so the king and his bubble
+            // shrink and sit over the booster bar (or just under the HUD) instead of over the board.
+            bool landscape = m_Root.rect.width > rootH * 1.15f;
+            float scale = landscape ? 0.72f : 1f;
+            m_Panel.localScale = new Vector3(scale, scale, 1f);
+            m_Panel.sizeDelta = new Vector2(m_Root.rect.width / scale - m_Root.rect.width, 560f);
+            float bottomY = landscape ? 4f : 250f;
+            float topY = landscape ? rootH - 420f * scale - 150f : rootH - 560f - 270f;
+            m_Panel.anchoredPosition = new Vector2(0f, Mathf.Lerp(bottomY, topY, top));
 
             // King: slides in from the left with an overshoot, bobs, squashes when talking, hops on a new line.
             m_LinePop = Mathf.MoveTowards(m_LinePop, 0f, dt * 2.5f);

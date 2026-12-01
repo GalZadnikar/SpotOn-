@@ -53,8 +53,9 @@ namespace ExpandPuzzle
         [Tooltip("When only one target is still open, it pulses.")]
         public bool hintLastTarget = true;
 
-        const string ProgressKey = "ExpandPuzzle.Level";
-        const string StarsKey = "ExpandPuzzle.Stars.";
+        // Separate keys per level set (mobile / web), see Levels.SaveKeyPrefix.
+        static string ProgressKey { get { return Levels.SaveKeyPrefix + "Level"; } }
+        static string StarsKey { get { return Levels.SaveKeyPrefix + "Stars."; } }
 
         /// <summary>Best star rating reached on a level so far (0 = never solved).</summary>
         public static int BestStars(int index)

@@ -1,0 +1,796 @@
+@@ ch=6 par=13 states=791 floor=35 pumps=2 score=3.66 walks=4 uses=forbidden,pump,trap
+=== par=13 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#########
+#.......#
+#......H#
+#TT*TTTT#
+#TTXTTTT<
+#.......#
+###^#####
+
+@@ ch=6 par=14 states=683 floor=36 pumps=3 score=3.87 walks=6 uses=forbidden,pump,trap
+=== par=14 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+###########
+#...*.....#
+#......H..<
+#.TTTXTTTT#
+#.........#
+####^##^###
+
+@@ ch=6 par=9 states=312 floor=32 pumps=3 score=3.27 walks=4 uses=forbidden,loose,pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses forbidden,loose,pump,trap
+###v#v####
+#.....X..#
+#HB..T*..#
+#.B..TT..#
+#.*..TT..#
+######^###
+
+@@ ch=6 par=7 states=63 floor=25 pumps=3 score=2.38 walks=2 uses=forbidden,pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+########
+####T..#
+#...T..#
+##..T..#
+#..#X*.#
+#..HT..#
+##^#^^##
+
+@@ ch=6 par=11 states=303 floor=31 pumps=3 score=3.36 walks=6 uses=forbidden,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#########
+#..#.T..#
+#.<#vT..#
+#.H..X.*#
+#..B.T..#
+#....T..#
+#####^###
+
+@@ ch=6 par=11 states=498 floor=30 pumps=2 score=3.35 walks=3 uses=forbidden,loose,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,loose,pump,trap
+##v#######
+#..TTTT<##
+#.*TTT...#
+#..TTXH..#
+#...B....#
+##########
+
+@@ ch=6 par=9 states=59 floor=33 pumps=4 score=2.47 walks=3 uses=pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses pump,trap
+###########
+#.....*.#H#
+#.^..T#...#
+#....TT*..<
+#....TT...<
+#####^#####
+
+@@ ch=6 par=8 states=116 floor=41 pumps=4 score=2.98 walks=3 uses=forbidden,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#########
+#.......#
+#.......<
+#......H#
+>.TTT*TX#
+>..*....#
+##......#
+##^######
+
+@@ ch=6 par=11 states=318 floor=24 pumps=3 score=3.38 walks=4 uses=forbidden,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+######v###
+>...X...H#
+#*.*.TTT.<
+#..TXTTT.#
+##########
+
+@@ ch=6 par=10 states=450 floor=30 pumps=2 score=3.26 walks=4 uses=forbidden,loose,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses forbidden,loose,pump,trap
+######v###
+##..*....#
+##TXB.H..#
+#.XT....B#
+#..T....B#
+##^#######
+
+@@ ch=6 par=15 states=652 floor=30 pumps=3 score=3.89 walks=7 uses=forbidden,pump,trap
+=== par=15 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+########
+#.**...#
+#......#
+#.....H#
+>T.TTTT<
+#TXTTTT#
+######^#
+
+@@ ch=6 par=9 states=322 floor=30 pumps=3 score=3.28 walks=3 uses=forbidden,pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+######v#
+#......#
+#..*.H.#
+#TTXTT.<
+#......#
+#......<
+########
+
+@@ ch=6 par=9 states=109 floor=28 pumps=3 score=2.82 walks=3 uses=colour,pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+########
+>TTTTT<#
+#.*.H.##
+#......#
+>......#
+#......#
+########
+---
+........
+0101101.
+....0...
+........
+0.......
+........
+........
+
+@@ ch=6 par=10 states=154 floor=28 pumps=4 score=2.98 walks=5 uses=pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses pump,trap
+##v#vv##
+#..TT..#
+#..*.#B#
+#.>TT..#
+#*.TT.H#
+#......#
+########
+
+@@ ch=6 par=12 states=181 floor=35 pumps=2 score=2.67 walks=6 uses=pump,trap
+=== par=12 rating= note=web gen, chapter 7 trap, uses pump,trap
+#########
+#TT.....#
+#..*.H..#
+#TT.....#
+>TT.....#
+#TT.....#
+#####^###
+
+@@ ch=6 par=8 states=82 floor=30 pumps=3 score=2.32 walks=3 uses=pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses pump,trap
+########
+#....T.#
+#....T.#
+#..H.T.#
+#....*.<
+#....T.#
+#^#^####
+
+@@ ch=6 par=9 states=443 floor=24 pumps=2 score=2.95 walks=2 uses=loose,pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+##########
+#TT*BTT..#
+>TTT.TT.B#
+#H..*....#
+###^######
+
+@@ ch=6 par=7 states=42 floor=24 pumps=2 score=2.00 walks=3 uses=colour,pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+#####v##
+#....T.#
+#....*.#
+#.H..T.#
+#....T.#
+####^###
+---
+.....1..
+.....1..
+........
+..0..1..
+.....0..
+....1...
+
+@@ ch=6 par=8 states=46 floor=19 pumps=2 score=1.81 walks=4 uses=pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses pump,trap
+#########
+#TT*....#
+#TTT..###
+>TTT.H..#
+##^######
+
+@@ ch=6 par=8 states=173 floor=28 pumps=2 score=2.44 walks=3 uses=loose,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+#v####v##
+#..TT...#
+#.BTT...#
+#H.T*B..#
+#..TT...#
+#########
+
+@@ ch=6 par=13 states=1144 floor=40 pumps=2 score=3.59 walks=7 uses=loose,pump,trap
+=== par=13 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+######v###
+#...TTT..#
+#H..TTT..#
+#..*TTT..#
+#BB.TTT..#
+#.....B..#
+#######^##
+
+@@ ch=6 par=12 states=519 floor=32 pumps=4 score=4.20 walks=5 uses=colour,forbidden,pump,trap
+=== par=12 rating= note=web gen, chapter 7 trap, uses colour,forbidden,pump,trap
+#v#v#######
+#.......H.<
+#.*XTT....<
+#.TTTTT.###
+#.......###
+###########
+---
+.1.1.......
+........0.0
+....00....0
+..11111....
+...........
+...........
+
+@@ ch=6 par=10 states=105 floor=21 pumps=2 score=2.56 walks=4 uses=forbidden,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+##v#####
+#...TT*#
+#..XT.T<
+#....H.#
+####...#
+########
+
+@@ ch=6 par=9 states=164 floor=20 pumps=3 score=3.01 walks=3 uses=colour,double,pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses colour,double,pump,trap
+#########
+#....TT##
+#.*..TT##
+####*.T.#
+###>.TTH#
+####^^###
+---
+.........
+.....11..
+.....11..
+......0..
+...1.010.
+....01...
+
+@@ ch=6 par=10 states=253 floor=32 pumps=3 score=3.22 walks=5 uses=forbidden,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+##########
+#TX......#
+#X*......#
+>TT.H....#
+#TT..*...#
+##^#^#####
+
+@@ ch=6 par=8 states=296 floor=40 pumps=3 score=2.94 walks=4 uses=loose,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+#######v##
+#........#
+#....T*..#
+#*...TT..#
+#.HB.TT..#
+#..B.TT..#
+#####^##^#
+---
+.......1..
+..........
+.....0....
+.....00...
+..01.01...
+...1.01...
+.....0..0.
+
+@@ ch=6 par=9 states=156 floor=30 pumps=3 score=2.69 walks=3 uses=pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses pump,trap
+###########
+>..T..TTT.#
+>....*....#
+###>......#
+####H.....#
+###########
+
+@@ ch=6 par=11 states=765 floor=28 pumps=4 score=4.04 walks=4 uses=forbidden,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#######v#
+#.......#
+>.TTXTT.#
+>.H...*.#
+#...*...#
+##^######
+
+@@ ch=6 par=15 states=756 floor=42 pumps=2 score=3.47 walks=7 uses=loose,pump,trap
+=== par=15 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+######v##
+#..B.TT*#
+#....TTT#
+#....TTT<
+#....TTT#
+#....TTT#
+#...HTTT#
+#########
+
+@@ ch=6 par=14 states=489 floor=33 pumps=2 score=3.47 walks=7 uses=forbidden,loose,pump,trap
+=== par=14 rating= note=web gen, chapter 7 trap, uses forbidden,loose,pump,trap
+######v####
+#...TT....#
+#..*TX#...#
+#...TTT.###
+#HBBTTT...#
+######^####
+
+@@ ch=6 par=8 states=111 floor=19 pumps=2 score=2.23 walks=2 uses=loose,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses loose,pump,trap
+####v####
+#H.TT..B#
+#.B*T.###
+#..TT...#
+#^#######
+
+@@ ch=6 par=7 states=137 floor=40 pumps=2 score=2.81 walks=2 uses=colour,forbidden,pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses colour,forbidden,pump,trap
+##########
+#........#
+#........#
+#....TTXH#
+#....T...<
+#....T..*#
+#####^####
+---
+..........
+..........
+..........
+.....00.0.
+.....0...2
+.....2....
+.....0....
+
+@@ ch=6 par=12 states=123 floor=26 pumps=3 score=2.97 walks=6 uses=forbidden,pump,trap
+=== par=12 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+######v##
+#.......#
+#...*...#
+#TTXTT<.<
+#.H...#.#
+#########
+
+@@ ch=6 par=11 states=81 floor=25 pumps=2 score=2.54 walks=5 uses=colour,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+###v#######
+>TTT.....*#
+#T*T..H..##
+#TTT.#....#
+###########
+---
+...1.......
+1011.......
+.1.1..0....
+.111.......
+...........
+
+@@ ch=6 par=13 states=102 floor=21 pumps=3 score=2.68 walks=6 uses=pump,trap
+=== par=13 rating= note=web gen, chapter 7 trap, uses pump,trap
+#v##v####
+#.......#
+#TTTTTTT#
+#...H.*T<
+#########
+
+@@ ch=6 par=8 states=59 floor=28 pumps=3 score=2.47 walks=4 uses=colour,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+#########
+#*.T.H..#
+#..T....#
+#..*....#
+#..T....#
+##^^#^###
+---
+.........
+...1.0...
+...1.....
+.........
+...0.....
+..01.1...
+
+@@ ch=6 par=11 states=126 floor=19 pumps=2 score=2.70 walks=5 uses=forbidden,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#########
+#H..v...#
+#..*....#
+#>TTXTT.#
+#########
+
+@@ ch=6 par=11 states=90 floor=39 pumps=2 score=2.29 walks=6 uses=pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses pump,trap
+#v#######
+#T......#
+#T......#
+#T*.....#
+#T......#
+#..^.*###
+#.....H.#
+#########
+
+@@ ch=6 par=7 states=38 floor=20 pumps=3 score=1.89 walks=2 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+##v###v##
+#...H..*#
+#....TTT#
+#.#..TTT<
+#########
+
+@@ ch=6 par=7 states=87 floor=21 pumps=4 score=2.53 walks=3 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+###v####
+#.T.v###
+#.*..B.#
+#.T....#
+#BT...H#
+##^^####
+########
+
+@@ ch=6 par=7 states=63 floor=32 pumps=2 score=1.89 walks=2 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+#########
+##T.....#
+#.*..#..#
+#.T.....#
+#*T.H.#.#
+>.T.....#
+####^####
+
+@@ ch=6 par=6 states=77 floor=27 pumps=3 score=2.15 walks=2 uses=double,pump,trap
+=== par=6 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+#vv#####
+#..T<###
+#..TH..#
+#..T..B#
+#*.T..B#
+#..T...#
+########
+
+@@ ch=6 par=10 states=70 floor=21 pumps=4 score=2.85 walks=5 uses=forbidden,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+####v####
+#.HX....<
+#..TT*TT<
+#.*.X...<
+#########
+
+@@ ch=6 par=8 states=100 floor=27 pumps=3 score=2.72 walks=4 uses=colour,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+#########
+#*T...*##
+>TT.....#
+#TT.H...#
+#TT.....#
+#^#^#####
+---
+.........
+..1......
+111......
+.11.0....
+.01......
+.1.1.....
+
+@@ ch=6 par=8 states=114 floor=21 pumps=3 score=2.48 walks=1 uses=double,pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+#########
+#.*T....#
+#..*...H#
+#TTT....<
+##^#^####
+
+@@ ch=6 par=12 states=168 floor=35 pumps=3 score=3.17 walks=4 uses=colour,pump,trap
+=== par=12 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+##########
+#......###
+#........<
+#TTTTTT*T<
+###...<..#
+#......H.#
+##########
+---
+..........
+..........
+.........1
+.111111.01
+......1...
+.......0..
+..........
+
+@@ ch=6 par=11 states=131 floor=42 pumps=3 score=2.96 walks=6 uses=forbidden,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+#vv########
+#.........#
+#....*....#
+###>TXTTT.#
+#.........#
+#......H..#
+###########
+
+@@ ch=6 par=8 states=47 floor=18 pumps=2 score=1.82 walks=4 uses=pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses pump,trap
+########
+#T*T...#
+>TTT...#
+#TTT.H.#
+#^######
+
+@@ ch=6 par=11 states=164 floor=40 pumps=2 score=2.88 walks=6 uses=colour,pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+##########
+#.TH....*#
+#.T......#
+#.T......#
+#.T*.....#
+#.T......#
+##^#^#####
+---
+..........
+..20......
+..2.......
+..0.......
+..2.......
+..0.......
+..2.0.....
+
+@@ ch=6 par=6 states=60 floor=20 pumps=3 score=2.03 walks=3 uses=pump,trap
+=== par=6 rating= note=web gen, chapter 7 trap, uses pump,trap
+###v######
+#......*T#
+###...HTT<
+###BB..TT#
+########^#
+
+@@ ch=6 par=7 states=37 floor=25 pumps=2 score=1.64 walks=3 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+######v##
+#..#...*#
+#...H..T#
+#.#....T#
+#.#....T#
+#######^#
+
+@@ ch=6 par=7 states=93 floor=31 pumps=3 score=2.32 walks=3 uses=double,pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+######v###
+#.*TTTTT.<
+#..#..H..<
+#......*.#
+#........#
+##########
+
+@@ ch=6 par=9 states=35 floor=22 pumps=3 score=1.98 walks=3 uses=pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses pump,trap
+##v##v##
+#H.*...#
+#...*.T#
+##....T#
+##....T#
+######^#
+
+@@ ch=6 par=7 states=75 floor=35 pumps=3 score=2.22 walks=3 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+###########
+#.......T.#
+#.......T.#
+#.......*.#
+>.#.H...T.<
+#####^#####
+
+@@ ch=6 par=6 states=47 floor=24 pumps=2 score=2.23 walks=2 uses=colour,forbidden,pump,trap
+=== par=6 rating= note=web gen, chapter 7 trap, uses colour,forbidden,pump,trap
+###v####
+#.HT...#
+#..X*..#
+#..T...<
+#..T...#
+########
+---
+...1....
+..00....
+........
+...1...0
+...1....
+........
+
+@@ ch=6 par=14 states=442 floor=30 pumps=3 score=3.66 walks=6 uses=forbidden,pump,trap
+=== par=14 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+###v####
+#...*..#
+#......#
+#TT.XTT<
+#.H....<
+#......#
+########
+
+@@ ch=6 par=10 states=110 floor=38 pumps=2 score=2.89 walks=5 uses=colour,forbidden,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses colour,forbidden,pump,trap
+#########
+#...v...#
+>...T...#
+#...X*..#
+#...T...#
+#...TH..#
+####T...#
+#########
+---
+.........
+....1....
+1...0....
+.........
+....1....
+....10...
+....1....
+.........
+
+@@ ch=6 par=10 states=189 floor=39 pumps=2 score=2.59 walks=4 uses=pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses pump,trap
+##########
+####.....#
+#........#
+#.H......#
+#........#
+###>TTTTT#
+####TT*TT#
+#####^####
+
+@@ ch=6 par=13 states=236 floor=18 pumps=2 score=3.39 walks=6 uses=colour,forbidden,pump,trap
+=== par=13 rating= note=web gen, chapter 7 trap, uses colour,forbidden,pump,trap
+########
+>TT.T.T#
+#.X...H#
+#*.*...#
+####^###
+---
+........
+212.2.2.
+......0.
+........
+....1...
+
+@@ ch=6 par=11 states=108 floor=28 pumps=2 score=2.38 walks=5 uses=pump,trap
+=== par=11 rating= note=web gen, chapter 7 trap, uses pump,trap
+#####v###
+#...*...#
+#.TT.TT*#
+#.H.....<
+#.......#
+#########
+
+@@ ch=6 par=6 states=74 floor=40 pumps=4 score=2.37 walks=2 uses=double,pump,trap
+=== par=6 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+#######v#
+#.....*.<
+#TTTTT..<
+#......H#
+#.<.....#
+#.......#
+#....#..#
+#########
+
+@@ ch=6 par=7 states=148 floor=30 pumps=3 score=2.84 walks=3 uses=colour,pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+##v#v#####
+#H......##
+>TTT..*.##
+#TT*.....#
+#TTT.....#
+##########
+---
+..1.0.....
+.0........
+0000......
+.10.......
+.100......
+..........
+
+@@ ch=6 par=14 states=295 floor=26 pumps=3 score=3.52 walks=6 uses=colour,pump,trap
+=== par=14 rating= note=web gen, chapter 7 trap, uses colour,pump,trap
+#########
+>.#*....#
+#TTTTTTT<
+#.......#
+#.H#....#
+#^#######
+---
+.........
+0........
+.11000001
+.........
+..0......
+.2.......
+
+@@ ch=6 par=8 states=123 floor=41 pumps=3 score=2.52 walks=2 uses=pump,trap
+=== par=8 rating= note=web gen, chapter 7 trap, uses pump,trap
+#########
+#...T...#
+#...T...#
+#...T...#
+#...*..<#
+#.H.T...#
+#...T...#
+###^^####
+
+@@ ch=6 par=10 states=124 floor=39 pumps=3 score=2.63 walks=5 uses=pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses pump,trap
+##########
+#.*....T##
+#......T.#
+#.....*..<
+#.H....T.#
+#......T.#
+#^##^#####
+
+@@ ch=6 par=14 states=3200 floor=24 pumps=2 score=4.67 walks=7 uses=colour,forbidden,loose,pump,trap
+=== par=14 rating= note=web gen, chapter 7 trap, uses colour,forbidden,loose,pump,trap
+#####v##
+#.B.BTT#
+#.B.BTT#
+#.H.*TX#
+#......#
+####^###
+---
+.....0..
+..0.010.
+..0.000.
+..0..0..
+........
+....1...
+
+@@ ch=6 par=7 states=32 floor=21 pumps=3 score=1.81 walks=3 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+########
+#..T.#.#
+#.#T...#
+#..*...#
+#H.T..^#
+###^^###
+
+@@ ch=6 par=9 states=120 floor=42 pumps=2 score=2.32 walks=4 uses=pump,trap
+=== par=9 rating= note=web gen, chapter 7 trap, uses pump,trap
+##########
+#........#
+#........#
+#......H.#
+#........#
+####T*TTT#
+####TTTTT<
+#######^##
+
+@@ ch=6 par=6 states=25 floor=17 pumps=3 score=1.62 walks=3 uses=double,pump,trap
+=== par=6 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+##########
+#...H.v###
+#..*.TT<##
+#..TTTT<##
+##########
+
+@@ ch=6 par=10 states=167 floor=27 pumps=3 score=2.78 walks=4 uses=double,pump,trap
+=== par=10 rating= note=web gen, chapter 7 trap, uses double,pump,trap
+#########
+#....*..#
+#T.TTT<.#
+#T.TTT..#
+#T*TTTH.#
+###^^####
+
+@@ ch=6 par=13 states=299 floor=30 pumps=4 score=3.68 walks=7 uses=forbidden,pump,trap
+=== par=13 rating= note=web gen, chapter 7 trap, uses forbidden,pump,trap
+###vv#v#
+#...TH.#
+#...T..#
+#*..X..#
+>..*T..#
+#...T..#
+########
+
+@@ ch=6 par=7 states=63 floor=30 pumps=3 score=2.13 walks=2 uses=pump,trap
+=== par=7 rating= note=web gen, chapter 7 trap, uses pump,trap
+##vv####
+#T.....#
+#T.....#
+#TH...*#
+#*.....#
+#T.....#
+##^#####
+

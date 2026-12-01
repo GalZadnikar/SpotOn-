@@ -41,6 +41,40 @@ namespace ExpandPuzzle
     {
         /// <summary>Name of the level file inside a Resources folder (without ".txt").</summary>
         public const string ResourceName = "Levels";
+        /// <summary>The web level set (wider, landscape boards, slower mechanic pacing).</summary>
+        public const string WebResourceName = "LevelsWeb";
+        /// <summary>Editor only: EditorPrefs key, 0 = follow the build target, 1 = mobile set, 2 = web set.</summary>
+        public const string EditorSetKey = "ExpandPuzzle.Editor.LevelSet";
+
+        /// <summary>
+        /// True when the web level set is in use: always in a web build; in the editor when the
+        /// build target is Web, unless Tools > Expand Puzzle > Level Set says otherwise.
+        /// </summary>
+        public static bool UseWebSet
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return true;
+#elif UNITY_EDITOR
+                int choice = UnityEditor.EditorPrefs.GetInt(EditorSetKey, 0);
+                if (choice == 1) return false;
+                if (choice == 2) return true;
+                return UnityEditor.EditorUserBuildSettings.activeBuildTarget == UnityEditor.BuildTarget.WebGL;
+#else
+                return false;
+#endif
+            }
+        }
+
+        /// <summary>Resource name of the level set in use.</summary>
+        public static string ActiveResourceName { get { return UseWebSet ? WebResourceName : ResourceName; } }
+
+        /// <summary>Project path of a level set file (editor tools).</summary>
+        public static string FilePath(bool web) { return "Assets/Resources/" + (web ? WebResourceName : ResourceName) + ".txt"; }
+
+        /// <summary>Prefix for saved progress, so the two sets keep separate stars and progress.</summary>
+        public static string SaveKeyPrefix { get { return UseWebSet ? "ExpandPuzzle.Web." : "ExpandPuzzle."; } }
         /// <summary>Editor only: PlayerPrefs key holding one level (as text) to play-test on the next start.</summary>
         public const string TestLevelKey = "ExpandPuzzle.TestLevel";
 
@@ -62,7 +96,7 @@ namespace ExpandPuzzle
         {
             s_Temporary = -1;
             s_List = null;
-            TextAsset asset = Resources.Load<TextAsset>(ResourceName);
+            TextAsset asset = Resources.Load<TextAsset>(ActiveResourceName);
             if (asset != null) s_List = LevelText.Parse(asset.text);
             if (s_List == null || s_List.Count == 0) s_List = new List<LevelDef>(BuiltIn);
         }

@@ -1,0 +1,538 @@
+@@ ch=5 par=6 states=562 floor=21 pumps=1 score=2.62 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+#####v###
+#...H.WT#
+#......T#
+#......T#
+#########
+
+@@ ch=5 par=12 states=2738 floor=21 pumps=2 score=4.21 walks=5 uses=forbidden,pump,wall
+=== par=12 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+###v######
+#...H....#
+#......W.#
+#TXTTT<###
+##########
+
+@@ ch=5 par=13 states=3618 floor=24 pumps=2 score=4.39 walks=4 uses=forbidden,pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+##########
+>TTTXTT..#
+#.H.W....#
+#........#
+#####^####
+
+@@ ch=5 par=7 states=1025 floor=24 pumps=1 score=3.28 walks=3 uses=colour,pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses colour,pump,wall
+########
+#T.....#
+#T.....#
+#T.H...#
+#TW....#
+###^####
+---
+........
+.1......
+.1......
+.1.0....
+.0......
+...1....
+
+@@ ch=5 par=12 states=1496 floor=21 pumps=2 score=3.92 walks=5 uses=forbidden,pump,wall
+=== par=12 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+>.HTTXTT#
+#......W#
+#.......#
+#######^#
+
+@@ ch=5 par=8 states=992 floor=24 pumps=2 score=3.27 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+>....WT#
+#.....T#
+#.....T#
+#.H...T#
+#####^##
+
+@@ ch=5 par=6 states=363 floor=21 pumps=1 score=2.41 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+##########
+#..TW.####
+#..T.H...#
+#..T.....#
+#####^####
+
+@@ ch=5 par=6 states=333 floor=18 pumps=2 score=2.91 walks=3 uses=colour,pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses colour,pump,wall
+######v#
+#....T.#
+#..W.T.#
+#...HT.#
+###^####
+---
+......0.
+.....1..
+.....1..
+....00..
+...1....
+
+@@ ch=5 par=6 states=1157 floor=28 pumps=2 score=3.20 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+#v#######
+#.......#
+#...WT..#
+#....T..#
+#...HT..#
+###^#####
+
+@@ ch=5 par=6 states=488 floor=24 pumps=2 score=3.09 walks=3 uses=colour,pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses colour,pump,wall
+##v#v###
+#..T...#
+#H.T...#
+#.WT...#
+#......#
+########
+---
+..1.0...
+...0....
+.0.1....
+...1....
+........
+........
+
+@@ ch=5 par=8 states=871 floor=23 pumps=2 score=3.21 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+##v#####
+#..TTTT#
+#..W...#
+#.#....<
+#....H.#
+########
+
+@@ ch=5 par=8 states=679 floor=18 pumps=2 score=3.09 walks=3 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+####v###
+#......#
+#HTTTTT#
+>..W...#
+########
+
+@@ ch=5 par=14 states=4057 floor=24 pumps=2 score=4.48 walks=6 uses=forbidden,pump,wall
+=== par=14 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+########
+#...H..<
+#TXTTT.#
+#.W....#
+#......#
+###^####
+
+@@ ch=5 par=8 states=603 floor=18 pumps=1 score=2.79 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+>..W...#
+#H.TTTT#
+#......#
+########
+
+@@ ch=5 par=11 states=6753 floor=24 pumps=2 score=4.60 walks=6 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#v######
+#...TTT#
+#...TTX#
+>.H....#
+#..W...#
+########
+
+@@ ch=5 par=13 states=884 floor=24 pumps=2 score=3.46 walks=6 uses=pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#..W.H.<
+#TTTTTT#
+#......#
+#......#
+##^#####
+
+@@ ch=5 par=9 states=1216 floor=24 pumps=2 score=3.43 walks=4 uses=pump,wall
+=== par=9 rating= note=web gen, chapter 6 wall, uses pump,wall
+##########
+#......W.<
+#.TTT...H#
+>........#
+##########
+
+@@ ch=5 par=6 states=714 floor=26 pumps=1 score=2.73 walks=2 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+##v######
+#T......#
+#TH.....#
+#T.#....#
+#TW#....#
+#########
+
+@@ ch=5 par=8 states=1039 floor=24 pumps=1 score=3.05 walks=3 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#......#
+#.TTTTT#
+#...W..#
+#....H.<
+########
+
+@@ ch=5 par=13 states=1671 floor=21 pumps=2 score=4.02 walks=5 uses=forbidden,pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+>TTTXTT.#
+#......W#
+#.H.....#
+######^##
+
+@@ ch=5 par=8 states=511 floor=23 pumps=2 score=2.96 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+###v####
+#.T....#
+#HT....#
+#.T.#..#
+#.TW...<
+########
+
+@@ ch=5 par=11 states=7063 floor=24 pumps=2 score=4.62 walks=6 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+######v#
+#TT..W.#
+#T.....<
+#XTXX.H#
+#......#
+########
+
+@@ ch=5 par=10 states=2718 floor=28 pumps=2 score=4.11 walks=5 uses=forbidden,pump,wall
+=== par=10 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+#......H#
+#..TTXX.#
+#..TT...#
+#..TTW..<
+######^##
+
+@@ ch=5 par=7 states=810 floor=27 pumps=1 score=2.87 walks=3 uses=pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses pump,wall
+#########
+#....T..#
+#...WT..#
+#..H.T#.#
+#....T..#
+###^#####
+
+@@ ch=5 par=8 states=1540 floor=28 pumps=1 score=3.24 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+#########
+>.......#
+#H......#
+#.W.....#
+#TTTT...#
+#########
+
+@@ ch=5 par=11 states=8814 floor=28 pumps=2 score=4.72 walks=6 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+###v#####
+>.......#
+#....W..#
+#XH.....#
+#T.TTT..#
+#########
+
+@@ ch=5 par=6 states=681 floor=24 pumps=2 score=2.95 walks=2 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+###v####
+#......#
+#.....H#
+#..W...<
+#..TTTT#
+########
+
+@@ ch=5 par=9 states=1156 floor=28 pumps=2 score=3.65 walks=4 uses=forbidden,pump,wall
+=== par=9 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#######v#
+#....T..#
+#....TXH#
+#....TX.<
+#....TW.#
+#########
+
+@@ ch=5 par=10 states=1346 floor=18 pumps=2 score=3.78 walks=2 uses=forbidden,pump,wall
+=== par=10 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+########
+#T.TXTT#
+>......#
+#H....W#
+#####^##
+
+@@ ch=5 par=6 states=565 floor=24 pumps=1 score=2.62 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+##########
+#.......T#
+#......WT#
+#....H..T#
+#######^##
+
+@@ ch=5 par=8 states=1017 floor=27 pumps=1 score=3.04 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+#v#######
+#.......#
+#H..T...#
+#..WT..##
+#...T...#
+#########
+
+@@ ch=5 par=13 states=8181 floor=24 pumps=2 score=4.77 walks=4 uses=forbidden,pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#######v##
+#.....W..#
+#......H.#
+#..TXTTTT<
+##########
+
+@@ ch=5 par=6 states=578 floor=26 pumps=1 score=2.63 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+#########
+#.....###
+#T......#
+#T......#
+#TW.H...#
+#^#######
+
+@@ ch=5 par=11 states=434 floor=24 pumps=2 score=3.04 walks=5 uses=pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#..W.H.<
+#TTTTTT#
+>......#
+#......#
+########
+
+@@ ch=5 par=8 states=740 floor=20 pumps=1 score=2.89 walks=1 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+#########
+#.......#
+#.#....H#
+#TTTW...<
+#########
+
+@@ ch=5 par=14 states=1363 floor=21 pumps=2 score=3.96 walks=6 uses=forbidden,pump,wall
+=== par=14 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+#...XTW.#
+#.H.TT..#
+>...T...#
+###^#####
+
+@@ ch=5 par=6 states=392 floor=17 pumps=1 score=2.45 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#...TTT#
+#.>.W..#
+#..H...#
+########
+
+@@ ch=5 par=16 states=20702 floor=28 pumps=2 score=5.33 walks=6 uses=forbidden,pump,wall
+=== par=16 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+#.TTTXTT<
+#.....W.#
+#.......#
+#..X...H#
+######^##
+
+@@ ch=5 par=7 states=429 floor=17 pumps=1 score=2.57 walks=3 uses=pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#....H.<
+##.W...#
+#..TTTT#
+########
+
+@@ ch=5 par=6 states=270 floor=24 pumps=2 score=2.51 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+####v#####
+#.H..T...<
+#....T...#
+#...WT...#
+##########
+
+@@ ch=5 par=7 states=512 floor=18 pumps=1 score=2.65 walks=3 uses=pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#..TTTT#
+#......#
+#..W.H.<
+########
+
+@@ ch=5 par=6 states=505 floor=22 pumps=2 score=2.81 walks=2 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+#########
+#.......#
+>......H#
+####..W.<
+####TTTT#
+#########
+
+@@ ch=5 par=8 states=667 floor=22 pumps=1 score=2.84 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+#####v##
+#.....##
+#..TW.##
+#..T.H.#
+#..T...#
+########
+
+@@ ch=5 par=13 states=2477 floor=24 pumps=2 score=4.21 walks=5 uses=forbidden,pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+##v#######
+#W......H#
+#........#
+#..TTTXT.<
+##########
+
+@@ ch=5 par=6 states=294 floor=18 pumps=2 score=2.55 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#.TW...#
+#.T....#
+>.T..H.#
+###^####
+
+@@ ch=5 par=7 states=799 floor=23 pumps=2 score=3.10 walks=3 uses=pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#......#
+>.#TTTT#
+#...W.H#
+#......<
+########
+
+@@ ch=5 par=6 states=177 floor=20 pumps=1 score=2.07 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+###v#####
+#..TW.H.#
+#..T..#.#
+#..T....#
+#########
+
+@@ ch=5 par=6 states=823 floor=24 pumps=2 score=3.04 walks=3 uses=pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses pump,wall
+###v####
+>...WT.#
+#..H.T.#
+#....T.#
+#......#
+########
+
+@@ ch=5 par=11 states=4047 floor=28 pumps=2 score=4.35 walks=3 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#########
+#.......#
+>TTTXT..#
+#H......#
+#.W.....#
+#####^###
+
+@@ ch=5 par=16 states=19200 floor=24 pumps=2 score=5.29 walks=7 uses=forbidden,pump,wall
+=== par=16 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+########
+#H.....#
+#......#
+>TX.TTT#
+#...W..#
+##^#####
+
+@@ ch=5 par=8 states=1058 floor=26 pumps=1 score=3.06 walks=4 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+###v#####
+#.......#
+###H..T.#
+#....WT.#
+#.....T.#
+#########
+
+@@ ch=5 par=11 states=2352 floor=22 pumps=2 score=4.09 walks=5 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+##########
+#...WTT<##
+#....TTH.#
+#....XT..#
+######^###
+
+@@ ch=5 par=7 states=811 floor=22 pumps=2 score=3.66 walks=3 uses=colour,forbidden,pump,wall
+=== par=7 rating= note=web gen, chapter 6 wall, uses colour,forbidden,pump,wall
+#########
+####..TT#
+####..TT<
+#.....XT#
+#..W.H..#
+#######^#
+---
+.........
+......22.
+......222
+.......0.
+.....0...
+.......2.
+
+@@ ch=5 par=11 states=1634 floor=18 pumps=2 score=3.92 walks=3 uses=forbidden,pump,wall
+=== par=11 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+########
+#.TXTTT<
+#..W..H#
+#......#
+####^###
+
+@@ ch=5 par=16 states=5692 floor=24 pumps=2 score=4.71 walks=8 uses=forbidden,pump,wall
+=== par=16 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+########
+#XTXTTT#
+#...W..<
+#......#
+#.....H#
+#^######
+
+@@ ch=5 par=6 states=362 floor=21 pumps=1 score=2.71 walks=3 uses=colour,pump,wall
+=== par=6 rating= note=web gen, chapter 6 wall, uses colour,pump,wall
+#######v#
+#...H.WT#
+#......T#
+#......T#
+#########
+---
+.......1.
+....0..0.
+.......1.
+.......1.
+.........
+
+@@ ch=5 par=18 states=13304 floor=24 pumps=2 score=5.18 walks=6 uses=forbidden,pump,wall
+=== par=18 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+######v###
+#.W......#
+#......H.#
+#TTTXT..T<
+##########
+
+@@ ch=5 par=8 states=1089 floor=24 pumps=1 score=3.08 walks=2 uses=pump,wall
+=== par=8 rating= note=web gen, chapter 6 wall, uses pump,wall
+########
+#......#
+#.....H#
+#..W...<
+#TTTTTT#
+########
+
+@@ ch=5 par=13 states=3166 floor=28 pumps=2 score=4.32 walks=7 uses=forbidden,pump,wall
+=== par=13 rating= note=web gen, chapter 6 wall, uses forbidden,pump,wall
+#######v#
+#.....TT#
+#......T<
+#W....T.#
+#..H..XT#
+#########
+

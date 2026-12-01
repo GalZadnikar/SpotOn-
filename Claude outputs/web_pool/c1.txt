@@ -1,0 +1,89 @@
+@@ ch=1 par=12 states=968 floor=76 pumps=3 score=3.96 uses=forbidden,pump
+=== par=12 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+##v##########
+#...........#
+>.H.........#
+#...........#
+#......X....#
+>......T....#
+#......T....#
+#......T.#..#
+#############
+
+@@ ch=1 par=9 states=93 floor=95 pumps=3 score=2.69 uses=forbidden,pump
+=== par=9 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+####v######v####
+##TT...........#
+#>TTX..........#
+#..............#
+#..............#
+#........#.....#
+#.H............#
+#..............#
+################
+
+@@ ch=1 par=15 states=511 floor=59 pumps=3 score=3.77 uses=forbidden,pump
+=== par=15 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+#############
+###.H......##
+##v.....#...#
+#.TTTTTTTT..#
+>.X.........#
+#..#........#
+#...........#
+######^######
+
+@@ ch=1 par=9 states=237 floor=54 pumps=3 score=3.14 uses=forbidden,pump
+=== par=9 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+#############
+#.T......#..<
+#.TX........#
+#HT.........#
+>...........#
+#...........#
+###^#########
+
+@@ ch=1 par=15 states=261 floor=34 pumps=3 score=3.45 uses=forbidden,pump
+=== par=15 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+############
+##....#....#
+#....H#.#..#
+>...XTTTTT<#
+#....TTTTT##
+##^#########
+
+@@ ch=1 par=10 states=267 floor=66 pumps=2 score=3.01 uses=forbidden,pump
+=== par=10 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+##v#########
+#.TT.......#
+#.TT#......#
+#.HX.......#
+#..........#
+>.....#....#
+#........###
+#..........#
+############
+
+@@ ch=1 par=15 states=221 floor=48 pumps=2 score=3.13 uses=forbidden,pump
+=== par=15 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+############
+#......#####
+#......##v##
+#....TTTTTT#
+#...HTTTTTT#
+#....X.....<
+#......#####
+############
+
+@@ ch=1 par=17 states=615 floor=70 pumps=3 score=3.92 uses=forbidden,pump
+=== par=17 rating= note=web gen, chapter 2 forbidden, uses forbidden,pump
+#############
+#.#.......<##
+#.#..#....#.#
+#.....H.....#
+>...........#
+#.......XTT.#
+#........TT.#
+#..........##
+#######^#####
+

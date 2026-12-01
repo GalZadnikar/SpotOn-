@@ -1,0 +1,810 @@
+@@ ch=4 par=23 states=3482 floor=55 pumps=3 score=4.91 uses=forbidden,loose,pump
+=== par=23 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+###########
+#TXTTT.<###
+#......#..#
+#.#...BB..<
+#.........#
+#H........#
+#.........#
+#......####
+#^#########
+
+@@ ch=4 par=6 states=68 floor=44 pumps=3 score=2.09 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+#v###########
+#....HB.TT#.#
+##....B.TT#.#
+#........T..#
+#...B.#..^###
+#.....#..####
+##^##########
+
+@@ ch=4 par=8 states=155 floor=66 pumps=3 score=2.63 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+#####v######
+#.....#..###
+#TTH.B#....<
+#TT.....BB.#
+#..........<
+#..........#
+#..........#
+#..........#
+############
+
+@@ ch=4 par=7 states=105 floor=83 pumps=2 score=2.14 uses=loose,pump
+=== par=7 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########v##
+#...........##
+#............#
+#BB..........#
+>TTTTT.......#
+#............#
+#.H..........#
+#............#
+##############
+
+@@ ch=4 par=8 states=223 floor=35 pumps=4 score=3.04 uses=double,loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+######vv####
+#........###
+#...TT.BBv##
+#...TT.....#
+#....TH...##
+########^###
+
+@@ ch=4 par=10 states=274 floor=52 pumps=4 score=3.25 uses=loose,pump
+=== par=10 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+>.......###
+#....H.B..#
+#......TTT<
+#......TTT#
+>.........#
+>.........#
+###########
+---
+...........
+0..........
+.....0.1...
+.......0000
+.......001.
+1..........
+0..........
+...........
+
+@@ ch=4 par=11 states=516 floor=49 pumps=3 score=3.36 uses=double,loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+#############
+#.B......####
+#H.....B..###
+#....TTB....#
+>.^..TTT....#
+>......T....#
+#############
+
+@@ ch=4 par=9 states=667 floor=68 pumps=2 score=3.39 uses=forbidden,loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+############
+#..........#
+#B.........#
+>..H...#...#
+#....B.....<
+##TXX......#
+#.TTT......#
+#..........#
+############
+
+@@ ch=4 par=9 states=99 floor=34 pumps=4 score=2.71 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+########vv#
+#...TB....#
+##..T....##
+#...T.....<
+#.H.......#
+######^####
+
+@@ ch=4 par=11 states=187 floor=51 pumps=2 score=2.64 uses=loose
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose
+###v########
+###........#
+###...BB...#
+#TTT.......#
+>..........#
+#........H.#
+##...#..####
+############
+
+@@ ch=4 par=9 states=200 floor=83 pumps=3 score=2.81 uses=loose
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose
+##############
+#........B...#
+#............#
+>.H..........#
+#.......BB...#
+#.......TTT..#
+#............#
+#...#........#
+###########^^#
+
+@@ ch=4 par=46 states=10362 floor=82 pumps=3 score=5.50 uses=forbidden,loose,pump
+=== par=46 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+################
+#...T.T........#
+#...TTT........#
+#...XT.H......B#
+#...X........>.#
+#........BB....#
+#......#.......#
+#####^^#########
+
+@@ ch=4 par=14 states=1486 floor=50 pumps=3 score=3.99 uses=loose,pump
+=== par=14 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+###>....B.#
+#...B...B.#
+#..H....TT#
+#.#.....TT#
+#.......TT#
+#.........#
+##^######^#
+
+@@ ch=4 par=12 states=1279 floor=75 pumps=3 score=4.14 uses=colour,loose,pump
+=== par=12 rating= note=web gen, chapter 5 loose, uses colour,loose,pump
+#############
+#......<..T.#
+#......#..T.#
+#.........T.#
+#.........T.#
+#...........#
+#...........#
+#......H.B..#
+##########^^#
+---
+.............
+.......1..1..
+..........2..
+..........0..
+..........0..
+.............
+.............
+.......0.0...
+..........12.
+
+@@ ch=4 par=13 states=1749 floor=76 pumps=2 score=3.79 uses=loose,pump
+=== par=13 rating= note=web gen, chapter 5 loose, uses loose,pump
+#####v#######
+#........T..#
+##..H....T..#
+#........T..#
+#........T..#
+#...B...BTT.#
+#........T..#
+#........T..#
+#####^#######
+
+@@ ch=4 par=13 states=850 floor=54 pumps=3 score=3.69 uses=double,loose,pump
+=== par=13 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+#############
+>.......TTT.#
+>.#.....T...#
+#.H...BBT...#
+#..........B#
+#...........#
+#^###########
+
+@@ ch=4 par=6 states=134 floor=81 pumps=3 score=2.67 uses=forbidden,loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+#######vv#####
+#.....H......#
+#.....XB.....#
+#.....TB.....#
+>....#T......#
+#.....T......#
+#.....T......#
+#.BB#.#......#
+##############
+
+@@ ch=4 par=11 states=946 floor=45 pumps=3 score=3.65 uses=loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose,pump
+#v##v#######
+#....B...T.#
+##>....TTTT#
+#....H.....#
+#..........#
+#.......####
+############
+
+@@ ch=4 par=11 states=198 floor=65 pumps=3 score=3.16 uses=forbidden,loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+################
+#...H..BTTTX.<##
+#............v##
+#..........B...#
+##.............#
+#..............#
+#######^########
+
+@@ ch=4 par=11 states=432 floor=45 pumps=2 score=3.04 uses=loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose,pump
+##########v##
+##>..H.B....#
+###.........#
+#.....TTTTT.#
+#........####
+#........####
+#############
+
+@@ ch=4 par=11 states=315 floor=83 pumps=3 score=3.13 uses=loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose,pump
+########v#######
+>..............#
+#.........T....#
+#........BT....#
+#.....H..#TT.BB#
+#..............#
+#..............#
+##############^#
+---
+........0.......
+1...............
+..........0.....
+.........10.....
+......0...01.11.
+................
+................
+..............0.
+
+@@ ch=4 par=9 states=375 floor=46 pumps=3 score=3.11 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+#.........#
+#..B......#
+#..B..TTTT#
+#.........#
+##.....<^^#
+##....H####
+###########
+
+@@ ch=4 par=9 states=148 floor=55 pumps=4 score=3.20 uses=colour,loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses colour,loose,pump
+#####v########
+#.T...#...#..#
+#.T..H....#..#
+#.T..........#
+#.T...#......#
+#.B...#......<
+#######^^#####
+---
+.....1........
+..0...........
+..1..0........
+..1...........
+..0...........
+..0..........2
+.......00.....
+
+@@ ch=4 par=8 states=223 floor=48 pumps=3 score=2.80 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+############
+#.B.....####
+#.B........#
+#.....B..TT#
+#........TT#
+#^.....H##^#
+##.#....####
+#######^####
+
+@@ ch=4 par=15 states=851 floor=45 pumps=3 score=3.76 uses=loose,pump
+=== par=15 rating= note=web gen, chapter 5 loose, uses loose,pump
+###############
+####TT.......H#
+####TT......B.#
+#...TT.>......#
+#.B.TT........#
+####^######^###
+
+@@ ch=4 par=6 states=93 floor=33 pumps=3 score=2.24 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+#......#..#
+>.....Tv..#
+#.#.B.TT..#
+#...BHTT..#
+###^#######
+---
+...........
+...........
+1.....00...
+....1.10...
+....1010...
+...0.......
+
+@@ ch=4 par=14 states=495 floor=69 pumps=3 score=3.47 uses=loose,pump
+=== par=14 rating= note=web gen, chapter 5 loose, uses loose,pump
+##############
+#......BT..H.#
+#.......TTTTT#
+>............#
+#.....#......#
+#.....#.B....#
+#.....#.B....<
+##^###########
+
+@@ ch=4 par=13 states=280 floor=47 pumps=3 score=3.16 uses=loose,pump
+=== par=13 rating= note=web gen, chapter 5 loose, uses loose,pump
+#######v#####
+#.#.......###
+#.#.....H.###
+#......#....#
+>.......B..##
+#TTTT.......#
+###########^#
+
+@@ ch=4 par=6 states=52 floor=75 pumps=2 score=1.73 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+###v###########
+#...........TT<
+#..B.........T#
+#..B......#..B#
+#..........#..#
+#...........H.#
+##............#
+###############
+
+@@ ch=4 par=11 states=186 floor=70 pumps=4 score=3.12 uses=loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose,pump
+#############
+##...#...H###
+#....#......#
+#...........#
+##....T.....#
+>...>.T.B...#
+#.....T.....#
+#.....T.....#
+#####^^######
+
+@@ ch=4 par=13 states=522 floor=57 pumps=3 score=3.45 uses=loose,pump
+=== par=13 rating= note=web gen, chapter 5 loose, uses loose,pump
+##########v##
+#...........#
+###...TT.B..#
+>....HT.....#
+#.....T.....#
+#..#..T..####
+#.....T..####
+########^####
+
+@@ ch=4 par=9 states=402 floor=83 pumps=3 score=3.14 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+################
+#.T............<
+#.T..B.........<
+#.T............#
+#.T............#
+#.T..H.........#
+##T............#
+#####^##########
+
+@@ ch=4 par=14 states=1153 floor=43 pumps=4 score=4.36 uses=forbidden,loose,pump
+=== par=14 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+###########
+#.......<.#
+#...H...<.#
+#.........#
+#.BTT..X.X#
+>..XT.....#
+##^########
+
+@@ ch=4 par=11 states=414 floor=61 pumps=3 score=3.26 uses=loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses loose,pump
+###v########
+###.....#..#
+###...H.#..#
+#..........#
+#......B...#
+#......B...#
+#......TT..<
+####...TT..#
+##########^#
+
+@@ ch=4 par=9 states=253 floor=74 pumps=3 score=3.22 uses=colour,loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses colour,loose,pump
+#########v###
+###.#.......#
+>...B..H....#
+#TT.B.......#
+#TTT........#
+#...........#
+#...........#
+#...........#
+###^#########
+---
+.........2...
+.............
+2...0..0.....
+.02.0........
+.002.........
+.............
+.............
+.............
+...1.........
+
+@@ ch=4 par=28 states=31593 floor=95 pumps=2 score=5.50 uses=colour,forbidden,loose,pump
+=== par=28 rating= note=web gen, chapter 5 loose, uses colour,forbidden,loose,pump
+###########v####
+#..........T...#
+###........TX..#
+#.........XTT..#
+#.....H...BBT..#
+#..........X...#
+#.......#....B.#
+#..............#
+##^#############
+---
+...........1....
+...........1....
+...........1....
+...........11...
+......0...111...
+................
+.............1..
+................
+..1.............
+
+@@ ch=4 par=8 states=190 floor=67 pumps=3 score=2.72 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+############
+#..........#
+>..........#
+#H.........#
+#..T.......#
+#..T.....#.#
+#..T^......#
+#.B.#......#
+###^########
+
+@@ ch=4 par=14 states=468 floor=47 pumps=2 score=3.45 uses=forbidden,loose,pump
+=== par=14 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+####v########
+#BB...X#.####
+#........<###
+#....X......#
+#.#.TTT.....#
+#....HT.....#
+#############
+
+@@ ch=4 par=8 states=260 floor=74 pumps=3 score=2.87 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+######v########
+#.............#
+#......T......#
+#.B....T......#
+#......T....###
+#....BBH#.....<
+#.......#.....<
+###############
+
+@@ ch=4 par=7 states=133 floor=39 pumps=4 score=2.73 uses=double,loose,pump
+=== par=7 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+#####v######
+#B.........<
+#.H.#......#
+>TTTTTTT...#
+>..........#
+############
+---
+.....1......
+.1.........1
+..0.........
+01000000....
+0...........
+............
+
+@@ ch=4 par=11 states=770 floor=66 pumps=3 score=3.80 uses=forbidden,loose,pump
+=== par=11 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+##v##v########
+#.....H.....##
+#......B..#..#
+#......B..XT.#
+#.........TT.#
+##....#...T.##
+#...........##
+######^#######
+
+@@ ch=4 par=6 states=55 floor=37 pumps=2 score=1.75 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+###v#########
+#...T.......#
+#..HT.......#
+###.T.....###
+#.BTT..#B.###
+###^#########
+
+@@ ch=4 par=9 states=265 floor=52 pumps=3 score=2.94 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+############
+#..........#
+#........TT#
+#.......TTT#
+#B.....B...<
+####...B..<#
+####.H....<#
+############
+
+@@ ch=4 par=7 states=161 floor=45 pumps=3 score=2.58 uses=loose,pump
+=== par=7 rating= note=web gen, chapter 5 loose, uses loose,pump
+#v##########
+#....#.....#
+#TTB.#.....#
+#TT.H....^##
+#TT........#
+#.BB.#.....#
+#^##########
+
+@@ ch=4 par=6 states=168 floor=71 pumps=2 score=2.28 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+##########v###
+#........H...#
+#........B...#
+#........BT..#
+#........TT..#
+>..#.....TT..#
+#............#
+##############
+
+@@ ch=4 par=9 states=232 floor=49 pumps=3 score=2.88 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+###B....B.<
+###....H..#
+#.........#
+#....TTTT.#
+#........^#
+#.........#
+#########^#
+
+@@ ch=4 par=23 states=12005 floor=72 pumps=2 score=5.26 uses=forbidden,loose,pump
+=== par=23 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+############v###
+#............###
+#...XXTTT.B...##
+#...TTTTT..H...#
+#.....X...B....#
+####...........#
+###>........####
+################
+
+@@ ch=4 par=8 states=621 floor=71 pumps=2 score=3.05 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+######v######
+#........####
+#........####
+#...........#
+#...BB......#
+#H..........#
+#.BB.TTT....#
+#....TTT....#
+##^##########
+
+@@ ch=4 par=12 states=340 floor=37 pumps=3 score=3.46 uses=forbidden,loose,pump
+=== par=12 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+##############
+####H.XT...###
+#v##..TT...###
+#.B...T......#
+#....BTT....##
+#######^##^###
+
+@@ ch=4 par=14 states=893 floor=54 pumps=3 score=3.75 uses=double,loose,pump
+=== par=14 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+##############
+#...TTTTT#...#
+#............#
+#....^.B.....<
+###.....H....<
+###..........#
+##############
+
+@@ ch=4 par=7 states=80 floor=39 pumps=3 score=2.25 uses=loose,pump
+=== par=7 rating= note=web gen, chapter 5 loose, uses loose,pump
+############
+#.#..T.H...#
+#....T.....#
+#....T.B...#
+#....T.....#
+####^^####^#
+
+@@ ch=4 par=8 states=99 floor=63 pumps=3 score=2.41 uses=loose
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose
+######v######
+#.T.......B##
+#.T.........#
+#.T.........#
+#...........<
+#B.H........#
+#B........###
+########^####
+---
+......1......
+..0.......0..
+..1..........
+..1..........
+............1
+.1.0.........
+.1...........
+........0....
+
+@@ ch=4 par=9 states=322 floor=75 pumps=3 score=3.03 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+###############
+#.....##......#
+#.....#..T....#
+#...H....T....#
+#....B...T....#
+#....B...TB...#
+#........T....#
+#######^^#^####
+
+@@ ch=4 par=9 states=182 floor=44 pumps=2 score=2.52 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+##########v#
+###........#
+###........#
+##...TT#...#
+#...BTTH...#
+#....TT....#
+###^########
+
+@@ ch=4 par=12 states=1520 floor=54 pumps=3 score=4.17 uses=forbidden,loose,pump
+=== par=12 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+#####v######
+####..H....#
+#....B.....#
+#.....B....#
+#..........#
+##XTT...#..#
+#>TT.......#
+####^#######
+
+@@ ch=4 par=8 states=104 floor=68 pumps=4 score=2.93 uses=forbidden,loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+########vv######
+#........TT....#
+#...^....T.....#
+#........XTBB..#
+#...B.....#....#
+#...B......H...#
+##^#############
+
+@@ ch=4 par=8 states=206 floor=60 pumps=3 score=2.76 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+###v########
+#TT.H...####
+#.T........#
+#B.........#
+#.........##
+>..........#
+####.......#
+####.......#
+######^#####
+
+@@ ch=4 par=9 states=317 floor=50 pumps=3 score=3.03 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+################
+###...TTT......#
+###...TTT......#
+#..............#
+#........H.BB^##
+#####^####^#####
+
+@@ ch=4 par=10 states=513 floor=39 pumps=2 score=3.07 uses=loose,pump
+=== par=10 rating= note=web gen, chapter 5 loose, uses loose,pump
+#############
+#..........H#
+#..>....TTT.<
+#.......B.###
+#.........###
+#############
+---
+.............
+...........0.
+...1....010.0
+........1....
+.............
+.............
+
+@@ ch=4 par=15 states=1015 floor=47 pumps=2 score=3.61 uses=loose,pump
+=== par=15 rating= note=web gen, chapter 5 loose, uses loose,pump
+#############
+#......TTT..#
+#.H....T....#
+>......T....#
+####.....B..#
+####.....B###
+########^####
+
+@@ ch=4 par=6 states=59 floor=38 pumps=3 score=2.03 uses=loose,pump
+=== par=6 rating= note=web gen, chapter 5 loose, uses loose,pump
+######v######
+##....T....##
+##..>.TB.H.##
+#.....T.....#
+##.........B#
+#######^#####
+
+@@ ch=4 par=8 states=183 floor=52 pumps=3 score=2.71 uses=loose,pump
+=== par=8 rating= note=web gen, chapter 5 loose, uses loose,pump
+###########
+#......>..<
+#......#..#
+#......H..#
+#.........#
+#...BBTTT.#
+#.....TTT.#
+#######^###
+
+@@ ch=4 par=10 states=170 floor=54 pumps=4 score=3.02 uses=double,loose,pump
+=== par=10 rating= note=web gen, chapter 5 loose, uses double,loose,pump
+##v######v#
+#.........#
+#.........#
+#..B...TT.#
+#.#....TT.#
+#......TT.#
+#..##..####
+#H..B..####
+#####^^####
+
+@@ ch=4 par=15 states=607 floor=64 pumps=2 score=3.36 uses=loose,pump
+=== par=15 rating= note=web gen, chapter 5 loose, uses loose,pump
+#v############
+#.TTTT....####
+>.TTTT.B..####
+#.TTTT...H...#
+#....#.....#.#
+#..........B.#
+#............#
+##############
+
+@@ ch=4 par=9 states=404 floor=75 pumps=4 score=3.38 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+######vv#######
+#...........v##
+#.........#...#
+#...B.........#
+#...B.........#
+#.....T...B..H#
+#.....TTTT....<
+###############
+
+@@ ch=4 par=25 states=43650 floor=67 pumps=3 score=5.50 uses=forbidden,loose,pump
+=== par=25 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+######v#######
+##>.......T..#
+#...#....TT..#
+#........XT..<
+#....B.H.TT..#
+#.....B..T...#
+###.......T..#
+##############
+
+@@ ch=4 par=9 states=264 floor=49 pumps=2 score=2.70 uses=loose,pump
+=== par=9 rating= note=web gen, chapter 5 loose, uses loose,pump
+#v##########
+#.....B.H..#
+#..........#
+#.........T#
+#....#BBTTT#
+#.........T#
+#########^##
+
+@@ ch=4 par=13 states=454 floor=30 pumps=2 score=3.40 uses=forbidden,loose,pump
+=== par=13 rating= note=web gen, chapter 5 loose, uses forbidden,loose,pump
+###########
+#..B....H.#
+#..TTTT.T.#
+##^>.X..B.#
+####......#
+###########
+

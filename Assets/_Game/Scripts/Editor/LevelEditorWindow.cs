@@ -12,7 +12,7 @@ namespace ExpandPuzzle.EditorTools
     /// </summary>
     public class LevelEditorWindow : EditorWindow
     {
-        const string LevelFile = "Assets/Resources/Levels.txt";
+        static string LevelFile { get { return Levels.FilePath(Levels.UseWebSet); } }
         const int SolveLimit = 40000;
         const float PanelWidth = 264f;      // left column
         const float PanelInner = 246f;      // what fits in it next to a vertical scrollbar
@@ -527,6 +527,25 @@ namespace ExpandPuzzle.EditorTools
 
         // ------------------------------------------------------------ GUI
 
+        static readonly string[] s_SetNames = { "Follow build target", "Mobile (Levels.txt)", "Web (LevelsWeb.txt)" };
+
+        /// <summary>Which level file the editor (and Play mode) works on: mobile or web set.</summary>
+        void DrawLevelSetBar()
+        {
+            EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+            GUILayout.Label("Level set: " + (Levels.UseWebSet ? "WEB" : "MOBILE") + "  (" + LevelFile + ")", EditorStyles.miniBoldLabel);
+            GUILayout.FlexibleSpace();
+            int was = EditorPrefs.GetInt(Levels.EditorSetKey, 0);
+            int now = EditorGUILayout.Popup(was, s_SetNames, EditorStyles.toolbarPopup, GUILayout.Width(170));
+            EditorGUILayout.EndHorizontal();
+            if (now == was) return;
+            if (m_Dirty && !EditorUtility.DisplayDialog("Switch level set", "This level set has unsaved changes. Switch anyway and lose them?", "Switch", "Cancel")) return;
+            EditorPrefs.SetInt(Levels.EditorSetKey, now);
+            if (!EditorApplication.isPlaying) Levels.Reload();
+            LoadFromFile();
+            GUIUtility.ExitGUI();
+        }
+
         void OnGUI()
         {
             if (m_Levels.Count == 0) LoadFromFile();
@@ -543,6 +562,7 @@ namespace ExpandPuzzle.EditorTools
                 e.Use();
             }
 
+            DrawLevelSetBar();
             DrawToolbar();
             if (m_NeedSolve && e.type == EventType.Layout) Solve();
 

@@ -1,0 +1,537 @@
+@@ ch=2 par=12 states=435 floor=66 pumps=3 score=3.33 uses=double,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,pump
+##############
+#............#
+#..........H.<
+#......TT....#
+#......TT....#
+####.........#
+####.........#
+########^^####
+
+@@ ch=2 par=14 states=286 floor=43 pumps=4 score=3.45 uses=double,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,pump
+#v##########
+#T......<###
+#T......<###
+#T..#....H.#
+#T.........#
+#T.........#
+#########^##
+
+@@ ch=2 par=6 states=105 floor=61 pumps=3 score=2.30 uses=double,pump
+=== par=6 rating= note=web gen, chapter 3 double, uses double,pump
+#############
+##v.........#
+#..H........#
+>...........#
+>TTTTT......#
+#.........#.#
+#.........###
+#############
+
+@@ ch=2 par=12 states=81 floor=54 pumps=3 score=2.53 uses=double,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,pump
+############
+#v##.......#
+#TTT.......#
+>T#..#.....#
+>.......H..#
+#....#.....#
+#..........#
+############
+
+@@ ch=2 par=14 states=243 floor=54 pumps=4 score=3.37 uses=double,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,pump
+#############
+#...TTTTTTTT<
+#...........<
+#.........>.#
+#.....H.....#
+#...........#
+######^######
+
+@@ ch=2 par=10 states=150 floor=87 pumps=3 score=2.72 uses=double,pump
+=== par=10 rating= note=web gen, chapter 3 double, uses double,pump
+######vv#######
+#.............#
+#.H..>...T....#
+#........T....#
+#........T....#
+##..#.........#
+#.............#
+##............#
+###############
+
+@@ ch=2 par=10 states=357 floor=56 pumps=4 score=3.38 uses=double,pump
+=== par=10 rating= note=web gen, chapter 3 double, uses double,pump
+############
+#..........#
+#....TT....#
+#H...TT....#
+>....TT....#
+#........###
+#........###
+###^^##^####
+
+@@ ch=2 par=10 states=223 floor=58 pumps=4 score=3.15 uses=double,pump
+=== par=10 rating= note=web gen, chapter 3 double, uses double,pump
+#####vv####
+#....TT...#
+#....TT.<.#
+#....TT...#
+#....#T.H.#
+#.#..#T<..#
+#....TT...#
+#.........#
+###########
+
+@@ ch=2 par=9 states=211 floor=92 pumps=3 score=3.08 uses=double,forbidden,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+################
+##...#....v...H#
+#....#..X......<
+#......TTTTTTTT<
+#..............#
+#..............#
+#...........#..#
+#...........#..#
+################
+
+@@ ch=2 par=16 states=373 floor=80 pumps=3 score=3.40 uses=double,pump
+=== par=16 rating= note=web gen, chapter 3 double, uses double,pump
+#########v####
+#............#
+###.H........#
+#............#
+#............<
+#.....TTTT...<
+##...........#
+##...........#
+##############
+
+@@ ch=2 par=11 states=511 floor=47 pumps=3 score=3.61 uses=double,forbidden,pump
+=== par=11 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+############
+####..TTT..#
+#.....TTT..#
+#.....TTT..#
+#......X...#
+>.H........#
+#####^^#####
+
+@@ ch=2 par=9 states=115 floor=74 pumps=3 score=2.54 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+###############
+#...#.........#
+#..##.........#
+>.TTTTTT......#
+>.v...........#
+#...H.........#
+#.............#
+###############
+
+@@ ch=2 par=9 states=372 floor=62 pumps=4 score=3.34 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+###############
+##..........###
+#.............#
+#...TTTTT.....#
+#H..TTTTT.....#
+>...TTTTT.....#
+##^^######^####
+
+@@ ch=2 par=9 states=144 floor=51 pumps=3 score=2.65 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+########vv###
+###....>TTTT#
+#.......TTT##
+#.......TTTT#
+#......HTTTT#
+#.......TTTT#
+#############
+
+@@ ch=2 par=6 states=61 floor=42 pumps=4 score=2.28 uses=double,pump
+=== par=6 rating= note=web gen, chapter 3 double, uses double,pump
+######vv###
+#.....TT..<
+#.....TT..#
+#.#...>TH.#
+#......#..#
+#.........#
+###########
+
+@@ ch=2 par=17 states=1277 floor=81 pumps=4 score=4.51 uses=double,forbidden,pump
+=== par=17 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+##############
+#............#
+#........TTT.#
+#.....H..TTT.#
+#........TTT.#
+#.........X..#
+#..>.........#
+##..<........#
+#####^^#######
+
+@@ ch=2 par=7 states=84 floor=57 pumps=3 score=2.27 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+############
+#..........#
+#.H........#
+#TTT.......#
+#..........#
+>..........#
+#^^#.......#
+############
+
+@@ ch=2 par=8 states=221 floor=42 pumps=3 score=2.80 uses=double,pump
+=== par=8 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+#..#......#
+#...TTTTTT#
+#...TTTTTT#
+#..#TTTTTT#
+#..>.H....#
+########^^#
+
+@@ ch=2 par=14 states=319 floor=65 pumps=4 score=3.50 uses=double,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,pump
+#############
+>.........H.#
+#....T......#
+#....T......#
+#....T......#
+#...#T......#
+#....T......<
+######^^#####
+
+@@ ch=2 par=9 states=358 floor=76 pumps=3 score=3.09 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+###########v#
+#...........#
+#.........H.<
+#...........<
+#...TTTTTTT.#
+#..#........#
+#...........#
+#...........#
+#############
+
+@@ ch=2 par=13 states=509 floor=65 pumps=3 score=3.44 uses=double,pump
+=== par=13 rating= note=web gen, chapter 3 double, uses double,pump
+#############
+#..TTT......#
+>.HTTT...#..#
+#..TTT......#
+#..TTT......#
+#..TTT......#
+#..TTT......#
+#####^^######
+
+@@ ch=2 par=15 states=709 floor=61 pumps=3 score=3.92 uses=double,forbidden,pump
+=== par=15 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+#############
+#..TTTTTTT..#
+#..TTTTTTT###
+#..TTTTTTT#.#
+#....X....H.#
+#...........<
+#.........###
+####^^#######
+
+@@ ch=2 par=8 states=162 floor=86 pumps=3 score=2.65 uses=double,pump
+=== par=8 rating= note=web gen, chapter 3 double, uses double,pump
+####vv#########
+#>...T........#
+##...T......###
+#.H..T........#
+#....T........#
+#....T........#
+#....T........#
+#....#........#
+###############
+
+@@ ch=2 par=12 states=201 floor=38 pumps=3 score=3.21 uses=double,forbidden,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+###########
+#..TTT...##
+#..TTTHX###
+##.TTTTT..<
+#..TTTTT..<
+#......##^#
+###########
+
+@@ ch=2 par=10 states=205 floor=48 pumps=3 score=2.87 uses=double,pump
+=== par=10 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+#.........#
+#...H.....#
+>TTTTTTTT.#
+>.........#
+###^......#
+####......#
+###########
+
+@@ ch=2 par=14 states=134 floor=35 pumps=3 score=2.85 uses=double,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,pump
+#####v######
+##.........#
+##H........<
+###.TTTTT..<
+#........#.#
+############
+
+@@ ch=2 par=11 states=340 floor=50 pumps=3 score=3.16 uses=double,pump
+=== par=11 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+####...TTT#
+##.....TTT#
+#......TTT#
+#......TTT#
+#.....HTTT#
+#......TTT<
+#####^^####
+
+@@ ch=2 par=7 states=67 floor=51 pumps=4 score=2.40 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+#####v#####
+#.........#
+#.........#
+#.........#
+#.........#
+#.....TTT.<
+####.H....<
+#########^#
+
+@@ ch=2 par=11 states=66 floor=39 pumps=4 score=2.62 uses=double,pump
+=== par=11 rating= note=web gen, chapter 3 double, uses double,pump
+###v########v#
+#>TTTTT......#
+#>...#.......#
+#.#...#....###
+#......H...###
+##############
+
+@@ ch=2 par=7 states=133 floor=55 pumps=4 score=2.73 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+###v#v##########
+>..............#
+>.H............#
+#TTTT....#.....#
+#TTTT..........#
+################
+
+@@ ch=2 par=14 states=972 floor=57 pumps=3 score=4.04 uses=double,forbidden,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+############
+#.......####
+#..........#
+>.......X..#
+>.H...TTTTT#
+#.....TTTTT#
+#....XTTTTT#
+##^#########
+
+@@ ch=2 par=12 states=902 floor=91 pumps=4 score=4.16 uses=double,forbidden,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,forbidden,pump
+####vv##########
+##....#........#
+##....#........#
+##>.HTTTTT.....#
+##..XTTTTT.....#
+#....TTTTT.....#
+#..............#
+#..............#
+###^############
+
+@@ ch=2 par=9 states=203 floor=59 pumps=3 score=2.82 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+#TTTT.....#
+#TTTT.....#
+#TTTTH..#.#
+#TTTT<....#
+#....<....#
+#..^......#
+#.........#
+###########
+
+@@ ch=2 par=12 states=163 floor=57 pumps=4 score=3.10 uses=double,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+###.....#.#
+#.........#
+#^#.#.....#
+#.........#
+#......TT.#
+#.H....TT.#
+#.........<
+######^^###
+
+@@ ch=2 par=8 states=141 floor=40 pumps=3 score=2.58 uses=double,pump
+=== par=8 rating= note=web gen, chapter 3 double, uses double,pump
+#######v###
+##>.TTTTTT#
+##>.H.....#
+#......#..#
+#.........#
+#.........#
+###########
+
+@@ ch=2 par=9 states=108 floor=27 pumps=3 score=2.51 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+#......####
+#..#...####
+###....H..<
+#.TTTTTTT.<
+######^####
+
+@@ ch=2 par=8 states=57 floor=30 pumps=3 score=2.15 uses=double,pump
+=== par=8 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+####..T...#
+####.#T...#
+#.H...T...#
+###...T...#
+###>..T####
+#####^^####
+
+@@ ch=2 par=7 states=90 floor=56 pumps=4 score=2.54 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+>.......###
+##..#...###
+#.........#
+#.....H...#
+#..T.<....#
+#..T......#
+#..T......#
+###^^######
+
+@@ ch=2 par=12 states=416 floor=82 pumps=3 score=3.30 uses=double,pump
+=== par=12 rating= note=web gen, chapter 3 double, uses double,pump
+################
+#.........T....#
+#.........T..H.<
+#.........T....#
+#.........T....#
+#.........T...##
+#.........T...##
+##########^^####
+
+@@ ch=2 par=9 states=201 floor=33 pumps=3 score=2.81 uses=double,pump
+=== par=9 rating= note=web gen, chapter 3 double, uses double,pump
+##########v##
+#####.......<
+####..#...H.<
+##.#TTTTT...#
+##.TTTTTT...#
+#############
+
+@@ ch=2 par=6 states=88 floor=55 pumps=3 score=2.22 uses=double,pump
+=== par=6 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+##....#.TT#
+#.......TT#
+#.......TT#
+#.......H.#
+#.........<
+#......^^##
+#......####
+###########
+
+@@ ch=2 par=7 states=197 floor=95 pumps=4 score=2.92 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+################
+#v.............#
+#.....#........#
+#..............#
+#..............#
+#..............#
+#.TT...H.......#
+#.TT....<......#
+####^^##########
+
+@@ ch=2 par=7 states=191 floor=41 pumps=4 score=2.90 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+###...T...<
+###...T...<
+#.....T..H#
+#.....T...<
+#.....T...#
+#########^#
+
+@@ ch=2 par=7 states=186 floor=76 pumps=3 score=2.65 uses=double,pump
+=== par=7 rating= note=web gen, chapter 3 double, uses double,pump
+###vv########
+>......#....#
+#H..TTT.....#
+#...TTT.....#
+#...........#
+#...........#
+#...........#
+#...........#
+#############
+
+@@ ch=2 par=11 states=317 floor=46 pumps=4 score=3.37 uses=double,pump
+=== par=11 rating= note=web gen, chapter 3 double, uses double,pump
+##############
+#............<
+###........H.<
+#...TTTTTTT..#
+#...TTTTTTT..<
+########^#####
+
+@@ ch=2 par=8 states=221 floor=54 pumps=4 score=3.04 uses=double,pump
+=== par=8 rating= note=web gen, chapter 3 double, uses double,pump
+#######v#####
+####........<
+####........<
+#.......T...#
+#.......T.H.#
+#.......T##^#
+#.......T####
+#############
+
+@@ ch=2 par=14 states=308 floor=79 pumps=4 score=3.48 uses=double,pump
+=== par=14 rating= note=web gen, chapter 3 double, uses double,pump
+#####v##########
+#...T..........#
+#...T....<.....#
+#...T..#.......#
+#...T.......#..#
+#...........H.##
+#.............##
+#######^^#######
+
+@@ ch=2 par=13 states=169 floor=43 pumps=3 score=2.92 uses=double,pump
+=== par=13 rating= note=web gen, chapter 3 double, uses double,pump
+##############
+#.TTTTTH.....#
+#>TTTTT#.....#
+#>TTTTT......#
+##..........##
+######^#######
+
+@@ ch=2 par=11 states=82 floor=40 pumps=4 score=2.73 uses=double,pump
+=== par=11 rating= note=web gen, chapter 3 double, uses double,pump
+###########
+##...H....#
+#v........#
+>TTTT...>.#
+>TT#T.....#
+#T#.T.....#
+###########
+
+@@ ch=2 par=10 states=100 floor=46 pumps=3 score=2.53 uses=double,pump
+=== par=10 rating= note=web gen, chapter 3 double, uses double,pump
+#############
+###......T###
+###......T###
+#......H.TT.#
+#........TT.#
+#......#.TT.<
+#########^^##
+

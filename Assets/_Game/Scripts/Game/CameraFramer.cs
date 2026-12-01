@@ -22,6 +22,15 @@ namespace ExpandPuzzle
         [Range(0f, 0.4f)] public float padTop = 0.14f;
         [Range(0f, 0.4f)] public float padBottom = 0.1f;
 
+        [Header("Landscape (web, tablets on their side)")]
+        [Tooltip("Used instead of the pads above when the screen is wider than tall: the HUD and booster bar take a bigger share of a short screen.")]
+        [Range(0f, 0.4f)] public float landscapePadSides = 0.1f;
+        [Range(0f, 0.4f)] public float landscapePadTop = 0.26f;
+        [Range(0f, 0.4f)] public float landscapePadBottom = 0.19f;
+
+        static bool Landscape { get { return Screen.width > Screen.height * 1.15f; } }
+        float PadSides { get { return Landscape ? Mathf.Max(padSides, landscapePadSides) : padSides; } }
+
         public float smoothTime = 0.35f;
 
         [Header("Mobile")]
@@ -85,7 +94,7 @@ namespace ExpandPuzzle
             Pads(out top, out bottom);
 
             // The view is not centred on the board when top and bottom padding differ.
-            float limitSide = tanH * (1f - 2f * padSides);
+            float limitSide = tanH * (1f - 2f * PadSides);
             float limitUp = tanV * (1f - 2f * top);
             float limitDown = tanV * (1f - 2f * bottom);
 
@@ -162,8 +171,8 @@ namespace ExpandPuzzle
         /// <summary>Top and bottom padding as fractions of the screen height, safe area included.</summary>
         void Pads(out float top, out float bottom)
         {
-            top = padTop;
-            bottom = padBottom;
+            top = Landscape ? Mathf.Max(padTop, landscapePadTop) : padTop;
+            bottom = Landscape ? Mathf.Max(padBottom, landscapePadBottom) : padBottom;
             if (!respectSafeArea || Screen.height <= 0) return;
             Rect safe = SafeAreaFitter.SafeRect;
             top += (Screen.height - safe.yMax) / Screen.height * 0.5f;
@@ -180,7 +189,7 @@ namespace ExpandPuzzle
             float aspect = cam != null ? cam.aspect : 0.5625f;
             float top, bottom;
             Pads(out top, out bottom);
-            float availW = aspect * (1f - 2f * padSides);
+            float availW = aspect * (1f - 2f * PadSides);
             float availH = 1f - top - bottom;
             float s = Mathf.Sin(pitch * Mathf.Deg2Rad);
             float h = footprint.y * s + 0.7f * Mathf.Cos(pitch * Mathf.Deg2Rad);

@@ -1,0 +1,2800 @@
+@@ ch=3 par=7 states=50 floor=23 pumps=2 score=2.08 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+>TTTTTT#
+#.H.#..#
+#......#
+#......#
+#####^##
+---
+........
+1011111.
+..0.....
+........
+........
+.....0..
+
+@@ ch=3 par=6 states=35 floor=22 pumps=2 score=1.84 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#..TT....#
+#.>TT...##
+#..TT.H..#
+###^######
+---
+..........
+...10.....
+..010.....
+...00.0...
+...1......
+
+@@ ch=3 par=7 states=78 floor=40 pumps=2 score=2.29 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#...T....#
+#...T....#
+#...T<...#
+#...T.#..#
+####T....#
+####T.H..#
+####^#####
+---
+..........
+....1.....
+....1.....
+....10....
+....1.....
+....1.....
+....0.0...
+....1.....
+
+@@ ch=3 par=6 states=42 floor=16 pumps=2 score=1.92 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v####
+#.TTH..#
+#.TT.#.#
+#.TT<..#
+########
+---
+...0....
+..100...
+..10....
+..001...
+........
+
+@@ ch=3 par=12 states=178 floor=24 pumps=3 score=3.20 walks=5 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+####vv####
+#..H.....#
+#........#
+#..TTTTTT<
+##########
+---
+....10....
+...0......
+..........
+...1111101
+..........
+
+@@ ch=3 par=8 states=73 floor=39 pumps=3 score=2.57 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#vv#######
+#...T....#
+#H..T....#
+#...T....#
+#...T#...#
+#...T....#
+######^###
+---
+.11.......
+....0.....
+.0..1.....
+....1.....
+....1.....
+....1.....
+......1...
+
+@@ ch=3 par=13 states=867 floor=40 pumps=3 score=4.00 walks=5 uses=colour,double,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+##vv######
+#........#
+>....H...#
+#TTTTTT..#
+#TTTTTT..#
+#TTTTTT..#
+##########
+---
+..00......
+..........
+1....0....
+.011111...
+.000111...
+.000111...
+..........
+
+@@ ch=3 par=6 states=26 floor=20 pumps=2 score=1.70 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#
+###...T#
+#...#.T#
+#...#HT#
+#.....T#
+###^####
+---
+......1.
+......0.
+......1.
+.....01.
+......1.
+...2....
+
+@@ ch=3 par=8 states=70 floor=35 pumps=4 score=2.79 walks=4 uses=colour,double,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+#v#######
+#....H..#
+>.......#
+>TTT....#
+#TTT....#
+>.......#
+#########
+---
+.0.......
+.....0...
+1........
+1011.....
+.011.....
+0........
+.........
+
+@@ ch=3 par=7 states=107 floor=26 pumps=4 score=2.92 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#vv#####
+#..T.###
+#H.T...#
+#..T.#.#
+#..Tv..#
+#..T...#
+##^#####
+---
+.21.....
+...0....
+.0.2....
+...2....
+...22...
+...2....
+..1.....
+
+@@ ch=3 par=7 states=42 floor=28 pumps=3 score=2.24 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v####
+###....#
+>.TTTTT<
+#......#
+#......#
+#.....H#
+########
+---
+...1....
+........
+0.111101
+........
+........
+......0.
+........
+
+@@ ch=3 par=14 states=3673 floor=40 pumps=4 score=4.96 walks=6 uses=colour,pump
+=== par=14 rating= note=web gen, chapter 4 colour, uses colour,pump
+########v#
+#TTTTTT..#
+#TTTTTT..<
+>........#
+>.H......#
+#........#
+##########
+---
+........1.
+.110111...
+.111111..1
+0.........
+1.0.......
+..........
+..........
+
+@@ ch=3 par=8 states=114 floor=42 pumps=2 score=2.54 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v##
+#.......#
+#.......#
+#.......#
+>.......#
+#.H.....#
+#TTTTT..#
+#########
+---
+......0..
+.........
+.........
+.........
+1........
+..0......
+.01111...
+.........
+
+@@ ch=3 par=9 states=89 floor=15 pumps=3 score=2.72 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+>TTTTTT#
+>......<
+###.H###
+####.###
+########
+---
+........
+0111110.
+1......1
+....0...
+........
+........
+
+@@ ch=3 par=6 states=43 floor=21 pumps=3 score=2.18 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+#....T.#
+#...HT##
+#....T##
+#...#T.#
+#####^^#
+---
+.....0..
+.....1..
+....01..
+.....1..
+.....0..
+.....10.
+
+@@ ch=3 par=10 states=102 floor=23 pumps=2 score=2.60 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#.H.......#
+##>.TTTT..#
+###.TTTT..#
+#########^#
+---
+...........
+..0........
+..1.0000...
+....0111...
+.........0.
+
+@@ ch=3 par=10 states=180 floor=28 pumps=3 score=3.11 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+##T....#
+>TTH...#
+#TT....#
+#TT#...#
+#TT....#
+#^######
+---
+.....1..
+..0.....
+1000....
+.00.....
+.00.....
+.01.....
+.0......
+
+@@ ch=3 par=6 states=39 floor=15 pumps=3 score=2.13 walks=1 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v####
+#H#....#
+>TTTTTT<
+###....#
+########
+---
+...1....
+.0......
+10111111
+........
+........
+
+@@ ch=3 par=6 states=44 floor=23 pumps=3 score=2.19 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v####
+#..T...#
+#H.T^..#
+>..T...#
+#..T...#
+########
+---
+...1....
+...0....
+.0.11...
+1..1....
+...1....
+........
+
+@@ ch=3 par=8 states=127 floor=27 pumps=4 score=3.07 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v######
+#..H####
+#......#
+>TTTTT.<
+#......<
+#......#
+########
+---
+.1......
+...0....
+........
+101111.1
+.......0
+........
+........
+
+@@ ch=3 par=8 states=128 floor=30 pumps=3 score=2.84 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+#T.....#
+#TH....#
+#T.....#
+#T.....#
+#T.....#
+#^^#####
+---
+.....0..
+.1......
+.10.....
+.1......
+.1......
+.0......
+.10.....
+
+@@ ch=3 par=6 states=30 floor=21 pumps=3 score=2.00 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v##v###
+#.T...##
+#.T....#
+#HT...##
+#.T...##
+#####^##
+---
+.1..1...
+..0.....
+..1.....
+.01.....
+..1.....
+.....1..
+
+@@ ch=3 par=14 states=444 floor=24 pumps=3 score=3.72 walks=6 uses=colour,double,pump
+=== par=14 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+##########
+#........#
+#TTT.....<
+#TTTH....#
+#####^#^##
+---
+..........
+..........
+.011.....0
+.0000.....
+.....1.1..
+
+@@ ch=3 par=8 states=170 floor=30 pumps=3 score=2.97 walks=4 uses=colour,double,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+##v#####
+#H.....#
+#.TTT..#
+>.TTT..#
+>.TTT..#
+#.TTT..#
+########
+---
+..1.....
+.0......
+..011...
+1.111...
+1.111...
+..111...
+........
+
+@@ ch=3 par=9 states=181 floor=42 pumps=3 score=3.06 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v#######
+#...T...#
+#...T...#
+#...T...#
+#...T...#
+#...T...#
+#.H.T...<
+#^#######
+---
+.0.......
+....1....
+....1....
+....1....
+....1....
+....1....
+..0.0...1
+.1.......
+
+@@ ch=3 par=8 states=59 floor=27 pumps=3 score=2.47 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v######
+#...T..#
+#.<.T..#
+#...T..#
+#...TH.#
+#...T###
+###^####
+---
+.1......
+....1...
+..1.1...
+....1...
+....10..
+....0...
+...1....
+
+@@ ch=3 par=6 states=74 floor=25 pumps=4 score=2.67 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####vv##
+#...T..##
+#...TH.##
+#...T...#
+###^T...#
+####T.###
+####^####
+---
+.....21..
+....0....
+....20...
+....2....
+...12....
+....2....
+....2....
+
+@@ ch=3 par=6 states=50 floor=36 pumps=3 score=2.25 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v#####
+#....T....<
+#....T.H..<
+#....T....#
+#....T....#
+###########
+---
+.....1.....
+.....0....0
+.....1.0..0
+.....1.....
+.....1.....
+...........
+
+@@ ch=3 par=7 states=203 floor=38 pumps=3 score=2.99 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+###.....#
+#.......#
+#.TTTTTT<
+###...H.<
+#.......<
+#.......#
+#########
+---
+.........
+.........
+.........
+..0001100
+......0.1
+........1
+.........
+.........
+
+@@ ch=3 par=12 states=357 floor=27 pumps=2 score=3.29 walks=6 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v######
+#.H.......#
+>.TTTTT...#
+#.TTTTT...#
+###########
+---
+....0......
+..0........
+1.01111....
+..01111....
+...........
+
+@@ ch=3 par=6 states=59 floor=28 pumps=4 score=2.57 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##vvv####
+#...T...#
+#...T...#
+#...TH..#
+#...T...#
+#####^###
+---
+..001....
+....0....
+....1....
+....10...
+....1....
+.....0...
+
+@@ ch=3 par=6 states=50 floor=21 pumps=3 score=2.25 walks=3 uses=colour,double,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+########
+#....###
+#HTTT#.#
+#.TTT..#
+>.TTT..#
+###^^###
+---
+........
+........
+.0000...
+..111...
+0.000...
+...10...
+
+@@ ch=3 par=7 states=49 floor=18 pumps=2 score=2.07 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#
+>TTTTTT#
+#......#
+#H.....#
+########
+---
+......0.
+1011111.
+........
+.0......
+........
+
+@@ ch=3 par=8 states=251 floor=30 pumps=2 score=2.92 walks=1 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v###
+#....H.<
+#......#
+#......#
+#.TTT..#
+#......#
+########
+---
+....0...
+.....0.1
+........
+........
+..110...
+........
+........
+
+@@ ch=3 par=7 states=52 floor=30 pumps=3 score=2.34 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v###
+#...T..#
+#...T.H#
+#...T..#
+#...T..#
+>...T..<
+########
+---
+....1...
+....0...
+....1.0.
+....1...
+....1...
+0...1..0
+........
+
+@@ ch=3 par=7 states=75 floor=26 pumps=3 score=2.52 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#.....##
+#...TT##
+#..>TT.#
+#...TTH#
+#.#.TT.#
+#####^^#
+---
+........
+........
+....11..
+...111..
+....110.
+....01..
+.....11.
+
+@@ ch=3 par=12 states=130 floor=24 pumps=2 score=2.81 walks=5 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#######
+#....HTTT#
+#.....TTT<
+#........#
+##########
+---
+..1.......
+.....0110.
+......1111
+..........
+..........
+
+@@ ch=3 par=11 states=338 floor=38 pumps=3 score=3.46 walks=5 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v#####
+#....####
+#.......#
+#..#....#
+#.HTTTTT#
+>..TTTTT#
+#..TTTTT#
+#^#######
+---
+...1.....
+.........
+.........
+.........
+..011111.
+1..11111.
+...01111.
+.1.......
+
+@@ ch=3 par=8 states=139 floor=42 pumps=3 score=2.88 walks=3 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#vv###v##
+#T......#
+#T......#
+#TH.....#
+#T......#
+#T......#
+#T......#
+#########
+---
+.10...0..
+.0.......
+.0.......
+.00......
+.0.......
+.1.......
+.1.......
+.........
+
+@@ ch=3 par=9 states=191 floor=29 pumps=3 score=3.09 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#......#
+#>.....#
+>......#
+#.H....#
+>TTTTTT#
+########
+---
+........
+........
+.1......
+1.......
+..0.....
+0011100.
+........
+
+@@ ch=3 par=11 states=449 floor=31 pumps=3 score=3.60 walks=6 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+###..H..<
+#....TTT<
+#....TTT#
+#....TTT#
+####.TTT#
+####.##^#
+#########
+---
+.........
+.....0..1
+.....0000
+.....000.
+.....000.
+.....110.
+.......0.
+.........
+
+@@ ch=3 par=7 states=100 floor=20 pumps=4 score=2.89 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v######
+#...TTT.#
+#.>.TTT.#
+#..HTTT.#
+######^^#
+---
+..1......
+....111..
+..1.111..
+...0011..
+......10.
+
+@@ ch=3 par=8 states=101 floor=26 pumps=3 score=2.72 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+#..T.#.#
+#..TH#.#
+#.#T...#
+##.T...#
+#..T...#
+###^^###
+---
+..0.....
+...1....
+...10...
+...1....
+...1....
+...0....
+...10...
+
+@@ ch=3 par=6 states=72 floor=24 pumps=2 score=2.18 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#...T..#
+>...T..#
+#.H.T..#
+#...T..#
+###^####
+---
+........
+....1...
+1...1...
+..0.1...
+....0...
+...1....
+
+@@ ch=3 par=6 states=57 floor=20 pumps=3 score=2.31 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+##>TTTT#
+#v>..H.#
+#......#
+#......#
+########
+---
+........
+..00110.
+.01..0..
+........
+........
+........
+
+@@ ch=3 par=10 states=136 floor=30 pumps=3 score=2.98 walks=5 uses=colour,double,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+#####v##
+#H.....<
+#......#
+#...TTT<
+#...TTT#
+#...TTT#
+########
+---
+.....0..
+.0.....1
+........
+....1101
+....110.
+....110.
+........
+
+@@ ch=3 par=6 states=40 floor=36 pumps=2 score=1.90 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########v#
+#....>..T#
+#...##.HT#
+#.......T#
+#.......T#
+#.....#.T#
+##########
+---
+........1.
+.....0..0.
+.......01.
+........1.
+........1.
+........1.
+..........
+
+@@ ch=3 par=7 states=94 floor=34 pumps=3 score=2.62 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v###
+#.....T.#
+#.....T.#
+#....HT.#
+>..>..T.#
+#.....T.#
+#########
+---
+.....2...
+......0..
+......2..
+.....02..
+0..2..2..
+......2..
+.........
+
+@@ ch=3 par=10 states=649 floor=38 pumps=2 score=3.48 walks=1 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v####
+>.H.....#
+#.......#
+#...TTTT#
+#...TTTT#
+#.....###
+#.....###
+#########
+---
+....0....
+1.0......
+.........
+....0111.
+....0000.
+.........
+.........
+.........
+
+@@ ch=3 par=13 states=159 floor=29 pumps=2 score=2.95 walks=7 uses=colour,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#H..T..#
+#..#T..#
+#...T..#
+#...T..#
+>...T..#
+######^#
+---
+........
+.0..1...
+....1...
+....1...
+....1...
+0...0...
+......1.
+
+@@ ch=3 par=6 states=50 floor=27 pumps=3 score=2.25 walks=3 uses=colour,double,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+###v#######
+#TTTH.....#
+>TTT......#
+>TTT......#
+###########
+---
+...1.......
+.0000......
+0100.......
+0100.......
+...........
+
+@@ ch=3 par=8 states=247 floor=29 pumps=4 score=3.39 walks=1 uses=colour,double,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+###v####
+#.T....#
+#.T....#
+#.T....#
+#.....H#
+##.....<
+###^^###
+---
+...1....
+..0.....
+..1.....
+..1.....
+......0.
+.......1
+...00...
+
+@@ ch=3 par=9 states=108 floor=33 pumps=2 score=2.57 walks=3 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......#
+#.......<
+>TTTTTTT#
+##.H....#
+##......#
+#########
+---
+.........
+.........
+........0
+10111111.
+...0.....
+.........
+.........
+
+@@ ch=3 par=6 states=51 floor=28 pumps=3 score=2.26 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v##v##v##
+#.....T..#
+###.H.T..#
+#.....T.##
+#.....T.##
+##########
+---
+.1..1..1..
+......0...
+....0.1...
+......1...
+......1...
+..........
+
+@@ ch=3 par=15 states=309 floor=33 pumps=2 score=3.34 walks=8 uses=colour,pump
+=== par=15 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#.........#
+#.......H.#
+###.......<
+#>TTTTTTTT#
+###########
+---
+...........
+...........
+........0..
+..........0
+.101111111.
+...........
+
+@@ ch=3 par=13 states=1331 floor=39 pumps=3 score=4.20 walks=5 uses=colour,double,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+#########
+#....v###
+#...H...#
+#.......#
+#TT.....<
+#TT.....<
+#TT.....#
+#########
+---
+.........
+.....1...
+....0....
+.........
+.10.....1
+.11.....0
+.11......
+.........
+
+@@ ch=3 par=6 states=32 floor=16 pumps=3 score=2.03 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+#......#
+##v.H..<
+#..TTTT#
+########
+---
+..0.....
+........
+..0.0..1
+...1110.
+........
+
+@@ ch=3 par=6 states=27 floor=21 pumps=3 score=1.95 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+####.#.T#
+###..#HT#
+#......T#
+#......T#
+###^^##^#
+---
+.........
+.......1.
+......01.
+.......1.
+.......0.
+...01..1.
+
+@@ ch=3 par=6 states=33 floor=35 pumps=3 score=2.05 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########v#
+#.....H..T#
+#........T#
+#.......vT#
+#........T#
+#########^#
+---
+.........1.
+......0..0.
+.........1.
+........01.
+.........1.
+.........1.
+
+@@ ch=3 par=6 states=50 floor=23 pumps=4 score=2.49 walks=3 uses=colour,double,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+########
+#.....T<
+#.....T#
+#..#..T#
+#..H..T<
+#####^^#
+---
+........
+......11
+......1.
+......1.
+...0..00
+.....11.
+
+@@ ch=3 par=9 states=436 floor=30 pumps=4 score=3.72 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#......#
+#......#
+>TTTTTT#
+#...H..#
+#......<
+###^^###
+---
+........
+........
+........
+1011111.
+....0...
+.......0
+...10...
+
+@@ ch=3 par=8 states=50 floor=28 pumps=3 score=2.39 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#
+#.#...T#
+#...H.T#
+#....#T#
+#.....T#
+#.....T#
+#####^^#
+---
+......1.
+......1.
+....0.0.
+......1.
+......1.
+......1.
+.....11.
+
+@@ ch=3 par=7 states=89 floor=27 pumps=3 score=2.60 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#..TTTTT<
+#.......<
+#....#H.<
+#.......#
+#########
+---
+.........
+...111100
+........1
+......0.1
+.........
+.........
+
+@@ ch=3 par=6 states=49 floor=30 pumps=3 score=2.24 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v######
+#......#
+>TTTT..#
+#..H...#
+#......<
+#......#
+########
+---
+.1......
+........
+10111...
+...0....
+.......0
+........
+........
+
+@@ ch=3 par=8 states=40 floor=32 pumps=2 score=2.04 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......#
+#.#.^...#
+#.......#
+#...H..##
+#..TTTTT<
+#########
+---
+.........
+.........
+....0....
+.........
+....0....
+...111101
+.........
+
+@@ ch=3 par=10 states=690 floor=42 pumps=3 score=3.75 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......#
+#TTTTTT.#
+#.....H.<
+#.......<
+#.......#
+#.......#
+###^#####
+---
+.........
+.........
+.222000..
+......0.0
+........2
+.........
+.........
+...1.....
+
+@@ ch=3 par=6 states=77 floor=28 pumps=4 score=2.69 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v##
+#....TTH#
+#....TT.#
+#.......<
+#.......<
+####^####
+---
+......1..
+.....100.
+.....11..
+........1
+........1
+....0....
+
+@@ ch=3 par=9 states=236 floor=35 pumps=3 score=3.19 walks=3 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v#######
+#.TTT...#
+>.TTT...#
+#HTTT...#
+#.TTT...#
+#.TTT...#
+#####^###
+---
+.1.......
+..011....
+1.111....
+.0111....
+..111....
+..111....
+.....1...
+
+@@ ch=3 par=12 states=700 floor=42 pumps=3 score=4.10 walks=4 uses=colour,forbidden,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,forbidden,pump
+#######v#
+#..TT...#
+#...T...<
+#..T...H#
+#...T..X#
+#..TT...#
+#..TT...#
+#####^###
+---
+.......0.
+...22....
+....0...0
+...0...0.
+....0....
+...00....
+...00....
+.....2...
+
+@@ ch=3 par=7 states=77 floor=24 pumps=4 score=2.77 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+>....H.<
+#......<
+#.TTTTT#
+#......#
+#####^##
+---
+........
+0....0.1
+.......1
+..11110.
+........
+.....0..
+
+@@ ch=3 par=10 states=171 floor=30 pumps=3 score=3.09 walks=3 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#######
+>TTTTTTTT#
+#........#
+#...##...#
+#H.......<
+##########
+---
+..2.......
+202222222.
+..........
+..........
+.0.......0
+..........
+
+@@ ch=3 par=6 states=51 floor=21 pumps=3 score=2.26 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+#.....T#
+#...H.T#
+>.#>..T#
+#..#..T#
+########
+---
+.....1..
+......0.
+....0.1.
+1..1..1.
+......1.
+........
+
+@@ ch=3 par=6 states=60 floor=24 pumps=3 score=2.33 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#TTTTT.<
+>......#
+#H.....<
+#......#
+########
+---
+........
+.01111.2
+1.......
+.0.....1
+........
+........
+
+@@ ch=3 par=13 states=414 floor=24 pumps=3 score=3.64 walks=6 uses=colour,double,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+##########
+#........<
+#.TTTH...#
+#.TTT....#
+#######^^#
+---
+..........
+.........0
+..1110....
+..000.....
+.......10.
+
+@@ ch=3 par=6 states=85 floor=32 pumps=4 score=2.74 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########v##
+#........##
+#.#......##
+#TTTTH....#
+#.....<...#
+#######^^##
+---
+........0..
+...........
+...........
+.11100.....
+......1....
+.......01..
+
+@@ ch=3 par=10 states=459 floor=32 pumps=3 score=3.56 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#......####
+#.........#
+#.TTTTTT..#
+#>TTTTTTH.<
+######^####
+---
+...........
+...........
+...........
+..111111...
+.10000010.0
+......1....
+
+@@ ch=3 par=11 states=152 floor=29 pumps=3 score=3.08 walks=6 uses=colour,double,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+##########
+#....#TT.#
+#H...#TT##
+#....TTTT#
+>....TTTT#
+#######^^#
+---
+..........
+......11..
+.0....11..
+.....1111.
+0....0000.
+.......11.
+
+@@ ch=3 par=7 states=167 floor=18 pumps=4 score=3.14 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v###
+>......#
+#....H.<
+#TTTT..<
+########
+---
+....1...
+0.......
+.....0.0
+.2220..2
+........
+
+@@ ch=3 par=6 states=48 floor=24 pumps=2 score=1.99 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+>TTTT..#
+#......#
+#.H....#
+#......#
+###^####
+---
+........
+20222...
+........
+..0.....
+........
+...0....
+
+@@ ch=3 par=6 states=64 floor=22 pumps=3 score=2.36 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v######
+#..HT####
+#...T####
+>...T...#
+#...T...#
+###^#####
+---
+..1......
+...00....
+....1....
+0...1....
+....1....
+...0.....
+
+@@ ch=3 par=6 states=40 floor=15 pumps=2 score=1.90 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v#######
+#TTTT####
+#.H..<###
+#.......#
+#########
+---
+.0.......
+.1110....
+..0..1...
+.........
+.........
+
+@@ ch=3 par=10 states=193 floor=35 pumps=2 score=2.90 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......#
+#.......#
+>.....H.<
+#.......#
+#.TTTTTT#
+#########
+---
+.........
+.........
+.........
+0.....0.1
+.........
+..111100.
+.........
+
+@@ ch=3 par=7 states=192 floor=35 pumps=4 score=3.20 walks=2 uses=colour,double,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+###########
+#....TTT.##
+#....TTT..<
+#....TTTH.#
+#.........<
+########^^#
+---
+...........
+.....100...
+.....100..0
+.....1000..
+..........1
+........00.
+
+@@ ch=3 par=9 states=41 floor=19 pumps=3 score=2.35 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v###
+#..<.....#
+##.#.H.###
+#..TTTTTT<
+##########
+---
+......2...
+...1......
+.....0....
+...1111101
+..........
+
+@@ ch=3 par=10 states=88 floor=31 pumps=2 score=2.53 walks=3 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+>TTTTTTTT#
+#..H.....#
+#..v.....#
+#........#
+##########
+---
+..........
+202222222.
+...0......
+...0......
+..........
+..........
+
+@@ ch=3 par=6 states=35 floor=24 pumps=3 score=2.08 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+>...####
+#.T#...#
+#.T....#
+##T.H..#
+##T....#
+##^#####
+---
+..1.....
+1.......
+..1.....
+..1.....
+..1.0...
+..0.....
+..1.....
+
+@@ ch=3 par=6 states=43 floor=28 pumps=3 score=2.18 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v###v#
+#..T....#
+#..T.H..#
+>..T....#
+#..T....#
+#########
+---
+...2...0.
+...0.....
+...2.0...
+1..2.....
+...2.....
+.........
+
+@@ ch=3 par=10 states=224 floor=42 pumps=3 score=3.22 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v#v#####
+#...T...#
+#...T...#
+#...T...#
+#..HT...#
+#...T...#
+#...T...#
+##^######
+---
+.0.0.....
+....1....
+....1....
+....1....
+...01....
+....1....
+....0....
+..1......
+
+@@ ch=3 par=11 states=89 floor=20 pumps=3 score=2.83 walks=6 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+##...H.#
+##..#.<#
+>TTTTTT#
+#......#
+###^####
+---
+........
+.....0..
+......0.
+1011111.
+........
+...0....
+
+@@ ch=3 par=7 states=43 floor=27 pumps=2 score=2.01 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+##..T..#
+#...T..#
+#...T###
+#...T..#
+#H..T..#
+####^###
+---
+.....1..
+....2...
+....2...
+....2...
+....2...
+.0..0...
+....2...
+
+@@ ch=3 par=10 states=186 floor=27 pumps=3 score=3.13 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+###....#
+#......#
+#..#.H.#
+>TTTTTT<
+>......#
+########
+---
+........
+........
+........
+.....0..
+10111111
+0.......
+........
+
+@@ ch=3 par=9 states=140 floor=40 pumps=2 score=2.70 walks=4 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v####
+##..T...#
+##..T...#
+#...T...#
+#...T...#
+#..HT...#
+#...T...#
+#####^###
+---
+....1....
+....1....
+....1....
+....1....
+....1....
+...01....
+....0....
+.....1...
+
+@@ ch=3 par=6 states=23 floor=30 pumps=3 score=1.88 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v######
+###T.....#
+#H.T.....#
+#..T.....<
+#..T.....#
+#######^##
+---
+...2......
+...0......
+.0.2......
+...2.....0
+...2......
+.......0..
+
+@@ ch=3 par=6 states=87 floor=22 pumps=4 score=2.75 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#....T.<
+#....TH#
+#..#.T.#
+#..#.T.#
+####^^^#
+---
+........
+.....1.1
+.....10.
+.....1..
+.....0..
+....110.
+
+@@ ch=3 par=10 states=152 floor=35 pumps=2 score=2.79 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#TTT....#
+#TTT....#
+>TTT....#
+#TTT....#
+#TTT.H..#
+#^#######
+---
+.........
+.222.....
+.222.....
+2222.....
+.222.....
+.022.0...
+.2.......
+
+@@ ch=3 par=11 states=400 floor=40 pumps=4 score=3.78 walks=5 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#.....####
+#.....<###
+#........#
+#....H...#
+#>.......<
+##TTTTTTT<
+##########
+---
+..........
+..........
+......0...
+..........
+.....0....
+.2.......2
+..22222200
+..........
+
+@@ ch=3 par=8 states=81 floor=24 pumps=4 score=2.86 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v###
+#..HTT.#
+#...TT.#
+>...TT.#
+>...TT.<
+########
+---
+....1...
+...000..
+....01..
+0...01..
+0...01.0
+........
+
+@@ ch=3 par=6 states=72 floor=38 pumps=2 score=2.18 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.....###
+#...v.#.#
+#...T...#
+#...T...#
+#...TH..#
+#...T...#
+####^####
+---
+.........
+.........
+....0....
+....1....
+....1....
+....00...
+....0....
+....1....
+
+@@ ch=3 par=6 states=43 floor=38 pumps=3 score=2.18 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v######
+#..<T.....#
+#..<TH....#
+#...T.....#
+#...T#..###
+#...T...###
+###########
+---
+....1......
+...00......
+...110.....
+....1......
+....1......
+....1......
+...........
+
+@@ ch=3 par=7 states=187 floor=29 pumps=3 score=2.95 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#..T...#
+#..T..##
+#..T...#
+#..T...<
+#..T..H#
+###^^###
+---
+........
+...1....
+...1....
+...1....
+...1...1
+...0..0.
+...01...
+
+@@ ch=3 par=6 states=54 floor=29 pumps=3 score=2.28 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#........#
+#TTTTT<..#
+#..#H....<
+#.....<..#
+##########
+---
+..........
+..........
+.111101...
+....0....1
+......1...
+..........
+
+@@ ch=3 par=6 states=32 floor=32 pumps=3 score=2.03 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v###v#
+#....T....#
+#..H.T....<
+#....T...##
+###..T.#..#
+###########
+---
+.....1...0.
+.....0.....
+...0.1....0
+.....1.....
+.....1.....
+...........
+
+@@ ch=3 par=13 states=2756 floor=36 pumps=3 score=4.55 walks=7 uses=colour,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#.........#
+#TTTTT....#
+#TTTTT....#
+>TTTTT..H.<
+#######^###
+---
+...........
+...........
+.00000.....
+.00000.....
+022000..0.2
+.......0...
+
+@@ ch=3 par=6 states=21 floor=14 pumps=2 score=1.59 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#...#v##
+##.HTTT#
+#...TTT<
+########
+---
+........
+.....0..
+...0110.
+....1101
+........
+
+@@ ch=3 par=13 states=354 floor=30 pumps=3 score=3.57 walks=7 uses=colour,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+#......#
+#......#
+#.....H#
+>TTTTTT#
+#TTTTTT#
+####^###
+---
+..2.....
+........
+........
+......0.
+1111111.
+.011111.
+....1...
+
+@@ ch=3 par=12 states=133 floor=33 pumps=2 score=2.82 walks=6 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#TTT..#.#
+>TTT....#
+#TTT....#
+#TTT....#
+#T#..H..#
+#^#######
+---
+.........
+.100.....
+0100.....
+.100.....
+.100.....
+.0...0...
+.1.......
+
+@@ ch=3 par=10 states=118 floor=41 pumps=2 score=2.67 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#.......#.#
+#....#..#.<
+>..TTTTTT.#
+#........##
+#.H.......#
+###########
+---
+...........
+...........
+..........0
+1..011111..
+...........
+..0........
+...........
+
+@@ ch=3 par=8 states=77 floor=33 pumps=3 score=2.59 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#TTTTT<###
+#.....<###
+#...#..H.#
+#........#
+>........#
+##########
+---
+..........
+.111001...
+......0...
+.......0..
+..........
+0.........
+..........
+
+@@ ch=3 par=12 states=851 floor=35 pumps=3 score=3.95 walks=6 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+#######v#
+#....TTT#
+#....TTT#
+#....TTT#
+#....TTT#
+#.H..TTT<
+######^##
+---
+.......0.
+.....111.
+.....001.
+.....001.
+.....000.
+..0..0000
+......1..
+
+@@ ch=3 par=8 states=84 floor=42 pumps=4 score=2.88 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#vv#v####
+#...T...#
+#...T...#
+#...T...#
+#...TH..#
+#...T...<
+#.......#
+#########
+---
+.10.1....
+....0....
+....1....
+....1....
+....10...
+....1...0
+.........
+.........
+
+@@ ch=3 par=9 states=152 floor=27 pumps=2 score=2.74 walks=3 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#......#
+#....#.#
+#.vH.#.#
+>TTTTTT#
+#TTTTTT#
+########
+---
+........
+........
+........
+..20....
+1011111.
+.222222.
+........
+
+@@ ch=3 par=10 states=81 floor=34 pumps=2 score=2.49 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......<
+#.......#
+#..#....#
+#TTTTTTT<
+#...H...#
+#########
+---
+.........
+........1
+.........
+.........
+.11111101
+....0....
+.........
+
+@@ ch=3 par=7 states=56 floor=20 pumps=2 score=2.14 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#......<#
+>TTTTTT.#
+#.H.....#
+#########
+---
+.........
+.......1.
+1011111..
+..0......
+.........
+
+@@ ch=3 par=6 states=45 floor=32 pumps=3 score=2.20 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########v#
+#.....T..#
+#.....T..#
+#...H.T..#
+>.....T..#
+######^###
+---
+........2.
+......1...
+......1...
+....0.1...
+1.....0...
+......1...
+
+@@ ch=3 par=11 states=132 floor=33 pumps=3 score=3.01 walks=6 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v##v######
+#......####
+#......####
+#....H....#
+#......####
+>TTTTTT####
+###########
+---
+.0..0......
+...........
+...........
+.....0.....
+...........
+1011111....
+...........
+
+@@ ch=3 par=7 states=65 floor=42 pumps=2 score=2.21 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v###
+#..H.T..#
+#....T..#
+#....T..#
+#....T..#
+#....T..#
+>....T..#
+#########
+---
+.....1...
+...0.0...
+.....1...
+.....1...
+.....1...
+.....1...
+1....1...
+.........
+
+@@ ch=3 par=11 states=171 floor=27 pumps=2 score=2.90 walks=4 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v####
+#.TTT..<
+#.TTT..#
+#.TT#H.#
+###T...#
+#..T...#
+########
+---
+...1....
+..000..0
+..111...
+..11.0..
+...1....
+...1....
+........
+
+@@ ch=3 par=6 states=84 floor=27 pumps=3 score=2.49 walks=1 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#....###
+#......#
+#H.....#
+>TTTTTT#
+#..>...#
+##^#####
+---
+........
+........
+........
+.0......
+1011111.
+...1....
+..1.....
+
+@@ ch=3 par=9 states=271 floor=36 pumps=4 score=3.49 walks=3 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+#######vv##
+#....TTTTH#
+#....TTTT.#
+#....TTTT.<
+#....TTTT.#
+#^#########
+---
+.......22..
+.....00000.
+.....0002..
+.....0002.0
+.....0002..
+.0.........
+
+@@ ch=3 par=7 states=141 floor=20 pumps=3 score=2.82 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+###v#####
+#.TT.H..#
+#.TT..<.#
+#.TT....#
+####^####
+---
+...0.....
+..11.0...
+..11..0..
+..00.....
+....1....
+
+@@ ch=3 par=11 states=126 floor=36 pumps=2 score=2.75 walks=6 uses=colour,pump
+=== par=11 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#T....###
+#T....###
+#T..H..##
+#T.^....#
+#T......#
+#T......#
+#^#######
+---
+.........
+.1.......
+.1.......
+.1..0....
+.1.2.....
+.1.......
+.0.......
+.1.......
+
+@@ ch=3 par=6 states=50 floor=23 pumps=3 score=2.25 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#
+#...T..#
+##..TH.#
+#...T..#
+#...T..#
+##^#^###
+---
+......0.
+....1...
+....10..
+....1...
+....0...
+..1.1...
+
+@@ ch=3 par=8 states=45 floor=24 pumps=3 score=2.34 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####vv##
+#.#...TT#
+#..H.>TT#
+###...TT#
+#.....TT#
+#########
+---
+.....01..
+......00.
+...0.010.
+......10.
+......11.
+.........
+
+@@ ch=3 par=8 states=257 floor=30 pumps=3 score=3.17 walks=1 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#..TT..#
+#..TT..#
+#..TT..#
+#..TT.H#
+#..TT..<
+#^##^###
+---
+........
+...11...
+...11...
+...11...
+...11.0.
+...00..0
+.0..1...
+
+@@ ch=3 par=7 states=71 floor=29 pumps=2 score=2.25 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#
+#.....T#
+#.....T#
+#.....T#
+#.....T#
+#.#..HT#
+######^#
+---
+......1.
+......0.
+......0.
+......0.
+......1.
+.....01.
+......0.
+
+@@ ch=3 par=8 states=92 floor=24 pumps=2 score=2.44 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#......#
+#......#
+#.TTTTT<
+>.H....#
+########
+---
+........
+........
+........
+..100001
+0.0.....
+........
+
+@@ ch=3 par=7 states=76 floor=26 pumps=2 score=2.28 walks=1 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+>TTTTTTT#
+#H......#
+#.....#.#
+#.....#.#
+#####^###
+---
+.........
+10111111.
+.0.......
+.........
+.........
+.....1...
+
+@@ ch=3 par=6 states=46 floor=27 pumps=2 score=1.97 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#...T..#
+#...T#.#
+#...T..#
+#...TH##
+>...T.##
+####^###
+---
+........
+....1...
+....1...
+....1...
+....10..
+1...0...
+....1...
+
+@@ ch=3 par=6 states=61 floor=22 pumps=3 score=2.34 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v####
+#....TH.#
+#....T..<
+####.T..#
+###>.T..#
+#########
+---
+....1....
+.....00..
+.....1..0
+.....1...
+...0.1...
+.........
+
+@@ ch=3 par=8 states=94 floor=29 pumps=2 score=2.45 walks=2 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v###
+#......H#
+#....TTT#
+#....TTT#
+#..#>TTT#
+#####TTT#
+#########
+---
+.....0...
+.......0.
+.....011.
+.....011.
+....1011.
+.....011.
+.........
+
+@@ ch=3 par=6 states=30 floor=25 pumps=4 score=2.24 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#..T#...<
+#.HT##..#
+#..T....#
+#..T....#
+###^##^^#
+---
+.........
+...2....1
+..02.....
+...2.....
+...0.....
+...2..20.
+
+@@ ch=3 par=6 states=75 floor=34 pumps=4 score=2.68 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###vv####
+#..T..###
+#..T..###
+#..TH...<
+#..T....#
+#.....#.#
+#....####
+#^#######
+---
+...10....
+...0.....
+...1.....
+...10...2
+...1.....
+.........
+.........
+.1.......
+
+@@ ch=3 par=10 states=140 floor=39 pumps=2 score=2.75 walks=3 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+>TTTTTTTT#
+#........#
+#.H......#
+#.....#..#
+#........#
+#####^####
+---
+..........
+101111111.
+..........
+..0.......
+..........
+..........
+.....0....
+
+@@ ch=3 par=10 states=159 floor=39 pumps=3 score=3.05 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+##vvv####
+#...T...#
+#...T...#
+##..T...#
+#...T...#
+#..HT...#
+#...T.###
+#########
+---
+..010....
+....0....
+....1....
+....1....
+....1....
+...01....
+....1....
+.........
+
+@@ ch=3 par=8 states=129 floor=39 pumps=3 score=2.84 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v#v#
+#.....T..#
+#..#.HT..#
+#.....T..#
+#.....T..#
+#.....T..#
+######^###
+---
+......0.0.
+......1...
+.....01...
+......1...
+......1...
+......0...
+......1...
+
+@@ ch=3 par=12 states=142 floor=30 pumps=4 score=3.33 walks=6 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#........<
+#.....#..<
+#.TTTTTTT<
+##.H.....#
+##^#######
+---
+..........
+.........1
+.........0
+..11111101
+...0......
+..0.......
+
+@@ ch=3 par=7 states=61 floor=27 pumps=2 score=2.18 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#....T.#
+#...#T.#
+#...HT.#
+##..#T.#
+#....T.<
+#####^##
+---
+........
+.....2..
+.....2..
+....02..
+.....2..
+.....0.1
+.....2..
+
+@@ ch=3 par=6 states=35 floor=36 pumps=2 score=1.84 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+#.......T.#
+#.......TH#
+#.......T.#
+#.......T.#
+######^##^#
+---
+...........
+........1..
+........10.
+........1..
+........0..
+......1..1.
+
+@@ ch=3 par=7 states=79 floor=40 pumps=2 score=2.30 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v##
+#....T.H#
+>....T..#
+#....T..#
+##...T..#
+#.#..T..#
+#....T..#
+#########
+---
+......1..
+.....0.0.
+0....1...
+.....1...
+.....1...
+.....1...
+.....1...
+.........
+
+@@ ch=3 par=8 states=130 floor=20 pumps=3 score=2.84 walks=2 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v#######
+#......##
+#.H.....#
+>TTTTTTT<
+#########
+---
+.0.......
+.........
+..0......
+101111110
+.........
+
+@@ ch=3 par=8 states=81 floor=21 pumps=3 score=2.62 walks=4 uses=colour,double,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,double,pump
+#########
+#.......#
+>...H...#
+>TTTTTT.#
+###^#####
+---
+.........
+.........
+1...0....
+1011111..
+...1.....
+
+@@ ch=3 par=12 states=924 floor=30 pumps=3 score=3.98 walks=6 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v##
+>...TT.#
+#...TT.<
+#...TT.#
+#....H.#
+#......#
+########
+---
+.....2..
+1...01..
+....21.0
+....21..
+.....0..
+........
+........
+
+@@ ch=3 par=8 states=65 floor=30 pumps=3 score=2.51 walks=3 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v######
+#TT.H..#
+#TT....#
+#TT....#
+>TT....#
+#TT....#
+##^#####
+---
+.1......
+.00.0...
+.10.....
+.10.....
+010.....
+.10.....
+..0.....
+
+@@ ch=3 par=13 states=104 floor=31 pumps=3 score=2.99 walks=6 uses=colour,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#TTTTTTTT<
+#..H...v.#
+#........#
+#........#
+#######^##
+---
+..........
+.111111101
+...0...1..
+..........
+..........
+.......0..
+
+@@ ch=3 par=9 states=44 floor=18 pumps=2 score=2.15 walks=3 uses=colour,pump
+=== par=9 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.#.....#
+#.>.#H..#
+#TTTTTTT<
+#########
+---
+.........
+.........
+..1..0...
+.11111101
+.........
+
+@@ ch=3 par=6 states=69 floor=37 pumps=3 score=2.40 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+######v###
+#........#
+#...#....#
+#........#
+#..#TTT..#
+#..>TTTH.#
+#####^####
+---
+......0...
+..........
+..........
+..........
+....111...
+...00000..
+.....1....
+
+@@ ch=3 par=6 states=73 floor=26 pumps=2 score=2.19 walks=2 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+>TTH...#
+#TT....#
+#TT..#.#
+#T#....#
+###....#
+########
+---
+..2.....
+0000....
+.20.....
+.22.....
+.2......
+........
+........
+
+@@ ch=3 par=6 states=41 floor=23 pumps=3 score=2.15 walks=1 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#######v##
+#........#
+#H>......#
+>TTTTTT..#
+##########
+---
+.......1..
+..........
+.00.......
+1011111...
+..........
+
+@@ ch=3 par=8 states=64 floor=29 pumps=4 score=2.75 walks=4 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+####vv##
+#....T.#
+#.H..T.#
+#....T.<
+>.#..T.#
+#....T.#
+########
+---
+....11..
+.....0..
+..0..1..
+.....1.1
+0....1..
+.....1..
+........
+
+@@ ch=3 par=10 states=266 floor=42 pumps=3 score=3.30 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#.......#
+#....H..<
+#.......#
+#TTTTTTT<
+#.......#
+#.......#
+#######^#
+---
+.........
+.........
+.....0..1
+.........
+.11111100
+.........
+.........
+.......1.
+
+@@ ch=3 par=12 states=255 floor=40 pumps=2 score=3.13 walks=5 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#........#
+#....H...#
+>TTTTTTTT#
+#........#
+#........#
+####^#####
+---
+..........
+..........
+.....0....
+101111111.
+..........
+..........
+....1.....
+
+@@ ch=3 par=7 states=40 floor=17 pumps=2 score=1.98 walks=2 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+########
+#......#
+#.^..H.#
+#TTTTTT<
+########
+---
+........
+........
+..0..0..
+.1111101
+........
+
+@@ ch=3 par=12 states=144 floor=42 pumps=2 score=2.86 walks=4 uses=colour,pump
+=== par=12 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########v#
+#.........#
+#.#.....#.#
+#......H..#
+#.....#...#
+#TTTTTTTTT<
+###########
+---
+.........2.
+...........
+...........
+.......0...
+...........
+.1111111101
+...........
+
+@@ ch=3 par=6 states=44 floor=41 pumps=2 score=1.95 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+####v####
+#...T...#
+#...T...#
+>...TH..#
+#...T...#
+#.......#
+#......##
+#########
+---
+....1....
+....0....
+....1....
+0...10...
+....1....
+.........
+.........
+.........
+
+@@ ch=3 par=6 states=51 floor=28 pumps=2 score=2.02 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+##T.......#
+#.T.......#
+#.T...#####
+#.TH...####
+#^##^######
+---
+...........
+..1........
+..1........
+..1........
+..00.......
+.1..1......
+
+@@ ch=3 par=8 states=109 floor=32 pumps=4 score=3.00 walks=3 uses=colour,pump
+=== par=8 rating= note=web gen, chapter 4 colour, uses colour,pump
+###########
+###>TTTTTT<
+#..#......#
+#..H......#
+#.........#
+####^^#####
+---
+...........
+...10111111
+...........
+...0.......
+...........
+....00.....
+
+@@ ch=3 par=10 states=257 floor=29 pumps=3 score=3.28 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#v######
+#......#
+#....H.<
+>TTTTTT#
+#.#....#
+#......#
+########
+---
+.0......
+........
+.....0.1
+1011111.
+........
+........
+........
+
+@@ ch=3 par=10 states=100 floor=39 pumps=2 score=2.59 walks=4 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+########v#
+#...H.TTT#
+#.....TTT#
+#.....TTT<
+#.....TT##
+#.....TT.#
+##########
+---
+........0.
+....0.110.
+......110.
+......1101
+......00..
+......00..
+..........
+
+@@ ch=3 par=7 states=63 floor=29 pumps=4 score=2.67 walks=3 uses=colour,pump
+=== par=7 rating= note=web gen, chapter 4 colour, uses colour,pump
+##########
+#TTTTT...#
+#.....<..#
+>...#....#
+>...#H...<
+##########
+---
+..........
+.11110....
+......1...
+1.........
+0....0...0
+..........
+
+@@ ch=3 par=13 states=516 floor=31 pumps=3 score=3.75 walks=7 uses=colour,pump
+=== par=13 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v######
+#...#...#
+#...#...#
+#TTT....#
+>TTTTT.##
+#TTTTTH##
+#^#######
+---
+..1......
+.........
+.........
+.000.....
+100011...
+.011110..
+.0.......
+
+@@ ch=3 par=6 states=44 floor=35 pumps=2 score=1.95 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+####....#
+###v....#
+#.#T....#
+#..T....#
+#..T....#
+#H.T....#
+##^######
+---
+.........
+.........
+...1.....
+...0.....
+...0.....
+...0.....
+.0.1.....
+..0......
+
+@@ ch=3 par=10 states=118 floor=41 pumps=2 score=2.67 walks=5 uses=colour,pump
+=== par=10 rating= note=web gen, chapter 4 colour, uses colour,pump
+#########
+#T......#
+#T......#
+#T.H....#
+#T......#
+#T......#
+#T...#..#
+#^##^####
+---
+.........
+.1.......
+.1.......
+.1.0.....
+.1.......
+.1.......
+.0.......
+.1..1....
+
+@@ ch=3 par=6 states=42 floor=34 pumps=3 score=2.16 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+#####v###v#
+#....T....#
+>....T.H..#
+#..#.T.#..#
+#....T....#
+###########
+---
+.....2...1.
+.....0.....
+1....2.0...
+.....2.....
+.....2.....
+...........
+
+@@ ch=3 par=6 states=44 floor=20 pumps=2 score=1.95 walks=3 uses=colour,pump
+=== par=6 rating= note=web gen, chapter 4 colour, uses colour,pump
+##v#####
+#TTT...#
+#TTT<..#
+#......#
+#..H####
+########
+---
+..2.....
+.000....
+.2220...
+........
+...0....
+........
+
