@@ -4,6 +4,7 @@
 ; Map: # wall, . floor, H blob head, P blob body, T target, X forbidden, ^ v < > pump.
 ;      W movable wall (drag it), B loose blob body (push into it to merge), * trap (destroys one blob cell).
 ; Colour layer: a digit on a pump, target or blob cell (0 coral, 1 green, 2 purple, 3 orange).
+; '~~~' starts the optional link layer: the same letter (a, b, ...) on two or more pumps links them - pressing one fires all.
 
 === par=3 rating=1 note=walk to the pump, push into it once, park on the marks.
 ##v####
@@ -201,7 +202,7 @@
 .0000000..
 ........0.
 
-=== par=17 rating=5 note=hardest, you have to hit order right
+=== par=29 rating=5 note=hardest, you have to hit order right. All pumps the blob pushes fire together (two pumps = two layers).
 ##########
 #.......X#
 #.......T#
@@ -1028,7 +1029,7 @@
 #....TT#
 ########
 
-=== par=17 rating= section=Test note=TRAP 2: the trap sits in front of the pump and eats the cell that would grow there - if it is still armed. Walking over it wastes it, so come to the pump from below.
+=== par=18 rating= section=Test note=TRAP 2: the trap sits in front of the pump and eats the cell that would grow there. It stays armed, so every press loses that cell - come to the pump where the trap does not cut the shape.
 #########
 #......P#
 >.*....H#
@@ -1046,3 +1047,37 @@
 #..TXT..#
 #########
 
+=== par=12 rating= section=Test note=TRAP 4: the trap stays armed. Drive the middle column of the block across it - every cell that passes is cut out, the two outer columns stay and move as one.
+##v######
+#.HPP...#
+#.......#
+#.......#
+#.......#
+#....*..#
+#.......#
+#.......#
+#..TXT..#
+#..TXT..#
+#..TXT..#
+#########
+
+=== par=11 rating= section=Test note=LINK 1: the two corner pumps are linked (same coloured collar and hose). One press fires both - the blob grows down AND left at once.
+######v#
+#H.....<
+#......#
+#......#
+>......#
+#.XTTTX#
+#.XTTTX#
+#..XXX.#
+########
+~~~
+......a.
+.......a
+........
+........
+........
+........
+........
+........
+........

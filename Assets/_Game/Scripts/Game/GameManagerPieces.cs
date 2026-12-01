@@ -74,7 +74,11 @@ namespace ExpandPuzzle
         /// <summary>A trap snapped shut on a blob cell of this colour.</summary>
         void TrapSnap(Vector2Int cell, int color)
         {
-            if (m_Pieces != null) m_Pieces.RemoveTrap(cell);
+            if (m_Pieces != null)
+            {
+                if (Play.TrapsStay) m_Pieces.SnapTrap(cell);   // it bites and stays armed
+                else m_Pieces.RemoveTrap(cell);
+            }
             Vector3 at = m_Board.CellToWorld(cell, m_Blob.height * 0.5f);
 
             Material[] blobMaterials = theme.BlobMaterials;
@@ -228,6 +232,7 @@ namespace ExpandPuzzle
             AfterChange();
             ClearHint();
             UpdateBoosterAvailability();
+            TutorialAfterDrag();
         }
 
         /// <summary>Lets go of a wall without moving it (undo, restart).</summary>

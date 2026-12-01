@@ -117,6 +117,7 @@ namespace ExpandPuzzle.EditorTools
             manager.ui = ui;
             manager.hintHandSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/DawnOfPlay/Creative/HandCursor/Assets/Sprites/Tutorial hand.png");
             manager.hintPressSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/UI/ui_circle.png");
+            AssignTutorialLook(manager);
             AddStarEffects();
 
             EnsureEventSystem();
@@ -580,6 +581,7 @@ namespace ExpandPuzzle.EditorTools
                 if (ui.starEffectPrefab == null)
                     Debug.LogWarning("[ExpandPuzzle] Star effect not found: " + DefaultStarEffect + " - the win card keeps its plain stars.");
             }
+            ui.levelsIcon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/UI/ui_icon_levels.png");
 
             foreach (var t in canvasGo.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = UiLayer;
 
@@ -684,6 +686,19 @@ namespace ExpandPuzzle.EditorTools
             var legacy = es.GetComponent<StandaloneInputModule>();
             if (legacy != null) Object.DestroyImmediate(legacy);
             if (es.GetComponent<InputSystemUIInputModule>() == null) es.gameObject.AddComponent<InputSystemUIInputModule>();
+        }
+    
+        /// <summary>King Cubert's sprites, the speech bubble and his voice (also used by Tools > Expand Puzzle > Set Up Tutorials).</summary>
+        public static void AssignTutorialLook(GameManager manager)
+        {
+            const string dir = "Assets/_Game/UI/Tutorial/";
+            manager.kingBody = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "KingBody.png");
+            manager.kingEyes = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "KingEyes.png");
+            manager.kingEyesClosed = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "KingEyesClosed.png");
+            manager.kingCrown = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "KingCrown.png");
+            manager.tutorialRing = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "TutorialRing.png");
+            manager.chatBubblePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/LivelyChatBubbles/Assets/Prefabs/ChatBubbleWhite.prefab");
+            manager.kingVoice = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/LivelyChatBubbles/Assets/Sounds/chat.wav");
         }
     }
 }

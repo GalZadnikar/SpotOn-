@@ -1171,6 +1171,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51210f2315367e34fa3b643a2a7df3f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpandPuzzle.GameUI
+  levelsIcon: {fileID: 21300000, guid: 06b5c81d9cecc491abe4d47aa3817f01, type: 3}
+  primaryButton: {r: 0.29, g: 0.74, b: 0.45, a: 1}
+  secondaryButton: {r: 0.93, g: 0.95, b: 0.93, a: 1}
   levelLabel: {fileID: 1951231109}
   levelButton: {fileID: 1951231108}
   movesLabel: {fileID: 883155038}
@@ -2580,6 +2583,15 @@ MonoBehaviour:
   hintHand: 1
   hintHandSprite: {fileID: 21300000, guid: 9e9f454c3263d794299980e7f9b23f30, type: 3}
   hintPressSprite: {fileID: 21300000, guid: 8db2a55419e50484cabc076e4309d02a, type: 3}
+  tutorials: 1
+  kingBody: {fileID: 21300000, guid: 98b4a25eaca71415f8ba22fe22716a99, type: 3}
+  kingEyes: {fileID: 21300000, guid: 5a7252059bfc54f17ba72aa5a9705c97, type: 3}
+  kingEyesClosed: {fileID: 21300000, guid: bc6ce399931f142d6b24ac44457ae36e, type: 3}
+  kingCrown: {fileID: 21300000, guid: 1392b7186e5974461b3a7b4098f3e1c4, type: 3}
+  tutorialRing: {fileID: 21300000, guid: 8f32c139565504759b72281d3f2aafa0, type: 3}
+  chatBubblePrefab: {fileID: 1515436147073498, guid: 202c4e38c5ebc404583f3621ade9d506, type: 3}
+  kingVoice: {fileID: 8300000, guid: 43b16676e714c814a8a23e9506079ae2, type: 3}
+  tutorialDelay: 0.8
   input: {fileID: 1725995650}
   ui: {fileID: 675234150}
   cameraFramer: {fileID: 1725995649}
@@ -2640,6 +2652,7 @@ MonoBehaviour:
   rememberProgress: 0
   lockLevels: 0
   nextLevelDelay: 1.5
+  waitForWinChoice: 1
   fitLevelToScreen: 1
   targetFrameRate: 60
   sound: {fileID: 1725995653}

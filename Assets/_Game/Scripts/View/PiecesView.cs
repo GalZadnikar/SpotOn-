@@ -32,6 +32,7 @@ namespace ExpandPuzzle
             public bool near;              // the blob is right next to it
             public float nearBlend;
             public float leaving = -1f;    // >= 0 while it snaps and sinks away
+            public float snap;             // 1 right after it bit (and stayed), eases to 0
         }
 
         readonly List<Block> m_Blocks = new List<Block>();
@@ -232,6 +233,13 @@ namespace ExpandPuzzle
                 if (m_Traps[i].cell == cell && m_Traps[i].leaving < 0f) m_Traps[i].leaving = 0f;
         }
 
+        /// <summary>The trap on this cell bit a cell and stays armed: all spikes stab up, the rim flashes, it settles back.</summary>
+        public void SnapTrap(Vector2Int cell)
+        {
+            for (int i = 0; i < m_Traps.Count; i++)
+                if (m_Traps[i].cell == cell && m_Traps[i].leaving < 0f) m_Traps[i].snap = 1f;
+        }
+
         /// <summary>Traps right next to one of these blob cells get restless.</summary>
         public void SetNearby(IEnumerable<Vector2Int> blob)
         {
@@ -336,6 +344,19 @@ namespace ExpandPuzzle
                 }
 
                 t.root.localPosition = home;
+
+                if (t.snap > 0f)
+                {
+                    // Just bit: every spike stabs up together and the rim flashes white, then back to its rhythm.
+                    t.snap = Mathf.MoveTowards(t.snap, 0f, dt / 0.6f);
+                    float k = t.snap > 0.85f ? Mathf.Lerp(1.75f, 1f, (t.snap - 0.85f) / 0.15f) : Mathf.Lerp(1f, 1.75f, Smooth(t.snap / 0.85f));
+                    for (int s = 0; s < t.spikes.Length; s++)
+                        t.spikes[s].localScale = new Vector3(SpikeLayout[s].z, t.spikeHeight[s] * k, SpikeLayout[s].z);
+                    MaterialFactory.Tint(t.rim, Color.Lerp(TrapRim, Color.white, Smooth(t.snap)));
+                    float squash = Mathf.Sin(t.snap * Mathf.PI) * 0.12f;
+                    t.root.localScale = new Vector3(1f + squash, 1f - squash, 1f + squash);
+                    continue;
+                }
 
                 // Restless when the blob is next door: quicker, sharper pokes and a pulsing rim.
                 t.nearBlend = Mathf.MoveTowards(t.nearBlend, t.near ? 1f : 0f, dt * 4f);

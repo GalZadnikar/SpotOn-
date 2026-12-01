@@ -83,6 +83,8 @@ namespace ExpandPuzzle
         public StepKind kind = StepKind.None;
         /// <summary>The pump that was pushed (-1 = none). Set even when the press changed nothing.</summary>
         public int pump = -1;
+        /// <summary>Every pump the push set off, in the order they fired (pushed ones and their linked partners).</summary>
+        public readonly List<int> pumps = new List<int>();
         /// <summary>Cells the pump added.</summary>
         public readonly List<KeyValuePair<Vector2Int, int>> added = new List<KeyValuePair<Vector2Int, int>>();
         /// <summary>Loose cells that joined the blob.</summary>
@@ -99,8 +101,11 @@ namespace ExpandPuzzle
     ///    free floor cell it can slide to.
     ///  - Loose body: when a swipe would push a blob cell into it, the blob stays where it is and the
     ///    whole loose piece joins it. Pump growth that reaches a loose piece takes it in as well.
-    ///  - Trap: the blob cell that lands on it (by walking or by growing) is destroyed and the trap
-    ///    is used up. A step that would destroy the whole blob is not allowed.
+    ///  - Trap: the blob cell that lands on it (by walking or by growing) is destroyed. The trap stays
+    ///    armed (<see cref="TrapsStay"/>), so it can cut a whole line out of a shape that is dragged
+    ///    across it. A step that would destroy the whole blob is not allowed.
+    ///  - Pumps: every pump the push touches fires, one after the other, and so does every pump linked
+    ///    to one of them. Two pumps on the same side give two layers.
     /// </summary>
     public static class Play
     {
@@ -109,6 +114,9 @@ namespace ExpandPuzzle
         /// would shield it, and then "grow huge, cover everything" solves most levels.
         /// </summary>
         public static bool WallsOnMarkedTiles = false;
+
+        /// <summary>A trap keeps working after it destroyed a cell. Off = the old one-shot trap.</summary>
+        public static bool TrapsStay = true;
 
         /// <summary>Nothing of the blob can enter this cell.</summary>
         public static bool Solid(LevelData lvl, BoardState s, Vector2Int c)
@@ -175,7 +183,11 @@ namespace ExpandPuzzle
                 s.cells.Clear();
                 for (int i = 0; i < moved.Count; i++)
                 {
-                    if (s.traps.Remove(moved[i].Key)) r.popped.Add(moved[i]);
+                    if (s.traps.Contains(moved[i].Key))
+                    {
+                        r.popped.Add(moved[i]);
+                        if (!TrapsStay) s.traps.Remove(moved[i].Key);
+                    }
                     else s.cells[moved[i].Key] = moved[i].Value;
                 }
                 r.kind = StepKind.Move;
@@ -193,25 +205,43 @@ namespace ExpandPuzzle
             }
 
             r.pump = Rules.FindPushedPump(lvl, s.cells, dir);
-            if (r.pump < 0 || !allowPump) return r;
+            if (r.pump < 0) return r;
+            Rules.PumpsToFire(lvl, s.cells, dir, r.pumps);
+            if (!allowPump) return r;
 
-            PumpData pump = lvl.pumps[r.pump];
+            // Each pump adds its layer to what the one before it left, so two pumps = two layers.
+            for (int i = 0; i < r.pumps.Count; i++) Grow(lvl, s, lvl.pumps[r.pumps[i]], r);
+
+            if (r.added.Count + r.popped.Count + r.merged.Count > 0) r.kind = StepKind.Pump;
+            return r;
+        }
+
+        /// <summary>One pump stroke: every blob cell grows one cell in the pump's direction.</summary>
+        static void Grow(LevelData lvl, BoardState s, PumpData pump, StepResult r)
+        {
             var touched = new List<Vector2Int>();
+            var grown = new List<KeyValuePair<Vector2Int, int>>();
             foreach (var c in s.cells)
             {
                 Vector2Int n = c.Key + pump.dir;
                 if (s.cells.ContainsKey(n) || Solid(lvl, s, n)) continue;
                 if (s.loose.ContainsKey(n)) { touched.Add(n); continue; }
-                var grown = new KeyValuePair<Vector2Int, int>(n, pump.color >= 0 ? pump.color : c.Value);
-                if (s.traps.Contains(n)) r.popped.Add(grown);
-                else r.added.Add(grown);
+                grown.Add(new KeyValuePair<Vector2Int, int>(n, pump.color >= 0 ? pump.color : c.Value));
             }
-            for (int i = 0; i < r.added.Count; i++) s.cells[r.added[i].Key] = r.added[i].Value;
-            for (int i = 0; i < r.popped.Count; i++) s.traps.Remove(r.popped[i].Key);
+            for (int i = 0; i < grown.Count; i++)
+            {
+                if (s.traps.Contains(grown[i].Key))
+                {
+                    r.popped.Add(grown[i]);
+                    if (!TrapsStay) s.traps.Remove(grown[i].Key);
+                }
+                else
+                {
+                    r.added.Add(grown[i]);
+                    s.cells[grown[i].Key] = grown[i].Value;
+                }
+            }
             Absorb(s, touched, r.merged);
-
-            if (r.added.Count + r.popped.Count + r.merged.Count > 0) r.kind = StepKind.Pump;
-            return r;
         }
 
         /// <summary>Drags a movable wall to another cell. False (and nothing changes) when it cannot get there.</summary>

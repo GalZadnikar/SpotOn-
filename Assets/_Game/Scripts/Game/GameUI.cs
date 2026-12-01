@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace ExpandPuzzle
 {
     /// <summary>The HUD: level name, live star rating, undo / restart, the win card and the level overview.</summary>
-    public class GameUI : MonoBehaviour
+    public partial class GameUI : MonoBehaviour
     {
         [Header("Top bar")]
         public Text levelLabel;
@@ -79,6 +79,7 @@ namespace ExpandPuzzle
             if (winBanner != null) winBanner.gameObject.SetActive(false);
             if (pickerRoot != null) pickerRoot.SetActive(false);
             if (fader != null) fader.enabled = false;
+            BuildExtras();   // menu button, star total, win card buttons (GameUI.Extras.cs)
         }
 
         // ---------------------------------------------------------------- top bar
@@ -221,6 +222,9 @@ namespace ExpandPuzzle
             starOff = new Color(m_Ink.r, m_Ink.g, m_Ink.b, 0.18f);
             TintIcon(undoButton);
             TintIcon(restartButton);
+            TintIcon(m_MenuButton);
+            if (m_ScoreText != null) m_ScoreText.color = m_Ink;
+            if (m_ReplayButton != null) m_ReplayButton.GetComponentInChildren<Text>().color = m_Ink;
         }
 
         void TintIcon(Button button)
@@ -344,6 +348,7 @@ namespace ExpandPuzzle
         {
             float dt = Time.unscaledDeltaTime;
             UpdateJuice(dt);
+            UpdateExtras(dt);
 
             if (hudStars != null)
             {

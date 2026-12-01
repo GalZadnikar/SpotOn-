@@ -11,6 +11,8 @@ namespace ExpandPuzzle
         public int par;
         public string[] rows;
         public string[] colors;
+        /// <summary>Optional link layer, same size: the same letter on two pumps links them (see <see cref="LevelData.Parse"/>).</summary>
+        public string[] links;
         /// <summary>Free text for the designer (what the level teaches, where it came from).</summary>
         public string note;
         /// <summary>The designer's own difficulty rating: "" (not rated), "1".."5" or "X" (bad level).</summary>
@@ -23,6 +25,7 @@ namespace ExpandPuzzle
             this.par = par;
             this.rows = rows;
             this.colors = colors;
+            this.links = null;
             this.note = "";
             this.rating = "";
             this.section = "";
@@ -971,7 +974,7 @@ namespace ExpandPuzzle
         {
             int count = List.Count;
             index = ((index % count) + count) % count;
-            LevelData level = LevelData.Parse(DisplayName(index), List[index].rows, List[index].colors);
+            LevelData level = LevelData.Parse(DisplayName(index), List[index].rows, List[index].colors, List[index].links);
             level.par = List[index].par;
             return level;
         }
@@ -986,6 +989,8 @@ namespace ExpandPuzzle
     /// #########
     /// ---            (optional colour layer, same size)
     /// ......1..
+    /// ~~~            (optional link layer, same size: same letter on two pumps = linked)
+    /// ......a..
     /// </code>
     /// Lines starting with ';' are comments.
     /// </summary>
@@ -996,10 +1001,12 @@ namespace ExpandPuzzle
             var list = new List<LevelDef>();
             if (string.IsNullOrEmpty(text)) return list;
 
-            bool open = false, inColors = false;
+            bool open = false;
+            int layer = 0;   // 0 map, 1 colours, 2 links
             LevelDef current = new LevelDef();
             var rows = new List<string>();
             var colors = new List<string>();
+            var links = new List<string>();
 
             string[] lines = text.Replace("\r", "").Split('\n');
             for (int i = 0; i <= lines.Length; i++)
@@ -1013,19 +1020,22 @@ namespace ExpandPuzzle
                     {
                         current.rows = rows.ToArray();
                         current.colors = colors.Count > 0 ? colors.ToArray() : null;
+                        current.links = links.Count > 0 ? links.ToArray() : null;
                         list.Add(current);
                     }
                     open = true;
-                    inColors = false;
+                    layer = 0;
                     rows.Clear();
                     colors.Clear();
+                    links.Clear();
                     current = ParseHeader(line);
                     continue;
                 }
 
                 if (!open || line.Length == 0) continue;
-                if (line.StartsWith("---")) { inColors = true; continue; }
-                (inColors ? colors : rows).Add(line);
+                if (line.StartsWith("---")) { layer = 1; continue; }
+                if (line.StartsWith("~~~")) { layer = 2; continue; }
+                (layer == 0 ? rows : layer == 1 ? colors : links).Add(line);
             }
             return list;
         }
@@ -1061,7 +1071,8 @@ namespace ExpandPuzzle
             sb.Append("; 'section=Test' in the header puts a level in the Test list (experiments); without it the level is in Base.\n");
             sb.Append("; Map: # wall, . floor, H blob head, P blob body, T target, X forbidden, ^ v < > pump.\n");
             sb.Append(";      W movable wall (drag it), B loose blob body (push into it to merge), * trap (destroys one blob cell).\n");
-            sb.Append("; Colour layer: a digit on a pump, target or blob cell (0 coral, 1 green, 2 purple, 3 orange).\n\n");
+            sb.Append("; Colour layer: a digit on a pump, target or blob cell (0 coral, 1 green, 2 purple, 3 orange).\n");
+            sb.Append("; '~~~' starts the optional link layer: the same letter (a, b, ...) on two or more pumps links them - pressing one fires all.\n\n");
             for (int i = 0; i < levels.Count; i++)
             {
                 LevelDef d = levels[i];
@@ -1073,6 +1084,11 @@ namespace ExpandPuzzle
                 {
                     sb.Append("---\n");
                     for (int r = 0; r < d.colors.Length; r++) sb.Append(d.colors[r]).Append('\n');
+                }
+                if (d.links != null && d.links.Length > 0)
+                {
+                    sb.Append("~~~\n");
+                    for (int r = 0; r < d.links.Length; r++) sb.Append(d.links[r]).Append('\n');
                 }
                 sb.Append('\n');
             }

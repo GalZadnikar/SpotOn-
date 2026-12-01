@@ -71,12 +71,31 @@ namespace ExpandPuzzle
             return Rect.MinMaxRect(xMin - margin, yMin - margin, xMax + margin, yMax + margin);
         }
 
-        /// <summary>The supply queue needs solid ground behind the pump: two blocks fit per wall cell.</summary>
-        public static int SupplyFor(LevelData level, PumpData data, int supplyBlocks)
+        /// <summary>
+        /// The supply queue needs solid ground behind the pump: two blocks fit per wall cell. It stops at
+        /// another pump, and at wall another pump's queue already uses (pass the same set for every pump),
+        /// so two pumps side by side never draw their queues on top of each other.
+        /// </summary>
+        public static int SupplyFor(LevelData level, PumpData data, int supplyBlocks, HashSet<Vector2Int> claimed = null)
         {
             int solidBehind = 0;
-            while (solidBehind < 2 && !level.IsFloor(data.cell - data.dir * (solidBehind + 1))) solidBehind++;
-            return Mathf.Min(supplyBlocks, solidBehind * 2);
+            while (solidBehind < 2)
+            {
+                Vector2Int c = data.cell - data.dir * (solidBehind + 1);
+                if (level.IsFloor(c) || IsPumpCell(level, c) || (claimed != null && claimed.Contains(c))) break;
+                solidBehind++;
+            }
+            int count = Mathf.Min(supplyBlocks, solidBehind * 2);
+            if (claimed != null)
+                for (int k = 1; k <= (count + 1) / 2; k++) claimed.Add(data.cell - data.dir * k);
+            return count;
+        }
+
+        static bool IsPumpCell(LevelData level, Vector2Int c)
+        {
+            for (int i = 0; i < level.pumps.Count; i++)
+                if (level.pumps[i].cell == c) return true;
+            return false;
         }
 
         /// <summary>Half size of a pump body on the ground plane (cell units).</summary>
@@ -179,10 +198,11 @@ namespace ExpandPuzzle
                 }
             }
 
+            var claimed = new HashSet<Vector2Int>();
             for (int i = 0; i < level.pumps.Count; i++)
             {
                 PumpData data = level.pumps[i];
-                int supply = SupplyFor(level, data, theme.pumpSupplyBlocks);
+                int supply = SupplyFor(level, data, theme.pumpSupplyBlocks, claimed);
 
                 var go = new GameObject("Pump " + i);
                 go.transform.SetParent(transform, false);
@@ -190,6 +210,7 @@ namespace ExpandPuzzle
                 pump.Build(data, theme, level.startColors.Count > 0 ? level.startColors[0] : 0, supply);
                 m_Pumps.Add(pump);
             }
+            BuildLinkHoses(level);
 
             // Frame exactly what is on show: playfield, pumps and queues. Height covers the blob.
             // The camera centres on the playfield; pumps only have to stay on screen.
@@ -204,6 +225,75 @@ namespace ExpandPuzzle
             {
                 Vector3 pc = CellToLocal(level.pumps[i].cell) + new Vector3(0f, 0.6f, 0f);
                 PumpBounds.Add(new Bounds(transform.TransformPoint(pc), new Vector3(PumpHalf * 2f, 0.9f, PumpHalf * 2f)));
+            }
+        }
+
+        // ---------------------------------------------------------------- linked pumps
+
+        /// <summary>
+        /// A hose arcs from every linked pump to the nearest other pump of its group, so the pair reads
+        /// as one machine. Pumps far apart (more than a few cells) only share the collar colour.
+        /// </summary>
+        void BuildLinkHoses(LevelData level)
+        {
+            const float maxReach = 3.2f;
+            var done = new HashSet<long>();
+            for (int i = 0; i < level.pumps.Count; i++)
+            {
+                PumpData a = level.pumps[i];
+                if (a.link <= 0) continue;
+                int best = -1;
+                float bestDist = float.MaxValue;
+                for (int j = 0; j < level.pumps.Count; j++)
+                {
+                    if (j == i || level.pumps[j].link != a.link) continue;
+                    float d = Vector2Int.Distance(a.cell, level.pumps[j].cell);
+                    if (d < bestDist) { bestDist = d; best = j; }
+                }
+                if (best < 0 || bestDist > maxReach) continue;
+                long key = (long)Mathf.Min(i, best) * 4096 + Mathf.Max(i, best);
+                if (!done.Add(key)) continue;
+                BuildHose(level.pumps[i], level.pumps[best]);
+            }
+        }
+
+        void BuildHose(PumpData a, PumpData b)
+        {
+            var root = new GameObject("Link hose").transform;
+            root.SetParent(transform, false);
+            Material material = PumpView.LinkMaterial(a.link);
+
+            // Start and end a little behind each nozzle, on top of the pump bodies.
+            Vector3 p0 = CellToLocal(a.cell) - new Vector3(a.dir.x, 0f, a.dir.y) * 0.12f + Vector3.up * (WallHeight + 0.26f);
+            Vector3 p2 = CellToLocal(b.cell) - new Vector3(b.dir.x, 0f, b.dir.y) * 0.12f + Vector3.up * (WallHeight + 0.26f);
+            Vector3 p1 = (p0 + p2) * 0.5f + Vector3.up * (0.3f + 0.12f * Vector3.Distance(p0, p2));
+
+            const int segments = 10;
+            Vector3 prev = p0;
+            for (int k = 1; k <= segments; k++)
+            {
+                float t = k / (float)segments;
+                Vector3 p = (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
+                var seg = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                seg.name = "Hose";
+                StripCollider(seg);
+                seg.transform.SetParent(root, false);
+                seg.GetComponent<MeshRenderer>().sharedMaterial = material;
+                Vector3 d = p - prev;
+                seg.transform.localPosition = (p + prev) * 0.5f;
+                seg.transform.localRotation = Quaternion.FromToRotation(Vector3.up, d.normalized);
+                seg.transform.localScale = new Vector3(0.13f, d.magnitude * 0.5f + 0.02f, 0.13f);
+                prev = p;
+            }
+            foreach (Vector3 end in new[] { p0, p2 })
+            {
+                var cap = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                cap.name = "Hose end";
+                StripCollider(cap);
+                cap.transform.SetParent(root, false);
+                cap.GetComponent<MeshRenderer>().sharedMaterial = material;
+                cap.transform.localPosition = end;
+                cap.transform.localScale = Vector3.one * 0.2f;
             }
         }
 

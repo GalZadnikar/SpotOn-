@@ -1,0 +1,107 @@
+from PIL import Image, ImageDraw, ImageFilter
+import sys, math
+S=4; W,H=512,600
+out=sys.argv[1]; cape=sys.argv[2]=="1" if len(sys.argv)>2 else True
+def C(): return Image.new("RGBA",(W*S,H*S),(0,0,0,0))
+def P(v): return [x*S for x in v]
+def down(im): return im.resize((W,H),Image.LANCZOS)
+def comp(a,b): return Image.alpha_composite(a,b)
+
+# palette (matches the in-game blob)
+FACE=(255,104,92,255); FACE_HI=(255,140,128,255); SIDE=(214,52,46,255); SIDE_DK=(176,34,34,255)
+INK=(43,32,48,255)
+
+# ---------- body layer (cape + cube + cheeks + mouth)
+body=C()
+# ground shadow
+sh=C(); ImageDraw.Draw(sh).ellipse(P([92,548,420,590]),fill=(30,60,40,70))
+body=comp(body,sh.filter(ImageFilter.GaussianBlur(8*S)))
+if cape:
+    c=C(); d=ImageDraw.Draw(c)
+    # cape behind the cube: flares out at the bottom
+    d.polygon([(x*S,y*S) for x,y in [(96,300),(416,300),(468,548),(44,548)]],fill=(108,62,196,255))
+    d.polygon([(x*S,y*S) for x,y in [(96,300),(150,300),(104,548),(44,548)]],fill=(92,50,172,255))   # fold shade left
+    d.polygon([(x*S,y*S) for x,y in [(362,300),(416,300),(468,548),(408,548)]],fill=(92,50,172,255)) # fold shade right
+    # ermine hem
+    d.rounded_rectangle(P([36,530,476,566]),radius=18*S,fill=(255,250,244,255))
+    for i in range(9):
+        x=62+i*49
+        d.ellipse(P([x-5,542,x+5,556]),fill=INK)
+    body=comp(body,c)
+d=ImageDraw.Draw(body)
+# little mitten hands, tucked behind the cube
+for x0 in (46,410):
+    d.ellipse(P([x0,430,x0+56,486]),fill=SIDE); d.ellipse(P([x0+3,428,x0+53,476]),fill=FACE)
+    d.ellipse(P([x0+14,438,x0+28,449]),fill=(255,170,160,255))
+# cube: darker side under a lighter face (like the 3D blob)
+d.rounded_rectangle(P([80,206,432,548]),radius=86*S,fill=SIDE)
+d.rounded_rectangle(P([80,206,432,520]),radius=86*S,fill=FACE)
+# soft lower shade on the face, crisp glossy top band
+d=ImageDraw.Draw(body)
+d.rounded_rectangle(P([106,224,406,292]),radius=34*S,fill=FACE_HI)
+d.rounded_rectangle(P([118,234,190,256]),radius=11*S,fill=(255,214,206,255))   # specular streak
+d.ellipse(P([198,236,214,252]),fill=(255,214,206,255))
+# side rim light
+# cheeks
+ck=C(); dc=ImageDraw.Draw(ck)
+dc.ellipse(P([128,404,182,434]),fill=(255,150,168,200)); dc.ellipse(P([330,404,384,434]),fill=(255,150,168,200))
+body=comp(body,ck.filter(ImageFilter.GaussianBlur(3*S))); d=ImageDraw.Draw(body)
+# mouth: small open smile with a tongue
+m=C(); dm=ImageDraw.Draw(m)
+dm.chord(P([232,398,280,446]),start=0,end=180,fill=(120,30,44,255))
+dm.ellipse(P([244,420,268,440]),fill=(255,120,130,255))
+mm=C(); ImageDraw.Draw(mm).chord(P([232,398,280,446]),start=0,end=180,fill=(255,255,255,255))
+m.putalpha(Image.composite(m.getchannel("A"),Image.new("L",m.size,0),mm.getchannel("A")))
+body=comp(body,m)
+if cape:
+    # gold clasp at the collar, peeking out on both sides
+    d=ImageDraw.Draw(body)
+    for x in (88,424):
+        d.ellipse(P([x-15,300,x+15,330]),fill=(214,140,20,255)); d.ellipse(P([x-12,301,x+12,325]),fill=(255,198,48,255))
+down(body).save(out+"/KingBody.png")
+
+# ---------- eyes
+def eyes(closed=False):
+    e=C(); d=ImageDraw.Draw(e)
+    for cx in (200,312):
+        if closed:
+            d.arc(P([cx-26,330,cx+26,380]),start=200,end=340,fill=INK,width=10*S)
+        else:
+            d.ellipse(P([cx-24,322,cx+24,384]),fill=INK)
+            d.ellipse(P([cx-14,330,cx+4,350]),fill=(255,255,255,255))
+            d.ellipse(P([cx+6,362,cx+14,370]),fill=(255,255,255,210))
+    return down(e)
+eyes().save(out+"/KingEyes.png"); eyes(True).save(out+"/KingEyesClosed.png")
+
+# ---------- crown: sits on the head, tipped a little
+cr=Image.new("RGBA",(W*S,H*S),(0,0,0,0)); d=ImageDraw.Draw(cr)
+GOLD=(255,200,52,255); GOLD_DK=(222,146,22,255); GOLD_LT=(255,236,150,255); OUT=(170,100,10,255)
+by0,by1=176,222    # band
+pts=[(150,by0+4),(150,118),(200,156),(256,92),(312,156),(362,118),(362,by0+4)]
+# outline (drawn bigger) then fill
+d.polygon([(x*S,y*S) for x,y in pts],fill=OUT)
+inner=[(156,by0+4),(156,130),(200,166),(256,104),(312,166),(356,130),(356,by0+4)]
+d.polygon([(x*S,y*S) for x,y in inner],fill=GOLD)
+d.polygon([(x*S,y*S) for x,y in [(168,by0),(168,142),(200,170),(250,116),(256,128),(206,180)]],fill=GOLD_LT)
+for (x,y) in [(150,118),(256,92),(362,118)]:
+    d.ellipse(P([x-17,y-17,x+17,y+17]),fill=OUT)
+    d.ellipse(P([x-13,y-13,x+13,y+13]),fill=GOLD)
+    d.ellipse(P([x-8,y-9,x-1,y-2]),fill=(255,252,225,255))
+d.rounded_rectangle(P([136,by0-4,376,by1+4]),radius=16*S,fill=OUT)
+d.rounded_rectangle(P([140,by0,372,by1]),radius=13*S,fill=GOLD)
+d.rounded_rectangle(P([140,by1-14,372,by1]),radius=10*S,fill=GOLD_DK)
+d.rounded_rectangle(P([150,by0+5,362,by0+13]),radius=4*S,fill=GOLD_LT)
+for x,c in [(190,(70,175,255,255)),(256,(255,72,96,255)),(322,(72,212,124,255))]:
+    d.ellipse(P([x-15,by0+7,x+15,by0+37]),fill=OUT)
+    d.ellipse(P([x-12,by0+9,x+12,by0+34]),fill=c)
+    d.ellipse(P([x-7,by0+13,x-1,by0+19]),fill=(255,255,255,230))
+# shadow it casts on the head
+shadow=C(); ImageDraw.Draw(shadow).rounded_rectangle(P([146,by1-6,366,by1+14]),radius=10*S,fill=(150,30,30,110))
+shadow=shadow.filter(ImageFilter.GaussianBlur(5*S))
+cr=comp(shadow,cr)
+cr=cr.rotate(-7,resample=Image.BICUBIC,center=(256*S,by1*S))
+down(cr).save(out+"/KingCrown.png")
+
+prev=Image.new("RGBA",(W,H),(205,232,210,255))
+for n in ("KingBody","KingEyes","KingCrown"): prev=comp(prev,Image.open(out+"/"+n+".png"))
+prev.save(out+"/preview.png")

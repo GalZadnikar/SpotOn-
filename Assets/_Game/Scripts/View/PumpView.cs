@@ -25,6 +25,22 @@ namespace ExpandPuzzle
 
         public PumpData Data { get; private set; }
 
+        /// <summary>One colour per link group (a, b, c, d), used for the collar and the hose between linked pumps.</summary>
+        public static readonly Color[] LinkColors =
+        {
+            MaterialFactory.Hex(0x36D6E7), MaterialFactory.Hex(0xFF5FC8), MaterialFactory.Hex(0xFFD23E), MaterialFactory.Hex(0x8CE04A)
+        };
+        static Material[] s_LinkMaterials;
+
+        /// <summary>Shared material for a link group (1 = a).</summary>
+        public static Material LinkMaterial(int link)
+        {
+            if (s_LinkMaterials == null) s_LinkMaterials = new Material[LinkColors.Length];
+            int i = Mathf.Max(0, link - 1) % LinkColors.Length;
+            if (s_LinkMaterials[i] == null) s_LinkMaterials[i] = MaterialFactory.Toon(LinkColors[i], 0.45f, 0.2f);
+            return s_LinkMaterials[i];
+        }
+
         /// <summary>World position of the nozzle opening, for effects.</summary>
         public Vector3 NozzlePosition { get { return transform.TransformPoint(new Vector3(0f, 0.14f, 0.55f)); } }
 
@@ -77,6 +93,18 @@ namespace ExpandPuzzle
             m_Tip.localPosition = new Vector3(0f, 0.14f, 0.5f);
             m_Tip.localRotation = Quaternion.Euler(90f, 0f, 0f);
             m_Tip.localScale = new Vector3(0.27f, 0.035f, 0.27f);
+
+            // Linked pump: a collar in the group's colour, the same one the hose to its partner has.
+            if (data.link > 0)
+            {
+                var collar = Part(PrimitiveType.Cylinder, "Link collar", m_Body, LinkMaterial(data.link));
+                collar.localPosition = new Vector3(0f, 0.13f, 0f);
+                collar.localScale = new Vector3(0.8f, 0.035f, 0.8f);
+                var band = Part(PrimitiveType.Cylinder, "Link band", transform, LinkMaterial(data.link));
+                band.localPosition = new Vector3(0f, 0.14f, 0.3f);
+                band.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                band.localScale = new Vector3(0.25f, 0.025f, 0.25f);
+            }
 
             // Plunger: rod + handle
             var plunger = new GameObject("Plunger");

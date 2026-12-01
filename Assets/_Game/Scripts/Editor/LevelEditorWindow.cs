@@ -17,14 +17,14 @@ namespace ExpandPuzzle.EditorTools
         const float PanelWidth = 264f;      // left column
         const float PanelInner = 246f;      // what fits in it next to a vertical scrollbar
 
-        enum Tool { Wall, Floor, Head, Body, Target, Forbidden, PumpUp, PumpDown, PumpLeft, PumpRight, MovableWall, LooseBody, Trap, Recolor }
+        enum Tool { Wall, Floor, Head, Body, Target, Forbidden, PumpUp, PumpDown, PumpLeft, PumpRight, MovableWall, LooseBody, Trap, Recolor, Link }
 
         static readonly string[] ToolNames =
         {
             "Wall", "Floor", "Blob head", "Blob body", "Target", "Forbidden",
-            "Pump up", "Pump down", "Pump left", "Pump right", "Movable wall", "Loose body", "Trap", "Colour only"
+            "Pump up", "Pump down", "Pump left", "Pump right", "Movable wall", "Loose body", "Trap", "Colour only", "Link pumps"
         };
-        static readonly char[] ToolChars = { '#', '.', 'H', 'P', 'T', 'X', '^', 'v', '<', '>', 'W', 'B', '*', ' ' };
+        static readonly char[] ToolChars = { '#', '.', 'H', 'P', 'T', 'X', '^', 'v', '<', '>', 'W', 'B', '*', ' ', ' ' };
         static readonly string[] Ratings = { "not rated", "1", "2", "3", "4", "5", "X (bad)" };
         static readonly string[] RatingValues = { "", "1", "2", "3", "4", "5", "X" };
         static readonly string[] SectionNames = { "Base", "Test (experiments)" };
@@ -35,12 +35,14 @@ namespace ExpandPuzzle.EditorTools
             Hex(0xFF5A4F), Hex(0x3FCB6E), Hex(0xA26BF5), Hex(0xFF9F2E)
         };
         static readonly string[] ColorNames = { "coral", "green", "purple", "orange" };
+        static readonly Color[] LinkColors = { Hex(0x36D6E7), Hex(0xFF5FC8), Hex(0xFFD23E), Hex(0x8CE04A) };
 
         class EditLevel
         {
             public int w, h;
             public char[,] tile;    // [x, row], row 0 = top
             public int[,] color;    // -1 = none
+            public int[,] link;     // 0 = none, 1 = a, 2 = b ... (only on pumps)
             public int par;
             public string note = "";
             public string rating = "";
@@ -53,6 +55,7 @@ namespace ExpandPuzzle.EditorTools
         [SerializeField] bool m_Dirty;
         [SerializeField] Tool m_Tool = Tool.Floor;
         [SerializeField] int m_Color = -1;
+        [SerializeField] int m_LinkGroup = 1;
         [SerializeField] bool m_ShowSolution;
         [SerializeField] bool m_KeepBorder = true;
 
@@ -133,7 +136,7 @@ namespace ExpandPuzzle.EditorTools
 
         static EditLevel NewLevel(int w, int h)
         {
-            var l = new EditLevel { w = w, h = h, tile = new char[w, h], color = new int[w, h] };
+            var l = new EditLevel { w = w, h = h, tile = new char[w, h], color = new int[w, h], link = new int[w, h] };
             for (int x = 0; x < w; x++)
                 for (int y = 0; y < h; y++)
                 {
@@ -152,7 +155,7 @@ namespace ExpandPuzzle.EditorTools
             for (int r = 0; r < h; r++) w = Mathf.Max(w, def.rows[r].Length);
             if (w < 3 || h < 3) return NewLevel(7, 6);
 
-            var l = new EditLevel { w = w, h = h, tile = new char[w, h], color = new int[w, h] };
+            var l = new EditLevel { w = w, h = h, tile = new char[w, h], color = new int[w, h], link = new int[w, h] };
             l.par = def.par;
             l.note = def.note ?? "";
             l.rating = def.rating ?? "";
@@ -169,6 +172,11 @@ namespace ExpandPuzzle.EditorTools
                         if (cc >= '0' && cc <= '9') col = cc - '0';
                     }
                     l.color[x, r] = col;
+                    if (IsPump(l.tile[x, r]) && def.links != null && r < def.links.Length && x < def.links[r].Length)
+                    {
+                        char lc = def.links[r][x];
+                        if (lc >= 'a' && lc <= 'z') l.link[x, r] = lc - 'a' + 1;
+                    }
                 }
             return l;
         }
@@ -176,14 +184,19 @@ namespace ExpandPuzzle.EditorTools
         static LevelDef ToDef(EditLevel l)
         {
             var def = new LevelDef { par = l.par, note = l.note, rating = l.rating, section = l.section, rows = new string[l.h] };
-            bool anyColor = false;
+            bool anyColor = false, anyLink = false;
             var colors = new string[l.h];
+            var links = new string[l.h];
             for (int r = 0; r < l.h; r++)
             {
                 var row = new char[l.w];
                 var crow = new char[l.w];
+                var lrow = new char[l.w];
                 for (int x = 0; x < l.w; x++)
                 {
+                    int lk = IsPump(l.tile[x, r]) ? l.link[x, r] : 0;
+                    lrow[x] = lk > 0 ? (char)('a' + lk - 1) : '.';
+                    if (lk > 0) anyLink = true;
                     row[x] = l.tile[x, r];
                     bool takesColor = TakesColor(l.tile[x, r]);
                     int col = takesColor ? l.color[x, r] : -1;
@@ -192,9 +205,16 @@ namespace ExpandPuzzle.EditorTools
                 }
                 def.rows[r] = new string(row);
                 colors[r] = new string(crow);
+                links[r] = new string(lrow);
             }
             def.colors = anyColor ? colors : null;
+            def.links = anyLink ? links : null;
             return def;
+        }
+
+        static bool IsPump(char ch)
+        {
+            return ch == '^' || ch == 'v' || ch == '<' || ch == '>';
         }
 
         static bool TakesColor(char ch)
@@ -232,6 +252,15 @@ namespace ExpandPuzzle.EditorTools
             EditLevel l = Current;
             if (x < 0 || y < 0 || x >= l.w || y >= l.h) return;
 
+            if (tool == Tool.Link)
+            {
+                // Same letter on two or more pumps = linked. "none" unlinks.
+                if (!IsPump(l.tile[x, y]) || l.link[x, y] == m_LinkGroup) return;
+                l.link[x, y] = m_LinkGroup;
+                Changed();
+                return;
+            }
+
             if (tool == Tool.Recolor)
             {
                 if (!TakesColor(l.tile[x, y]) || l.color[x, y] == m_Color) return;
@@ -253,6 +282,7 @@ namespace ExpandPuzzle.EditorTools
             }
             l.tile[x, y] = ch;
             l.color[x, y] = col;
+            if (!IsPump(ch)) l.link[x, y] = 0;
             Changed();
         }
 
@@ -291,6 +321,7 @@ namespace ExpandPuzzle.EditorTools
 
             var tile = new char[nw, nh];
             var color = new int[nw, nh];
+            var link = new int[nw, nh];
             for (int x = 0; x < nw; x++)
                 for (int y = 0; y < nh; y++)
                 {
@@ -298,11 +329,13 @@ namespace ExpandPuzzle.EditorTools
                     int sy = !column && y >= index ? y + 1 : y;
                     tile[x, y] = l.tile[sx, sy];
                     color[x, y] = l.color[sx, sy];
+                    link[x, y] = l.link[sx, sy];
                 }
             l.w = nw;
             l.h = nh;
             l.tile = tile;
             l.color = color;
+            l.link = link;
             Changed();
         }
 
@@ -320,6 +353,7 @@ namespace ExpandPuzzle.EditorTools
 
             var tile = new char[nw, nh];
             var color = new int[nw, nh];
+            var link = new int[nw, nh];
             for (int x = 0; x < nw; x++)
                 for (int y = 0; y < nh; y++)
                 {
@@ -335,11 +369,13 @@ namespace ExpandPuzzle.EditorTools
                     int sy = !column && y > index ? y - 1 : y;
                     tile[x, y] = l.tile[sx, sy];
                     color[x, y] = l.color[sx, sy];
+                    link[x, y] = l.link[sx, sy];
                 }
             l.w = nw;
             l.h = nh;
             l.tile = tile;
             l.color = color;
+            l.link = link;
             Changed();
         }
 
@@ -352,6 +388,7 @@ namespace ExpandPuzzle.EditorTools
             int nw = l.h, nh = l.w;
             var tile = new char[nw, nh];
             var color = new int[nw, nh];
+            var link = new int[nw, nh];
             const string turn = "^>v<";   // clockwise order
             for (int x = 0; x < nw; x++)
                 for (int y = 0; y < nh; y++)
@@ -363,11 +400,13 @@ namespace ExpandPuzzle.EditorTools
                     if (dir >= 0) ch = turn[(dir + (clockwise ? 1 : 3)) % 4];
                     tile[x, y] = ch;
                     color[x, y] = l.color[sx, sy];
+                    link[x, y] = l.link[sx, sy];
                 }
             l.w = nw;
             l.h = nh;
             l.tile = tile;
             l.color = color;
+            l.link = link;
             Changed();
         }
 
@@ -409,7 +448,7 @@ namespace ExpandPuzzle.EditorTools
             if (targets == 0) { m_Status = "Place at least one target."; return; }
 
             LevelDef def = ToDef(l);
-            LevelData data = LevelData.Parse("edit", def.rows, def.colors);
+            LevelData data = LevelData.Parse("edit", def.rows, def.colors, def.links);
             SolveResult result = Solver.Solve(data, SolveLimit);
             if (result.solvable)
             {
@@ -618,6 +657,20 @@ namespace ExpandPuzzle.EditorTools
             GUILayout.Label("Paint", EditorStyles.boldLabel);
             DrawToolButtons();
             Hint("Left mouse paints, right mouse paints floor.");
+            if (m_Tool == Tool.Link)
+            {
+                EditorGUILayout.BeginHorizontal();
+                if (GUILayout.Toggle(m_LinkGroup == 0, "none", EditorStyles.miniButton, GUILayout.Width(44f))) m_LinkGroup = 0;
+                for (int g = 1; g <= 4; g++)
+                {
+                    Color old = GUI.backgroundColor;
+                    GUI.backgroundColor = LinkColors[g - 1];
+                    if (GUILayout.Toggle(m_LinkGroup == g, ((char)('a' + g - 1)).ToString(), EditorStyles.miniButton, GUILayout.Width(34f))) m_LinkGroup = g;
+                    GUI.backgroundColor = old;
+                }
+                EditorGUILayout.EndHorizontal();
+                Hint("Click pumps to give them the same letter: pressing one fires all of them, each adding its own layer. \"none\" unlinks.");
+            }
 
             GUILayout.Space(6f);
             GUILayout.Label("Colour (targets, pumps, blob)", EditorStyles.boldLabel);
@@ -702,7 +755,11 @@ namespace ExpandPuzzle.EditorTools
                     if (!repaint) continue;
 
                     var box = new Rect(r.x + 5f, r.y + Mathf.Round((r.height - icon) * 0.5f), icon, icon);
-                    if ((Tool)j == Tool.Recolor)
+                    if ((Tool)j == Tool.Link)
+                    {
+                        DrawCell(box, '>', -1, 1);
+                    }
+                    else if ((Tool)j == Tool.Recolor)
                     {
                         // Four swatches: this one changes the colour and nothing else.
                         float half = icon * 0.5f;
@@ -773,7 +830,7 @@ namespace ExpandPuzzle.EditorTools
                 m_Glyph.fontSize = Mathf.RoundToInt(size * 0.5f);
                 for (int x = 0; x < l.w; x++)
                     for (int y = 0; y < l.h; y++)
-                        DrawCell(new Rect(origin.x + x * size, origin.y + y * size, size - 1f, size - 1f), l.tile[x, y], l.color[x, y]);
+                        DrawCell(new Rect(origin.x + x * size, origin.y + y * size, size - 1f, size - 1f), l.tile[x, y], l.color[x, y], l.link[x, y]);
             }
 
             // Painting: one undo step per stroke.
@@ -821,7 +878,7 @@ namespace ExpandPuzzle.EditorTools
             else if (removeRow >= 0) RemoveLine(false, removeRow);
         }
 
-        void DrawCell(Rect r, char ch, int color)
+        void DrawCell(Rect r, char ch, int color, int link = 0)
         {
             Color wall = new Color(0.33f, 0.38f, 0.44f);
             Color floor = new Color(0.82f, 0.88f, 0.84f);
@@ -875,6 +932,17 @@ namespace ExpandPuzzle.EditorTools
             {
                 EditorGUI.DrawRect(inner, color < 0 ? new Color(0.29f, 0.65f, 0.97f) : own);
                 Glyph(r, ch.ToString(), Color.white);
+                if (link > 0)
+                {
+                    // Link letter in a coloured corner tag.
+                    float t = Mathf.Max(7f, Mathf.Round(r.width * 0.42f));
+                    var tag = new Rect(r.xMax - t, r.y, t, t);
+                    EditorGUI.DrawRect(tag, LinkColors[(link - 1) % LinkColors.Length]);
+                    int size = m_Glyph.fontSize;
+                    m_Glyph.fontSize = Mathf.Max(7, Mathf.RoundToInt(t * 0.8f));
+                    Glyph(tag, ((char)('a' + link - 1)).ToString(), new Color(0.1f, 0.1f, 0.15f));
+                    m_Glyph.fontSize = size;
+                }
             }
         }
 

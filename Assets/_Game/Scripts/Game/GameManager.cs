@@ -28,6 +28,20 @@ namespace ExpandPuzzle
         public bool lockLevels = false;
         [Tooltip("How long the celebration lasts before the next level.")]
         public float nextLevelDelay = 1.5f;
+        [Tooltip("On: the win card waits for Replay or Next. Off: it moves on to the next level by itself after Next Level Delay.")]
+        public bool waitForWinChoice = true;
+
+        int m_StarsBefore;   // best stars of this level before the current win
+        int m_WinChoice;     // 0 = not yet, 1 = next, 2 = replay
+
+        /// <summary>The player's score: best stars of every campaign level added up.</summary>
+        public static int TotalStars()
+        {
+            int total = 0;
+            for (int i = 0; i < Levels.Count; i++)
+                if (Levels.IsBase(Levels.SectionOf(i)) && !Levels.IsTemporary(i)) total += BestStars(i);
+            return total;
+        }
         [Tooltip("Turn each level the way that shows it biggest on this screen.")]
         public bool fitLevelToScreen = true;
         [Tooltip("Phones default to 30 fps. 60 makes the jelly feel smooth.")]
@@ -117,6 +131,8 @@ namespace ExpandPuzzle
                 ui.RestartClicked += Restart;
                 ui.LevelPicked += JumpToLevel;
                 ui.WinStarShown += OnWinStar;
+                ui.NextClicked += OnWinNext;
+                ui.ReplayClicked += OnWinReplay;
             }
             PressScale.Pressed += OnButtonPressed;
         }
@@ -126,6 +142,9 @@ namespace ExpandPuzzle
             sound.Play(sound.click);
             Haptics.Light();
         }
+
+        void OnWinNext() { if (m_Solved) m_WinChoice = 1; }
+        void OnWinReplay() { if (m_Solved) m_WinChoice = 2; }
 
         void OnWinStar(int index)
         {
@@ -141,6 +160,8 @@ namespace ExpandPuzzle
                 ui.RestartClicked -= Restart;
                 ui.LevelPicked -= JumpToLevel;
                 ui.WinStarShown -= OnWinStar;
+                ui.NextClicked -= OnWinNext;
+                ui.ReplayClicked -= OnWinReplay;
             }
             PressScale.Pressed -= OnButtonPressed;
         }
@@ -169,6 +190,12 @@ namespace ExpandPuzzle
                     ui.AddPickerToggle("Star particles on win", () => fx.starParticlesOnWin, () => fx.starParticlesOnWin = !fx.starParticlesOnWin);
             }
             SetupBoosters();
+            SetupTutorials();
+            if (ui != null)
+            {
+                ui.PlaceMenu(ui.undoButton != null && ui.undoButton.gameObject.activeSelf);
+                ui.SetScore(TotalStars());
+            }
             LoadLevel(index, true);
         }
 
@@ -176,6 +203,7 @@ namespace ExpandPuzzle
         {
             Vector2Int dir;
             bool isRepeat;
+            if (TutorialBlocksInput()) return;   // King Cubert is talking
             bool dragging = UpdateBlockDrag();   // a finger on a movable wall moves the wall, not the blob
             input.cellPixels = CellPixels();
             bool stepped = input.TryGetStep(out dir, out isRepeat);
@@ -294,6 +322,7 @@ namespace ExpandPuzzle
             m_Board.Ripple(m_Head, 0.06f, 16f);
             sound.Play(sound.levelStart);
             BoostersAfterLevelBuilt();
+            TutorialsAfterLevelBuilt();
         }
 
         int m_PumpStreak;    // pump presses in a row: each one sounds a little higher
@@ -341,9 +370,14 @@ public bool Step(Vector2Int dir, bool isRepeat)
 
                 if (r.pump >= 0)
                 {
-                    PumpView dry = m_Board.Pumps[r.pump];
-                    dry.Fire(false);
-                    if (fx != null) fx.Play(fx.pumpPuff, dry.NozzlePosition, dry.BlowDirection);
+                    // Nothing could grow: every pump that was set off still gives a dry stroke.
+                    if (r.pumps.Count == 0) r.pumps.Add(r.pump);
+                    for (int i = 0; i < r.pumps.Count; i++)
+                    {
+                        PumpView dry = m_Board.Pumps[r.pumps[i]];
+                        dry.Fire(false);
+                        if (fx != null) fx.Play(fx.pumpPuff, dry.NozzlePosition, dry.BlowDirection);
+                    }
                 }
 
                 m_Blob.Bump(dir);
@@ -351,13 +385,16 @@ public bool Step(Vector2Int dir, bool isRepeat)
                 Haptics.Light();
                 if (fx != null)
                 {
-                    // Puff where the blob meets whatever stopped it.
+                    // Puff on every cell where the blob meets whatever stopped it (capped, for very big blobs).
+                    int puffs = 0;
                     foreach (var c in m_Cells)
                     {
-                        if (!Play.Solid(m_Level, m_State, c.Key + dir) && !m_State.traps.Contains(c.Key + dir)) continue;
+                        Vector2Int n = c.Key + dir;
+                        if (m_Cells.ContainsKey(n)) continue;   // inside the blob: not a contact face
+                        if (!Play.Solid(m_Level, m_State, n) && !m_State.traps.Contains(n)) continue;
                         Vector3 p = m_Board.CellToWorld(c.Key, m_Blob.height * 0.6f) + new Vector3(dir.x, 0f, dir.y) * 0.5f;
                         fx.Play(fx.bump, p, new Vector3(-dir.x, 0.6f, -dir.y));
-                        break;
+                        if (++puffs >= 12) break;
                     }
                 }
                 return false;
@@ -394,10 +431,14 @@ public bool Step(Vector2Int dir, bool isRepeat)
             }
             else
             {
-                PumpData pump = m_Level.pumps[r.pump];
-                PumpView view = m_Board.Pumps[r.pump];
-                view.Fire(true);
-                if (fx != null) fx.Play(fx.pumpPuff, view.NozzlePosition, view.BlowDirection);
+                // Every pump that fired strokes at once (two pumps pushed, or a linked group).
+                PumpData pump = m_Level.pumps[r.pumps.Count > 0 ? r.pumps[0] : r.pump];
+                for (int i = 0; i < r.pumps.Count; i++)
+                {
+                    PumpView view = m_Board.Pumps[r.pumps[i]];
+                    view.Fire(true);
+                    if (fx != null) fx.Play(fx.pumpPuff, view.NozzlePosition, view.BlowDirection);
+                }
 
                 if (r.added.Count + r.merged.Count > 0) m_Blob.Grow(m_Cells, m_Head, pump.dir, pump.color);
                 else m_Blob.Startle();   // everything that grew went straight into a trap
@@ -413,6 +454,7 @@ public bool Step(Vector2Int dir, bool isRepeat)
 
             AfterChange();
             HintAfterStep(dir);
+            TutorialAfterStep(r);
             return true;
         }
 
@@ -434,7 +476,9 @@ public bool Step(Vector2Int dir, bool isRepeat)
             if (Rules.IsSolved(m_Level, m_Cells))
             {
                 m_Solved = true;
-                if (!Levels.IsTemporary(m_LevelIndex)) SaveBestStars(m_LevelIndex, Rules.StarsFor(m_Level, m_Moves));
+                int earned = Rules.StarsFor(m_Level, m_Moves);
+                m_StarsBefore = Levels.IsTemporary(m_LevelIndex) ? earned : BestStars(m_LevelIndex);
+                if (!Levels.IsTemporary(m_LevelIndex)) SaveBestStars(m_LevelIndex, earned);
                 BoostersOnSolved();
                 StartCoroutine(WinRoutine());
             }
@@ -445,8 +489,16 @@ public bool Step(Vector2Int dir, bool isRepeat)
         {
             if (m_Pieces != null) m_Pieces.SetNearby(m_Cells.Keys);   // traps next to the blob get restless
 
+            // A pump is armed when the blob touches its nozzle, or the nozzle of a pump linked to it.
+            int armedLinks = 0;
             for (int i = 0; i < m_Level.pumps.Count; i++)
-                m_Board.Pumps[i].SetArmed(m_Cells.ContainsKey(m_Level.pumps[i].Nozzle));
+                if (m_Level.pumps[i].link > 0 && m_Cells.ContainsKey(m_Level.pumps[i].Nozzle)) armedLinks |= 1 << (m_Level.pumps[i].link & 31);
+            for (int i = 0; i < m_Level.pumps.Count; i++)
+            {
+                PumpData p = m_Level.pumps[i];
+                bool linked = p.link > 0 && (armedLinks & (1 << (p.link & 31))) != 0;
+                m_Board.Pumps[i].SetArmed(m_Cells.ContainsKey(p.Nozzle) || linked);
+            }
 
             m_Badges.Clear();
             m_Covered.Clear();
@@ -564,11 +616,40 @@ public bool Step(Vector2Int dir, bool isRepeat)
 
             // Let the party be seen for a moment before the result card covers the middle.
             yield return new WaitForSeconds(0.55f);
-            if (ui != null) ui.ShowWin(m_LevelIndex + 1, Rules.StarsFor(m_Level, m_Moves), m_Moves);
-            yield return new WaitForSeconds(nextLevelDelay + (ui != null ? ui.WinExtraTime : 0f));
+            int stars = Rules.StarsFor(m_Level, m_Moves);
+            if (ui != null)
+            {
+                ui.ShowWin(m_LevelIndex + 1, stars, m_Moves);
+                ui.SuggestReplay(waitForWinChoice && stars < 3);
+            }
+            m_WinChoice = 0;
 
-            // 4. Wipe to the next level (in its own colour). A level under test simply starts again.
-            int next = Levels.IsTemporary(m_LevelIndex) ? m_LevelIndex : Levels.NextInSection(m_LevelIndex);
+            // 4. Stars that beat the best so far fly from the card into the star total.
+            int gained = Mathf.Max(0, stars - m_StarsBefore);
+            if (ui != null && gained > 0 && Levels.IsBase(Levels.SectionOf(m_LevelIndex)) && !Levels.IsTemporary(m_LevelIndex))
+            {
+                yield return new WaitForSeconds(0.3f + 0.2f * stars + 0.35f + ui.WinExtraTime * 0.5f);
+                ui.FlyStars(stars - gained, gained, TotalStars(),
+                    k => { sound.Play(sound.winStar, 1.2f + 0.12f * k); Haptics.Light(); });
+            }
+
+            // 5. Replay or Next: the player decides (or the old automatic Next after a pause).
+            if (waitForWinChoice && ui != null)
+            {
+                while (m_WinChoice == 0)
+                {
+                    var kb = UnityEngine.InputSystem.Keyboard.current;
+                    if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.nKey.wasPressedThisFrame)) m_WinChoice = 1;
+                    if (kb != null && kb.rKey.wasPressedThisFrame) m_WinChoice = 2;
+                    yield return null;
+                }
+            }
+            else yield return new WaitForSeconds(nextLevelDelay + (ui != null ? ui.WinExtraTime : 0f));
+            if (ui != null) { ui.FinishFlyingStars(); ui.SetScore(TotalStars()); }
+            sound.Play(sound.move);
+
+            // 6. Wipe to the next level (in its own colour), or to the same one again. A level under test simply starts again.
+            int next = m_WinChoice == 2 || Levels.IsTemporary(m_LevelIndex) ? m_LevelIndex : Levels.NextInSection(m_LevelIndex);
             Color wipe = theme.SurfaceColor(next);
             yield return Fade(wipe, 0f, 1f, 0.24f);
             BuildLevel(next, true);
@@ -620,6 +701,7 @@ public bool Step(Vector2Int dir, bool isRepeat)
             m_LastStars = Rules.StarsFor(m_Level, m_Moves);
             PiecesAfterUndo(snap.pieces);
             BoostersAfterUndo();
+            TutorialAfterUndo();
         }
     }
 }

@@ -11,6 +11,8 @@ namespace ExpandPuzzle
         public Vector2Int dir;
         /// <summary>-1 = plain pump (new cells copy the cell they grew from). 0+ = paints new cells that colour.</summary>
         public int color;
+        /// <summary>0 = on its own. 1+ = linked group: pressing any pump of the group fires every pump in it.</summary>
+        public int link;
 
         /// <summary>The floor cell right in front of the pump. A blob cell must stand here to use it.</summary>
         public Vector2Int Nozzle { get { return cell + dir; } }
@@ -81,7 +83,7 @@ namespace ExpandPuzzle
                     r.floor[c.x, c.y] = floor[x, y];
                 }
             foreach (var p in pumps)
-                r.pumps.Add(new PumpData { cell = RotateCell(p.cell), dir = new Vector2Int(p.dir.y, -p.dir.x), color = p.color });
+                r.pumps.Add(new PumpData { cell = RotateCell(p.cell), dir = new Vector2Int(p.dir.y, -p.dir.x), color = p.color, link = p.link });
             foreach (var t in targets) r.targets[RotateCell(t.Key)] = t.Value;
             foreach (var f in forbidden) r.forbidden.Add(RotateCell(f));
             foreach (var c in startCells) r.startCells.Add(RotateCell(c));
@@ -108,8 +110,11 @@ namespace ExpandPuzzle
         ///
         /// Optional colour layer, same size: a digit on top of a pump, target or blob cell gives it
         /// that colour (0 = the blob's own colour, 1 = second colour, ...). Anything else = no colour.
+        ///
+        /// Optional link layer, same size: the same letter (a, b, c ...) on two or more pumps links them,
+        /// so pressing one fires all of them.
         /// </summary>
-        public static LevelData Parse(string name, string[] rows, string[] colorRows = null)
+        public static LevelData Parse(string name, string[] rows, string[] colorRows = null, string[] linkRows = null)
         {
             var lvl = new LevelData();
             lvl.name = name;
@@ -138,6 +143,12 @@ namespace ExpandPuzzle
                         char cc = colorRows[r][x];
                         if (cc >= '0' && cc <= '9') color = cc - '0';
                     }
+                    int link = 0;
+                    if (linkRows != null && r < linkRows.Length && x < linkRows[r].Length)
+                    {
+                        char lc = linkRows[r][x];
+                        if (lc >= 'a' && lc <= 'z') link = lc - 'a' + 1;
+                    }
 
                     switch (ch)
                     {
@@ -149,10 +160,10 @@ namespace ExpandPuzzle
                         case 'W': lvl.floor[x, y] = true; lvl.blocks.Add(c); break;
                         case 'B': lvl.floor[x, y] = true; lvl.loose[c] = Mathf.Max(0, color); break;
                         case '*': lvl.floor[x, y] = true; lvl.traps.Add(c); break;
-                        case '^': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.up, color = color }); break;
-                        case 'v': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.down, color = color }); break;
-                        case '<': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.left, color = color }); break;
-                        case '>': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.right, color = color }); break;
+                        case '^': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.up, color = color, link = link }); break;
+                        case 'v': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.down, color = color, link = link }); break;
+                        case '<': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.left, color = color, link = link }); break;
+                        case '>': lvl.pumps.Add(new PumpData { cell = c, dir = Vector2Int.right, color = color, link = link }); break;
                         default: break; // wall
                     }
                 }
@@ -201,6 +212,38 @@ namespace ExpandPuzzle
                 if (p.dir == -inputDir && cells.ContainsKey(p.Nozzle)) return i;
             }
             return -1;
+        }
+
+        /// <summary>
+        /// Every pump one push sets off, in level order: each pump whose nozzle the blob touches while
+        /// pushing towards it, plus every pump linked to one of those. Each of them fires once.
+        /// </summary>
+        public static void PumpsToFire(LevelData lvl, Dictionary<Vector2Int, int> cells, Vector2Int inputDir, List<int> into)
+        {
+            into.Clear();
+            int links = 0;   // bit set of link groups that were pressed
+            for (int i = 0; i < lvl.pumps.Count; i++)
+            {
+                var p = lvl.pumps[i];
+                if (p.dir == -inputDir && cells.ContainsKey(p.Nozzle) && p.link > 0) links |= 1 << (p.link & 31);
+            }
+            for (int i = 0; i < lvl.pumps.Count; i++)
+            {
+                var p = lvl.pumps[i];
+                bool pushed = p.dir == -inputDir && cells.ContainsKey(p.Nozzle);
+                bool linked = p.link > 0 && (links & (1 << (p.link & 31))) != 0;
+                if (pushed || linked) into.Add(i);
+            }
+        }
+
+        /// <summary>True when the pump is linked to at least one other pump.</summary>
+        public static bool IsLinked(LevelData lvl, int pump)
+        {
+            int link = lvl.pumps[pump].link;
+            if (link <= 0) return false;
+            for (int i = 0; i < lvl.pumps.Count; i++)
+                if (i != pump && lvl.pumps[i].link == link) return true;
+            return false;
         }
 
         /// <summary>
