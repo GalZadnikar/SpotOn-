@@ -31,7 +31,7 @@ namespace ExpandPuzzle
             public void OnPointerClick(PointerEventData eventData) { if (clicked != null) clicked(); }
         }
 
-        const float CharsPerSecond = 48f;
+        const float CharsPerSecond = 75f;   // quick: a short line is there before the player taps
         const float KingWidth = 340f, KingHeight = 399f;
 
         RectTransform m_Root, m_Panel, m_King, m_KingBody, m_Crown, m_Ring, m_Hand, m_BubbleRt, m_Skip;

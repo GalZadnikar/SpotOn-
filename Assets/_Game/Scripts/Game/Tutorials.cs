@@ -40,7 +40,7 @@ namespace ExpandPuzzle
         /// <summary>Learn by doing: the hand guides the player's moves until this goal is reached.</summary>
         public TutorialGoal guide;
         /// <summary>Said when the goal is reached and the level is not solved yet.</summary>
-        public string handOver = "You've got it! Now finish the level on your own.";
+        public string handOver = "";   // empty: the hand simply goes away when the goal is reached
         /// <summary>A booster tutorial: this button stays hidden until the tutorial brings it out.</summary>
         public BoosterType? booster;
 
@@ -51,8 +51,8 @@ namespace ExpandPuzzle
         public TutorialLine[] practiceProblem;
         /// <summary>Said right after the booster's button pops in.</summary>
         public TutorialLine[] practiceUse;
-        /// <summary>Said when the training board is solved, before the real level comes back.</summary>
-        public TutorialLine[] practiceDone;
+        /// <summary>Shown in the booster banner ("Bomb unlocked!") when the real level comes back.</summary>
+        public string unlockedText;
         public bool IsPractice { get { return practiceRows != null && practiceRows.Length > 0; } }
 
         // ---- booster used on the real level (star shower on the first forbidden level).
@@ -82,17 +82,15 @@ namespace ExpandPuzzle
         const string Gold = "<color=#E09A12>";
         const string End = "</color>";
 
+        // Short on purpose: one line per tutorial (two for the very first), the hand shows the rest.
+
         public static readonly TutorialDef Basics = new TutorialDef
         {
             id = "basics",
             lines = new[]
             {
-                new TutorialLine("Hello! I'm " + Gold + KingName + End + ", ruler of all things square. Let me show you around!"),
-                new TutorialLine("This squishy fellow is your blob. " + Coral + "Swipe" + End + " to slide it one tile at a time.", TutorialFocus.Blob),
-                new TutorialLine("That's a " + Coral + "pump" + End + ". Walk onto the tile in front of it, then push into it...", TutorialFocus.Pump),
-                new TutorialLine("...and your blob grows one whole layer in the direction the pump blows!", TutorialFocus.Pump),
-                new TutorialLine("Cover every tile with a " + Coral + "dot" + End + " to win. Fewer moves earn more stars!", TutorialFocus.Target),
-                new TutorialLine("Your turn! " + Gold + "Follow my hand" + End + " and I'll walk you through it."),
+                new TutorialLine("Hi, I'm " + Gold + KingName + End + "! " + Coral + "Swipe" + End + " to slide your blob.", TutorialFocus.Blob),
+                new TutorialLine("Push into a " + Coral + "pump" + End + " to grow, then cover every dot. Follow my hand!", TutorialFocus.Pump),
             },
             guide = TutorialGoal.Solve
         };
@@ -102,8 +100,7 @@ namespace ExpandPuzzle
             id = "double_pump",
             lines = new[]
             {
-                new TutorialLine("Pumps side by side! Touch both nozzles at once and push...", TutorialFocus.PumpPair),
-                new TutorialLine("...and " + Coral + "both fire" + End + ": two layers in a single push. Use it - or avoid it!", TutorialFocus.PumpPair),
+                new TutorialLine("Pumps side by side fire " + Coral + "together" + End + ": two layers in one push!", TutorialFocus.PumpPair),
             }
         };
 
@@ -112,8 +109,7 @@ namespace ExpandPuzzle
             id = "forbidden",
             lines = new[]
             {
-                new TutorialLine("See the " + Grey + "grey tiles with a cross" + End + "? Those are forbidden.", TutorialFocus.Forbidden),
-                new TutorialLine("Your blob may cross them, but must not cover any of them when you finish. Bigger is not always better!", TutorialFocus.Forbidden),
+                new TutorialLine(Grey + "Crossed tiles" + End + " are forbidden: don't finish on them!", TutorialFocus.Forbidden),
             }
         };
 
@@ -122,9 +118,7 @@ namespace ExpandPuzzle
             id = "colour",
             lines = new[]
             {
-                new TutorialLine("Ooh, a " + Coral + "coloured pump" + End + "! Every cell it adds comes out in its colour.", TutorialFocus.ColorPump),
-                new TutorialLine("Coloured dots only count when a cell of " + Coral + "the same colour" + End + " sits on them.", TutorialFocus.ColorTarget),
-                new TutorialLine("Let me show you - follow my hand!"),
+                new TutorialLine("This pump adds " + Coral + "coloured" + End + " blocks - coloured dots need them. Follow my hand!", TutorialFocus.ColorPump),
             },
             guide = TutorialGoal.ColorPump
         };
@@ -134,9 +128,7 @@ namespace ExpandPuzzle
             id = "movable_wall",
             lines = new[]
             {
-                new TutorialLine("The wall with " + Gold + "yellow studs" + End + " can move! Drag it with your finger.", TutorialFocus.MovableWall),
-                new TutorialLine("Park it where growth should stop. Each drag costs one move.", TutorialFocus.MovableWall),
-                new TutorialLine("Watch my hand, then drag it yourself!"),
+                new TutorialLine("Walls with " + Gold + "yellow studs" + End + " can be dragged. Watch my hand!", TutorialFocus.MovableWall),
             },
             guide = TutorialGoal.MovableWall
         };
@@ -146,9 +138,7 @@ namespace ExpandPuzzle
             id = "loose_body",
             lines = new[]
             {
-                new TutorialLine("A sleepy blob piece! Push into it and it " + Coral + "joins your blob" + End + ".", TutorialFocus.Loose),
-                new TutorialLine("Your blob stays where it is on that move - only the new piece is added. Which side you push from decides the shape.", TutorialFocus.Loose),
-                new TutorialLine("Follow my hand and pick it up!"),
+                new TutorialLine("Push into a " + Coral + "sleepy piece" + End + " and it joins your blob. Follow my hand!", TutorialFocus.Loose),
             },
             guide = TutorialGoal.Loose
         };
@@ -158,10 +148,7 @@ namespace ExpandPuzzle
             id = "trap",
             lines = new[]
             {
-                new TutorialLine("Careful - a " + Gold + "spike trap" + End + "! Any blob cell that lands on it is destroyed.", TutorialFocus.Trap),
-                new TutorialLine("It " + Coral + "stays armed" + End + ", so drag your shape across it to carve away exactly the part you don't need.", TutorialFocus.Trap),
-                new TutorialLine("Don't worry, it will never take your whole blob.", TutorialFocus.Trap),
-                new TutorialLine("Follow my hand and let the trap do the cutting!"),
+                new TutorialLine(Gold + "Spikes" + End + " destroy blocks that land on them - use them to cut! Follow my hand.", TutorialFocus.Trap),
             },
             guide = TutorialGoal.Trap
         };
@@ -171,9 +158,7 @@ namespace ExpandPuzzle
             id = "linked_pumps",
             lines = new[]
             {
-                new TutorialLine("These pumps share a " + Coral + "coloured collar and hose" + End + ": they are linked!", TutorialFocus.LinkedPump),
-                new TutorialLine("Push into one and every linked pump fires too, each growing its own way.", TutorialFocus.LinkedPump),
-                new TutorialLine("Follow my hand and try it!"),
+                new TutorialLine(Coral + "Linked pumps" + End + " fire together. Follow my hand!", TutorialFocus.LinkedPump),
             },
             guide = TutorialGoal.Linked
         };
@@ -185,7 +170,7 @@ namespace ExpandPuzzle
             booster = BoosterType.Hint,
             lines = new[]
             {
-                new TutorialLine("Stuck? My " + Gold + "light bulb" + End + " shows you the next move of the best solution.", TutorialFocus.BoosterHint),
+                new TutorialLine("Stuck? The " + Gold + "bulb" + End + " shows your next move.", TutorialFocus.BoosterHint),
             }
         };
 
@@ -197,13 +182,12 @@ namespace ExpandPuzzle
             afterFirstMove = true,
             lines = new[]
             {
-                new TutorialLine("Made a slip? " + Gold + "Step back" + End + " takes your last move back - the move counter too, so your stars are safe.", TutorialFocus.BoosterStepBack),
+                new TutorialLine(Gold + "Step back" + End + " undoes your last move - the move count too.", TutorialFocus.BoosterStepBack),
             }
         };
 
-        // The star shower is shown on the first level with forbidden tiles: right after the forbidden tiles are
-        // explained, the player has to tap it (free) and it clears every cross. The bomb is learnt on a small
-        // training board before the next level with forbidden tiles: it can only be finished with the bomb.
+        // Star shower: handed over on the first level with forbidden tiles and used right there (forced, free).
+        // Bomb: a small training board, opened before a later level with forbidden tiles (see PracticeFor).
 
         public static readonly TutorialDef StarLevel = new TutorialDef
         {
@@ -213,13 +197,9 @@ namespace ExpandPuzzle
             forceUse = true,
             lines = new[]
             {
-                new TutorialLine("Here's a present to start with: the " + Gold + "star shower" + End + "!", TutorialFocus.BoosterClear),
-                new TutorialLine("It turns every " + Grey + "forbidden tile" + End + " into plain floor - for this level only. Tap it!", TutorialFocus.BoosterClear),
-            },
-            afterUse = new[]
-            {
-                new TutorialLine("Poof - no more crosses! Use it whenever a forbidden tile is in your way. Now finish the level."),
+                new TutorialLine("A gift: the " + Gold + "star shower" + End + " clears " + Grey + "forbidden tiles" + End + ". Tap it!", TutorialFocus.BoosterClear),
             }
+            // no afterUse line: the tiles turning into floor says it all
         };
 
         public static readonly TutorialDef BombPractice = new TutorialDef
@@ -230,8 +210,7 @@ namespace ExpandPuzzle
             guide = TutorialGoal.Shape,
             lines = new[]
             {
-                new TutorialLine("Training time! A quick new trick before the next level."),
-                new TutorialLine("Pump the blob long and slide it onto the " + Coral + "dots" + End + ". " + Gold + "Follow my hand!" + End, TutorialFocus.Blob),
+                new TutorialLine("Quick training - follow my hand!", TutorialFocus.Blob),
             },
             practiceRows = new[]
             {
@@ -241,19 +220,11 @@ namespace ExpandPuzzle
                 ">H..#",
                 "#####",
             },
-            practiceProblem = new[]
-            {
-                new TutorialLine("Oh no! A " + Grey + "forbidden tile" + End + " sits right between the dots, and your blob is on it.", TutorialFocus.Forbidden),
-            },
             practiceUse = new[]
             {
-                new TutorialLine("Time for the " + Gold + "bomb" + End + "! It blows one block off your blob.", TutorialFocus.BoosterPop),
-                new TutorialLine("Tap the bomb, then tap the block on the forbidden tile!", TutorialFocus.BoosterPop),
+                new TutorialLine("A block is on a " + Grey + "forbidden tile" + End + "! Tap the " + Gold + "bomb" + End + ", then that block.", TutorialFocus.BoosterPop),
             },
-            practiceDone = new[]
-            {
-                new TutorialLine("Boom! The bomb is yours now. Use it when a block is where it shouldn't be."),
-            }
+            unlockedText = "Use it when a block is where it shouldn't be."
         };
 
         /// <summary>Every tutorial, for listing and resetting.</summary>

@@ -80,6 +80,15 @@ namespace ExpandPuzzle
             bool isBase = Levels.SectionOf(m_LevelIndex) == Levels.BaseSection;
             int baseNumber = isBase && !Levels.IsTemporary(m_LevelIndex) ? Levels.NumberInSection(m_LevelIndex) : 0;
             List<TutorialDef> queue = Tutorials.For(m_Level, baseNumber, m_Bar != null);
+            // No chains of talks: the level's own new things, plus at most one booster. A booster that is
+            // used right here (star shower on the first forbidden level) belongs to the level and stays;
+            // a talk-only booster waits for a level with nothing else to explain (its button stays hidden).
+            List<TutorialDef> features = queue.FindAll(t => !t.needsBoosters);
+            List<TutorialDef> boosterTalks = queue.FindAll(t => t.needsBoosters);
+            TutorialDef forced = boosterTalks.Find(t => t.forceUse);
+            queue = features;
+            if (forced != null) queue.Add(forced);
+            else if (features.Count == 0 && boosterTalks.Count > 0) queue.Add(boosterTalks[0]);
             if (queue.Count > 0) m_TutorialRoutine = StartCoroutine(TutorialRoutine(queue));
         }
 

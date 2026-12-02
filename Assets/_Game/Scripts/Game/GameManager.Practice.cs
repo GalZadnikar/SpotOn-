@@ -9,7 +9,7 @@ namespace ExpandPuzzle
     /// Before a level where the booster helps, the game plays a small board that can only be finished with it:
     ///  1. King Cubert sets it up and the hand walks the blob into place (forbidden tiles count as dots for that),
     ///  2. he points out the problem, the booster's button pops in, the hand taps it (and, for the bomb, the block),
-    ///  3. solved: he hands the booster over and the real level comes back.
+    ///  3. solved: back to the real level, where a banner says the booster is unlocked.
     /// Boosters are free on a training board. Leaving it through the menu counts as seen.
     /// </summary>
     public partial class GameManager
@@ -152,7 +152,7 @@ namespace ExpandPuzzle
                 if (m_Guide == null && !m_Coach.IsOpen && !m_Solved)
                 {
                     // Went a way the hand can't lead back from (pumped too often): start the board over.
-                    yield return Say(new[] { new TutorialLine("Oops, that went a bit too far. Let's start over!") });
+                    yield return Say(new[] { new TutorialLine("Oops, too far - again!") });
                     Restart();
                     yield break;
                 }
@@ -179,7 +179,7 @@ namespace ExpandPuzzle
                 if (BrokenPractice())
                 {
                     if (m_HintHand != null) m_HintHand.Hide();
-                    yield return Say(new[] { new TutorialLine("Oops, that block was needed! Let's try again.") });
+                    yield return Say(new[] { new TutorialLine("Oops, that block was needed - again!") });
                     Restart();
                     yield break;
                 }
@@ -257,7 +257,6 @@ namespace ExpandPuzzle
             if (fx != null) fx.Play(fx.WinBurst, m_Blob.TopCenter + Vector3.up * 0.2f);
             yield return new WaitForSeconds(0.7f);
 
-            if (def != null) yield return Say(def.practiceDone);
             yield return LeavePractice();
         }
 
@@ -265,6 +264,7 @@ namespace ExpandPuzzle
         IEnumerator LeavePractice()
         {
             if (m_Practice == null) yield break;
+            TutorialDef done = m_Practice;
             Tutorials.MarkSeen(m_Practice);
             m_Practice = null;
             m_ShapeLevel = null;
@@ -274,6 +274,12 @@ namespace ExpandPuzzle
             Color wipe = theme.SurfaceColor(back);
             yield return Fade(wipe, 0f, 1f, 0.24f);
             BuildLevel(back, true);
+            // No more talk: the button bounces and a banner says it is yours now.
+            if (m_Bar != null && done.booster.HasValue && !string.IsNullOrEmpty(done.unlockedText))
+            {
+                m_Bar.Punch(done.booster.Value);
+                m_Bar.Toast(done.booster.Value, Boosters.Title(done.booster.Value) + " unlocked!", done.unlockedText, 3f);
+            }
             yield return Fade(wipe, 1f, 0f, 0.3f);
         }
 
