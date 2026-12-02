@@ -1,0 +1,139 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace ExpandPuzzle
+{
+    /// <summary>Little decorations of the fruit skin, each with one shared material.</summary>
+    public enum FruitPart { Seed, KiwiSeed, Cream, Leaf, LeafLight, Stem, Crown, Blush, Moustache, Speck, Dimple }
+
+    /// <summary>
+    /// The skin: in the fruit skin every colour is worn by a fruit (see <see cref="Fruits"/>). Colour stays
+    /// what the rules look at, so blob, pumps, targets and marks all switch together through the same
+    /// per-colour materials. <see cref="ApplySkin"/> runs at every level start, right after the palette.
+    /// </summary>
+    public partial class GameTheme
+    {
+        [System.NonSerialized] bool m_FruitOn;
+        [System.NonSerialized] int m_FruitShift;
+        [System.NonSerialized] Material[] m_SkinByColor;
+        [System.NonSerialized] Material[] m_BandByColor;
+        [System.NonSerialized] Dictionary<FruitPart, Material> m_FruitParts;
+
+        /// <summary>True while the fruit skin is on for the current level.</summary>
+        public bool FruitSkin { get { return m_FruitOn; } }
+
+        /// <summary>Index into <see cref="Fruits.All"/> for a colour, or -1 when that colour is not a fruit (classic skin, or more colours than fruits).</summary>
+        public int FruitIndexOf(int color)
+        {
+            if (!m_FruitOn || color < 0 || color >= Fruits.Count) return -1;
+            return (color + m_FruitShift) % Fruits.Count;
+        }
+
+        public bool TryFruit(int color, out FruitLook look)
+        {
+            int f = FruitIndexOf(color);
+            look = f >= 0 ? Fruits.All[f] : default(FruitLook);
+            return f >= 0;
+        }
+
+        /// <summary>The colour a colour index is shown in right now: its fruit's flesh, or the classic colour.</summary>
+        public Color EffectiveColor(int color)
+        {
+            int f = FruitIndexOf(color);
+            if (f >= 0) return Fruits.All[f].flesh;
+            if (cellColors == null || cellColors.Length == 0) return Color.white;
+            return cellColors[Mathf.Clamp(color, 0, cellColors.Length - 1)];
+        }
+
+        /// <summary>Sides of the blob in the fruit skin (rind, peel), one per colour.</summary>
+        public Material[] SkinMaterials { get { return m_SkinByColor; } }
+        /// <summary>A stripe between flesh and skin (the white of a watermelon), one per colour.</summary>
+        public Material[] BandMaterials { get { return m_BandByColor; } }
+
+        public Material SkinMaterial(int color)
+        {
+            return m_SkinByColor[Mathf.Clamp(color, 0, m_SkinByColor.Length - 1)];
+        }
+
+        public Material BandMaterial(int color)
+        {
+            return m_BandByColor[Mathf.Clamp(color, 0, m_BandByColor.Length - 1)];
+        }
+
+        public Material FruitPartMaterial(FruitPart part)
+        {
+            if (m_FruitParts == null) m_FruitParts = new Dictionary<FruitPart, Material>();
+            Material m;
+            if (m_FruitParts.TryGetValue(part, out m) && m != null) return m;
+            switch (part)
+            {
+                case FruitPart.Seed:      m = MaterialFactory.Toon(MaterialFactory.Hex(0x3A1A1A), 0.3f, 0f); break;
+                case FruitPart.KiwiSeed:  m = MaterialFactory.Toon(MaterialFactory.Hex(0x1E2A12), 0.3f, 0f); break;
+                case FruitPart.Cream:     m = MaterialFactory.Toon(MaterialFactory.Hex(0xE9F3C8), 0f, 0f); break;
+                case FruitPart.Leaf:      m = MaterialFactory.Toon(MaterialFactory.Hex(0x3FA34D), 0.15f, 0f); break;
+                case FruitPart.LeafLight: m = MaterialFactory.Toon(MaterialFactory.Hex(0x56BE5E), 0.15f, 0f); break;
+                case FruitPart.Stem:      m = MaterialFactory.Toon(MaterialFactory.Hex(0x6B3F12), 0f, 0f); break;
+                case FruitPart.Crown:     m = MaterialFactory.Toon(MaterialFactory.Hex(0x23246B), 0.15f, 0f); break;
+                case FruitPart.Blush:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xFF8FA3)); break;
+                case FruitPart.Moustache: m = MaterialFactory.Toon(MaterialFactory.Hex(0x1B1C4D), 0.2f, 0f); break;
+                case FruitPart.Speck:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xA3A9F7)); break;
+                default:                  m = MaterialFactory.Toon(MaterialFactory.Hex(0xE07210), 0f, 0f); break;   // orange peel dimple
+            }
+            m.name = "Fruit " + part;
+            m_FruitParts[part] = m;
+            return m;
+        }
+
+        /// <summary>
+        /// Switches the per-colour materials to the skin for this level. In the fruit skin the fruits move on
+        /// by one every <see cref="Skins.FruitEvery"/> levels. Classic puts the original colours back.
+        /// </summary>
+        public void ApplySkin(int levelIndex)
+        {
+            Prepare();
+            m_FruitOn = Skins.IsFruit;
+            m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Count : 0;
+
+            int n = ColorCount;
+            if (m_SkinByColor == null || m_SkinByColor.Length != n)
+            {
+                m_SkinByColor = new Material[n];
+                m_BandByColor = new Material[n];
+                for (int i = 0; i < n; i++)
+                {
+                    m_SkinByColor[i] = new Material(blob) { name = "Blob skin " + i };
+                    m_BandByColor[i] = new Material(blob) { name = "Blob band " + i };
+                }
+            }
+
+            Color shadeSum = Color.clear;
+            for (int i = 0; i < n; i++)
+            {
+                Color c = EffectiveColor(i);
+                MaterialFactory.Tint(m_BlobByColor[i], c);
+                MaterialFactory.Tint(m_MarkByColor[i], c);
+                MaterialFactory.Tint(m_PumpByColor[i], c);
+
+                float h, s, v;
+                Color.RGBToHSV(c, out h, out s, out v);
+                MaterialFactory.Tint(m_GrooveByColor[i], Color.HSVToRGB(h, Mathf.Clamp01(s * 1.1f), v * 0.6f));
+                MaterialFactory.Tint(m_GrooveEdgeByColor[i], Color.Lerp(c, Color.white, 0.5f));
+
+                FruitLook look;
+                Color skin = TryFruit(i, out look) ? look.skin : MaterialFactory.Shade(c);
+                Color band = TryFruit(i, out look) ? look.band : skin;
+                MaterialFactory.Tint(m_SkinByColor[i], skin);
+                MaterialFactory.Tint(m_BandByColor[i], band);
+
+                shadeSum += MaterialFactory.ShadeTint(c);
+            }
+
+            if (m_BlobBlend != null && m_BlobBlend.HasProperty("_SColor"))
+            {
+                shadeSum /= n;
+                shadeSum.a = 1f;
+                m_BlobBlend.SetColor("_SColor", shadeSum);
+            }
+        }
+    }
+}

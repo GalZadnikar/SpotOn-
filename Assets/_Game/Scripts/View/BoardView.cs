@@ -8,7 +8,7 @@ namespace ExpandPuzzle
     /// Builds the 3D board for a level. The playfield is a pit sunk into one endless surface,
     /// so board and background read as a single piece.
     /// </summary>
-    public class BoardView : MonoBehaviour
+    public partial class BoardView : MonoBehaviour
     {
         public const float WallHeight = 0.34f;
         public const float PitDepth = 0.2f;
@@ -180,8 +180,7 @@ namespace ExpandPuzzle
                     Transform dot = null;
                     if (level.targets.TryGetValue(c, out need))
                     {
-                        tile = Part("Target", tiles, tileMesh, theme.target);
-                        dot = Part("Dot", tile, dotMesh, theme.MarkMaterial(need));
+                        tile = BuildTarget(tiles, tileMesh, dotMesh, need, out dot);   // look: Skins.Targets (BoardView.Targets.cs)
                     }
                     else if (level.forbidden.Contains(c))
                     {
@@ -577,6 +576,7 @@ namespace ExpandPuzzle
         {
             for (int i = 0; i < m_Meshes.Count; i++)
                 if (m_Meshes[i] != null) Destroy(m_Meshes[i]);
+            DestroyTargetMaterials();
         }
     }
 }

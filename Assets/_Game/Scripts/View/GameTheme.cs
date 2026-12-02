@@ -31,7 +31,7 @@ namespace ExpandPuzzle
     /// At runtime the game works on copies, so recolouring never touches the assets.
     /// </summary>
     [System.Serializable]
-    public class GameTheme
+    public partial class GameTheme
     {
         [Header("Board")]
         public Material boardSurface;
@@ -244,7 +244,7 @@ namespace ExpandPuzzle
 
         public Color CellColor(int color)
         {
-            return cellColors[Mathf.Clamp(color, 0, cellColors.Length - 1)];
+            return EffectiveColor(color);   // fruit skin: the fruit's flesh (GameTheme.Skins.cs)
         }
     }
 

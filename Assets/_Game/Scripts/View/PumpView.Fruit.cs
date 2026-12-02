@@ -1,0 +1,98 @@
+using UnityEngine;
+
+namespace ExpandPuzzle
+{
+    /// <summary>
+    /// Fruit skin pump (concept A, "squeeze bulb"): a round soft bulb in the fruit's flesh with its skin
+    /// round the bottom, a short neck into the usual nozzle, and no plunger. Every stroke squashes it flat
+    /// and it springs back (the body squash in Update is stronger for a bulb). The supply blocks behind it
+    /// stay cubes, with a skin layer round their bottom.
+    /// </summary>
+    public partial class PumpView
+    {
+        bool m_IsBulb;
+        float m_SquashGain = 1f;
+        int m_FruitColor = -1;
+        GameTheme m_FruitTheme;
+        Mesh m_SupplyRindMesh;
+
+        const float BulbZ = -0.06f;
+
+        /// <returns>False when this pump is not a fruit (classic skin): the normal body is built instead.</returns>
+        bool BuildFruitBulb(GameTheme theme, int color, Material flesh)
+        {
+            m_FruitTheme = theme;
+            FruitLook look;
+            if (theme == null || !theme.TryFruit(color, out look)) return false;
+            m_FruitColor = color;
+            m_IsBulb = true;
+            m_SquashGain = 2.2f;
+
+            Material skin = theme.SkinMaterial(color);
+            Vector3 c = new Vector3(0f, 0.27f, BulbZ);
+
+            Transform bulb = FruitParts.Prim(PrimitiveType.Sphere, "Bulb", m_Body, flesh, c, new Vector3(0.66f, 0.54f, 0.66f));
+            bulb.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            FruitParts.Prim(PrimitiveType.Sphere, "Bulb skin", m_Body, skin, new Vector3(0f, 0.15f, BulbZ), new Vector3(0.7f, 0.34f, 0.7f));
+            if (look.kind == FruitKind.Watermelon)
+                FruitParts.Prim(PrimitiveType.Cylinder, "Bulb band", m_Body, theme.BandMaterial(color), new Vector3(0f, 0.215f, BulbZ), new Vector3(0.69f, 0.012f, 0.69f));
+
+            // Neck from the bulb into the nozzle.
+            FruitParts.Prim(PrimitiveType.Cylinder, "Neck", m_Body, skin, new Vector3(0f, 0.14f, 0.25f), new Vector3(0.17f, 0.06f, 0.17f), new Vector3(90f, 0f, 0f));
+
+            // Highlight: a soft shine on the upper left.
+            FruitParts.Prim(PrimitiveType.Sphere, "Shine", m_Body, theme.eyeShine, OnBulb(c, 50f, 215f, 0.995f), new Vector3(0.11f, 0.03f, 0.06f), new Vector3(0f, 35f, 30f));
+
+            switch (look.kind)
+            {
+                case FruitKind.Watermelon:
+                    for (int k = 0; k < 5; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Seed", m_Body, theme.FruitPartMaterial(FruitPart.Seed),
+                            OnBulb(c, 38f + (k % 2) * 16f, k * 72f + 20f, 0.99f), new Vector3(0.04f, 0.03f, 0.06f), new Vector3(0f, k * 72f, 0f));
+                    break;
+                case FruitKind.Kiwi:
+                    FruitParts.Prim(PrimitiveType.Sphere, "Core", m_Body, theme.FruitPartMaterial(FruitPart.Cream),
+                        c + Vector3.up * 0.262f, new Vector3(0.2f, 0.03f, 0.2f));
+                    for (int k = 0; k < 6; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Seed", m_Body, theme.FruitPartMaterial(FruitPart.KiwiSeed),
+                            OnBulb(c, 30f, k * 60f, 0.995f), new Vector3(0.03f, 0.02f, 0.05f), new Vector3(0f, 90f - k * 60f, 0f));
+                    break;
+                case FruitKind.Blueberry:
+                    FruitParts.BlueberryTop(m_Body, theme, c + Vector3.up * 0.26f, 1.2f);
+                    for (int k = 0; k < 3; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Speck", m_Body, theme.FruitPartMaterial(FruitPart.Speck),
+                            OnBulb(c, 55f, k * 120f + 40f, 0.995f), new Vector3(0.05f, 0.012f, 0.05f));
+                    break;
+                default:
+                    FruitParts.OrangeTop(m_Body, theme, c + Vector3.up * 0.26f, 1.2f);
+                    for (int k = 0; k < 5; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Dimple", m_Body, theme.FruitPartMaterial(FruitPart.Dimple),
+                            OnBulb(c, 45f + (k % 2) * 15f, k * 72f, 0.995f), new Vector3(0.035f, 0.01f, 0.035f));
+                    break;
+            }
+            return true;
+        }
+
+        /// <summary>A point on the bulb's surface: <paramref name="fromTop"/> degrees down from the top, <paramref name="around"/> degrees round.</summary>
+        static Vector3 OnBulb(Vector3 center, float fromTop, float around, float scale)
+        {
+            float p = fromTop * Mathf.Deg2Rad, a = around * Mathf.Deg2Rad;
+            return center + new Vector3(Mathf.Sin(p) * Mathf.Cos(a) * 0.33f, Mathf.Cos(p) * 0.27f, Mathf.Sin(p) * Mathf.Sin(a) * 0.33f) * scale;
+        }
+
+        /// <summary>Fruit supply blocks get the fruit's skin round their bottom.</summary>
+        void FruitSupplyRind(Transform block)
+        {
+            if (m_FruitColor < 0 || m_FruitTheme == null) return;
+            if (m_SupplyRindMesh == null)
+            {
+                m_SupplyRindMesh = CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.262f, 0.138f, 0f, 0.12f, 0.02f, false));
+                m_SupplyRindMesh.name = "PumpSupplySkin";
+            }
+            var go = new GameObject("Skin");
+            go.transform.SetParent(block, false);
+            go.AddComponent<MeshFilter>().sharedMesh = m_SupplyRindMesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = m_FruitTheme.SkinMaterial(m_FruitColor);
+        }
+    }
+}

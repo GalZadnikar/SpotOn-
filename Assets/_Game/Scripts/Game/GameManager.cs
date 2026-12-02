@@ -192,6 +192,7 @@ namespace ExpandPuzzle
             }
             SetupBoosters();
             SetupTutorials();
+            SetupSkins();
             if (ui != null)
             {
                 ui.PlaceMenu(ui.undoButton != null && ui.undoButton.gameObject.activeSelf);
@@ -278,6 +279,7 @@ namespace ExpandPuzzle
 
             // The board colour changes every few levels.
             theme.ApplyPalette(m_LevelIndex);
+            theme.ApplySkin(m_LevelIndex);   // classic or fruit (GameManager.Skins.cs)
             Color surface = theme.SurfaceColor(m_LevelIndex);
 
             var boardGo = new GameObject("Board - " + m_Level.name);

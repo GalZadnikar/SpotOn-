@@ -20,7 +20,7 @@ namespace ExpandPuzzle
     /// Game logic is instant; this class only makes it look alive (glide, squash, wobble, blink)
     /// and shows what each cell is standing on (check, wrong colour, forbidden).
     /// </summary>
-    public class BlobView : MonoBehaviour
+    public partial class BlobView : MonoBehaviour
     {
         // Shape values come from the theme (GameManager > Theme > Blob shape), where they are saved
         // and can be changed while playing. They are copied here before every rebuild.
@@ -185,6 +185,7 @@ namespace ExpandPuzzle
 
             BuildMesh();
             AssignFaces();
+            FruitAfterShape();   // fruit skin: seeds, leaves, blush (BlobView.Fruit.cs)
         }
 
         readonly float[] m_Tuning = new float[9];
@@ -252,6 +253,8 @@ namespace ExpandPuzzle
                 Vector3 p = m_Badges[i].root.localPosition;
                 m_Badges[i].root.localPosition = new Vector3(p.x, height + 0.001f, p.z);
             }
+
+            FruitAfterMesh();   // fruit skin: rind layers (BlobView.Fruit.cs)
         }
 
         // ---------------------------------------------------------------- colours
@@ -954,6 +957,7 @@ namespace ExpandPuzzle
                 Vector3 target = new Vector3(EyeSize.x * (open > 1f ? 1.1f : 1f), EyeSize.y, EyeSize.z * open);
                 face.eyeL.localScale = Vector3.Lerp(face.eyeL.localScale, target, k);
                 face.eyeR.localScale = Vector3.Lerp(face.eyeR.localScale, target, k);
+                FruitUpdateFace(face, dt);
             }
         }
 
@@ -962,6 +966,7 @@ namespace ExpandPuzzle
             if (m_Mesh != null) Destroy(m_Mesh);
             if (m_ColorTex != null) Destroy(m_ColorTex);
             if (m_BlendMaterial != null) Destroy(m_BlendMaterial);
+            FruitOnDestroy();
         }
     }
 }

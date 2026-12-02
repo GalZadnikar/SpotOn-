@@ -3,7 +3,7 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>A little air pump that sits on the wall and points at the floor cell in front of it.</summary>
-    public class PumpView : MonoBehaviour
+    public partial class PumpView : MonoBehaviour
     {
         Transform m_Body;
         Transform m_Plunger;
@@ -66,11 +66,15 @@ namespace ExpandPuzzle
             var body = new GameObject("Body");
             m_Body = body.transform;
             m_Body.SetParent(transform, false);
-            m_BodyMesh = CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.17f, 0.2f, 0f, 0.3f, 0.09f, false));
-            m_BodyMesh.name = "PumpBody";
-            body.AddComponent<MeshFilter>().sharedMesh = m_BodyMesh;
-            Material bodyMaterial = theme.PumpMaterial(data.color >= 0 ? data.color : plainColor);
-            body.AddComponent<MeshRenderer>().sharedMaterial = bodyMaterial;
+            int bodyColor = data.color >= 0 ? data.color : plainColor;
+            Material bodyMaterial = theme.PumpMaterial(bodyColor);
+            if (!BuildFruitBulb(theme, bodyColor, bodyMaterial))   // fruit skin: a squeeze bulb instead (PumpView.Fruit.cs)
+            {
+                m_BodyMesh = CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.17f, 0.2f, 0f, 0.3f, 0.09f, false));
+                m_BodyMesh.name = "PumpBody";
+                body.AddComponent<MeshFilter>().sharedMesh = m_BodyMesh;
+                body.AddComponent<MeshRenderer>().sharedMaterial = bodyMaterial;
+            }
 
             // Supply queue: same-sized blocks in the pump's colour. Each pump stroke takes the front one.
             if (supplyCount > 0)
@@ -106,7 +110,8 @@ namespace ExpandPuzzle
                 band.localScale = new Vector3(0.25f, 0.025f, 0.25f);
             }
 
-            // Plunger: rod + handle
+            // Plunger: rod + handle (a fruit bulb has none: it is squeezed)
+            if (m_IsBulb) return;
             var plunger = new GameObject("Plunger");
             m_Plunger = plunger.transform;
             m_Plunger.SetParent(transform, false);
@@ -127,6 +132,7 @@ namespace ExpandPuzzle
             go.transform.SetParent(transform, false);
             go.AddComponent<MeshFilter>().sharedMesh = m_SupplyMesh;
             go.AddComponent<MeshRenderer>().sharedMaterial = material;
+            FruitSupplyRind(go.transform);
             return go.transform;
         }
 
@@ -177,7 +183,7 @@ namespace ExpandPuzzle
 
             if (m_Body != null)
             {
-                float squash = push * 0.14f + wobble * 0.08f;
+                float squash = (push * 0.14f + wobble * 0.08f) * m_SquashGain;
                 m_Body.localScale = new Vector3(1f + squash * 0.6f, 1f - squash, 1f + squash * 0.6f);
                 // Recoil: the stroke kicks the pump back from the nozzle, then it settles with a wobble.
                 m_Body.localPosition = new Vector3(0f, 0f, -0.09f * push - 0.03f * wobble);
@@ -226,6 +232,7 @@ namespace ExpandPuzzle
         {
             if (m_SupplyMesh != null) Destroy(m_SupplyMesh);
             if (m_BodyMesh != null) Destroy(m_BodyMesh);
+            if (m_SupplyRindMesh != null) Destroy(m_SupplyRindMesh);
         }
     }
 }
