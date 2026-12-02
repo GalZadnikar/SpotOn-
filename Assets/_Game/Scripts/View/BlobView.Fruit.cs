@@ -7,7 +7,8 @@ namespace ExpandPuzzle
     /// Fruit skin of the blob (Skins.Skin = Fruit). The jelly keeps its shape and rules; on top of it:
     /// - the sides wear the fruit's skin: two low layers just outside the body (rind, and the white band of a watermelon),
     /// - the top gets seeds or specks on every cell that has no face,
-    /// - every face gets blush, the blueberry a moustache and its crown, the orange its stem and leaves.
+    /// - every face gets blush and a smile, the blueberry a moustache and a flat crown icon, the orange its stem and leaves.
+    /// - watermelon: seeds scattered at random; kiwi: a pale core through the middle of the piece with seeds beside it.
     /// Everything here is built after the mesh / faces change and follows squash and stretch (children of the body).
     /// </summary>
     public partial class BlobView
@@ -99,35 +100,24 @@ namespace ExpandPuzzle
                     FruitLook look;
                     if (!m_Theme.TryFruit(c.Value, out look)) continue;
                     if (FaceOn(c.Key) != null) continue;   // a face keeps its cell clear
-                    DecorateCell(c.Key, look.kind);
+                    DecorateCell(c.Key, look.kind, c.Value);
                 }
             }
 
             DressFaces(on);
         }
 
-        void DecorateCell(Vector2Int rel, FruitKind kind)
+        void DecorateCell(Vector2Int rel, FruitKind kind, int color)
         {
             Vector3 at = new Vector3(rel.x, 0.004f, rel.y);
             switch (kind)
             {
                 case FruitKind.Watermelon:
-                    for (int k = 0; k < 3; k++)
-                    {
-                        float a = (Rand(rel, k) * 70f + k * 120f) * Mathf.Deg2Rad;
-                        Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                        Seed(at + dir * (0.2f + Rand(rel, k + 7) * 0.06f), dir, FruitPart.Seed, new Vector3(0.05f, 0.02f, 0.075f));
-                    }
+                    WatermelonCell(rel, at, color);
                     break;
 
                 case FruitKind.Kiwi:
-                    float turn = Rand(rel, 3) * 60f;
-                    for (int k = 0; k < 6; k++)
-                    {
-                        float a = (turn + k * 60f) * Mathf.Deg2Rad;
-                        Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                        Seed(at + dir * 0.23f, dir, FruitPart.KiwiSeed, new Vector3(0.032f, 0.018f, 0.06f));
-                    }
+                    KiwiCell(rel, at, color);
                     break;
 
                 case FruitKind.Blueberry:
@@ -147,6 +137,92 @@ namespace ExpandPuzzle
                             at + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (0.18f + Rand(rel, k + 5) * 0.08f), new Vector3(0.05f, 0.004f, 0.05f));
                     }
                     break;
+            }
+        }
+
+        static readonly Vector2Int[] s_Sides = { Vector2Int.right, Vector2Int.up, Vector2Int.left, Vector2Int.down };
+
+        bool SameColor(Vector2Int rel, int color)
+        {
+            int c;
+            return m_RelColor.TryGetValue(rel, out c) && c == color;
+        }
+
+        /// <summary>Watermelon: 2 to 5 seeds per cell, anywhere on it, each turned and sized its own way.</summary>
+        void WatermelonCell(Vector2Int rel, Vector3 at, int color)
+        {
+            // Stay off the rounded rim where the piece ends; run right up to a neighbour of the same fruit.
+            float x0 = SameColor(rel + Vector2Int.left, color) ? -0.46f : -0.3f, x1 = SameColor(rel + Vector2Int.right, color) ? 0.46f : 0.3f;
+            float z0 = SameColor(rel + Vector2Int.down, color) ? -0.46f : -0.3f, z1 = SameColor(rel + Vector2Int.up, color) ? 0.46f : 0.3f;
+            int count = 2 + Mathf.Min(3, (int)(Rand(rel, 40) * 4f));
+            var placed = new List<Vector2>();
+            for (int tries = 0; placed.Count < count && tries < 30; tries++)
+            {
+                int k = 50 + tries * 4;
+                Vector2 p = new Vector2(Mathf.Lerp(x0, x1, Rand(rel, k)), Mathf.Lerp(z0, z1, Rand(rel, k + 1)));
+                bool free = true;
+                for (int i = 0; i < placed.Count; i++)
+                    if ((placed[i] - p).sqrMagnitude < 0.16f * 0.16f) free = false;
+                if (!free) continue;
+                placed.Add(p);
+                float size = 0.8f + Rand(rel, k + 2) * 0.45f;
+                FruitParts.Prim(PrimitiveType.Sphere, "Seed", m_FruitDecor, m_Theme.FruitPartMaterial(FruitPart.Seed),
+                    at + new Vector3(p.x, 0f, p.y), new Vector3(0.045f, 0.02f, 0.07f) * size, new Vector3(0f, Rand(rel, k + 3) * 360f, 0f));
+            }
+        }
+
+        /// <summary>How many cells of this colour lie in one line through <paramref name="rel"/> (along x or along z).</summary>
+        int Run(Vector2Int rel, Vector2Int step, int color)
+        {
+            int n = 1;
+            for (Vector2Int p = rel + step; SameColor(p, color); p += step) n++;
+            for (Vector2Int p = rel - step; SameColor(p, color); p -= step) n++;
+            return n;
+        }
+
+        /// <summary>
+        /// True when the kiwi's pale core runs from this cell to its neighbour. One cell wide = always (so it follows
+        /// every bend, like the L-shape in the concept). In a block it only runs along the block's longer side.
+        /// </summary>
+        bool KiwiLink(Vector2Int rel, Vector2Int dir, int color)
+        {
+            Vector2Int other = rel + dir;
+            if (!SameColor(other, color)) return false;
+            Vector2Int side = new Vector2Int(dir.y, dir.x);
+            bool inBlock = (SameColor(rel + side, color) && SameColor(other + side, color))
+                        || (SameColor(rel - side, color) && SameColor(other - side, color));
+            if (!inBlock) return true;
+            int along = Mathf.Min(Run(rel, dir, color), Run(other, dir, color));
+            int across = Mathf.Max(Run(rel, side, color), Run(other, side, color));
+            return dir.x != 0 ? along >= across : along > across;
+        }
+
+        /// <summary>Kiwi: a pale core through the middle of the piece, with seeds along both sides of it.</summary>
+        void KiwiCell(Vector2Int rel, Vector3 at, int color)
+        {
+            Material cream = m_Theme.FruitPartMaterial(FruitPart.Cream);
+            const float wide = 0.2f;
+            int links = 0;
+            for (int d = 0; d < 4; d++)
+            {
+                Vector2Int dir = s_Sides[d];
+                if (!KiwiLink(rel, dir, color)) continue;
+                links++;
+                bool toFace = FaceOn(rel + dir) != null;      // stop short of a face, with a round end
+                float length = toFace ? 0.3f : 0.5f;
+                Vector3 along = new Vector3(dir.x, 0f, dir.y);
+                FruitParts.Prim(PrimitiveType.Cube, "Core", m_FruitDecor, cream, at + along * (length * 0.5f),
+                    dir.x != 0 ? new Vector3(length, 0.004f, wide) : new Vector3(wide, 0.004f, length));
+                if (toFace) FruitParts.Prim(PrimitiveType.Cylinder, "Core end", m_FruitDecor, cream, at + along * length, new Vector3(wide, 0.002f, wide));
+            }
+            FruitParts.Prim(PrimitiveType.Cylinder, "Core", m_FruitDecor, cream, at,
+                links == 0 ? new Vector3(0.36f, 0.002f, 0.24f) : new Vector3(wide, 0.002f, wide));
+
+            for (int k = 0; k < 4; k++)
+            {
+                Vector3 p = new Vector3((k % 2 == 0 ? -0.29f : 0.29f) + (Rand(rel, 20 + k) - 0.5f) * 0.07f, 0.002f,
+                                        (k < 2 ? -0.29f : 0.29f) + (Rand(rel, 30 + k) - 0.5f) * 0.07f);
+                Seed(at + p, p.normalized, FruitPart.KiwiSeed, new Vector3(0.034f, 0.018f, 0.062f));
             }
         }
 
@@ -200,6 +276,10 @@ namespace ExpandPuzzle
                 FruitParts.Prim(PrimitiveType.Sphere, "Blush", ff.root, blush, new Vector3(-0.27f, 0.014f, -0.07f), new Vector3(0.11f, 0.008f, 0.065f));
                 FruitParts.Prim(PrimitiveType.Sphere, "Blush", ff.root, blush, new Vector3(0.27f, 0.014f, -0.07f), new Vector3(0.11f, 0.008f, 0.065f));
 
+                // Mouth: a little smile under the eyes (the blueberry wears its moustache there instead).
+                if (kind != FruitKind.Blueberry)
+                    FruitShapes.Smile("Mouth", ff.root, m_Theme.eye, new Vector3(0f, 0.016f, -0.155f), 0.11f, 0.028f);
+
                 if (kind == FruitKind.Blueberry)
                 {
                     Material tache = m_Theme.FruitPartMaterial(FruitPart.Moustache);
@@ -213,7 +293,7 @@ namespace ExpandPuzzle
                     ff.topper = top.transform;
                     ff.topper.SetParent(ff.root, false);
                     ff.topper.localPosition = new Vector3(0f, 0.012f, 0.25f);
-                    if (kind == FruitKind.Blueberry) FruitParts.BlueberryTop(ff.topper, m_Theme, Vector3.zero, 1.3f);
+                    if (kind == FruitKind.Blueberry) FruitShapes.Crown(ff.topper, m_Theme, new Vector3(0f, 0.004f, -0.05f), 0.32f);   // flat icon, no leaf
                     else FruitParts.OrangeTop(ff.topper, m_Theme, Vector3.zero, 1.3f);
                     ff.topperScale = 1f;
                 }

@@ -13,7 +13,7 @@ namespace ExpandPuzzle
     /// Builds its own overlay canvas. While it talks the game takes no input; a tap shows the whole line
     /// at once, the next tap goes on. A ring and the tutorial hand point at whatever the line is about.
     /// </summary>
-    public class TutorialCoach : MonoBehaviour
+    public partial class TutorialCoach : MonoBehaviour
     {
         public struct Look
         {
@@ -239,6 +239,7 @@ namespace ExpandPuzzle
         {
             if (lines == null || lines.Length == 0) { if (done != null) done(); return; }
             gameObject.SetActive(true);
+            ApplyKingSkin();   // fruit skin: King Ananas the pineapple (TutorialCoach.Skins.cs)
             m_Lines = lines;
             m_Resolve = resolve;
             m_Done = done;
@@ -272,7 +273,7 @@ namespace ExpandPuzzle
             m_Line++;
             if (m_Line >= m_Lines.Length) { Close(); return; }
             TutorialLine line = m_Lines[m_Line];
-            m_Text = line.text ?? "";
+            m_Text = SkinText(line.text ?? "");
             m_Template = Template(m_Text, out m_Visible);
             m_Shown = 0f;
             m_LastSound = 0;

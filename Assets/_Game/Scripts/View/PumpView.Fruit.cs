@@ -14,7 +14,7 @@ namespace ExpandPuzzle
         float m_SquashGain = 1f;
         int m_FruitColor = -1;
         GameTheme m_FruitTheme;
-        Mesh m_SupplyRindMesh;
+        Mesh m_SupplyRindMesh, m_SupplyBandMesh;
 
         const float BulbZ = -0.06f;
 
@@ -80,7 +80,7 @@ namespace ExpandPuzzle
             return center + new Vector3(Mathf.Sin(p) * Mathf.Cos(a) * 0.33f, Mathf.Cos(p) * 0.27f, Mathf.Sin(p) * Mathf.Sin(a) * 0.33f) * scale;
         }
 
-        /// <summary>Fruit supply blocks get the fruit's skin round their bottom.</summary>
+        /// <summary>Fruit supply blocks get the fruit's skin round their bottom and its seeds, core or star on top.</summary>
         void FruitSupplyRind(Transform block)
         {
             if (m_FruitColor < 0 || m_FruitTheme == null) return;
@@ -93,6 +93,44 @@ namespace ExpandPuzzle
             go.transform.SetParent(block, false);
             go.AddComponent<MeshFilter>().sharedMesh = m_SupplyRindMesh;
             go.AddComponent<MeshRenderer>().sharedMaterial = m_FruitTheme.SkinMaterial(m_FruitColor);
+
+            // The top of the block, like the little cubes in the concept.
+            FruitLook look;
+            if (!m_FruitTheme.TryFruit(m_FruitColor, out look)) return;
+            const float top = 0.252f;
+            switch (look.kind)
+            {
+                case FruitKind.Watermelon:
+                    if (m_SupplyBandMesh == null)
+                    {
+                        m_SupplyBandMesh = CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.266f, 0.134f, 0f, 0.165f, 0.02f, false));
+                        m_SupplyBandMesh.name = "PumpSupplyBand";
+                    }
+                    var band = new GameObject("Band");
+                    band.transform.SetParent(block, false);
+                    band.AddComponent<MeshFilter>().sharedMesh = m_SupplyBandMesh;
+                    band.AddComponent<MeshRenderer>().sharedMaterial = m_FruitTheme.BandMaterial(m_FruitColor);
+                    Material seed = m_FruitTheme.FruitPartMaterial(FruitPart.Seed);
+                    FruitParts.Prim(PrimitiveType.Sphere, "Seed", block, seed, new Vector3(-0.065f, top, -0.03f), new Vector3(0.04f, 0.014f, 0.06f), new Vector3(0f, 12f, 0f));
+                    FruitParts.Prim(PrimitiveType.Sphere, "Seed", block, seed, new Vector3(0.06f, top, 0.045f), new Vector3(0.04f, 0.014f, 0.06f), new Vector3(0f, -15f, 0f));
+                    break;
+                case FruitKind.Kiwi:
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Core", block, m_FruitTheme.FruitPartMaterial(FruitPart.Cream), new Vector3(0f, top, 0f), new Vector3(0.16f, 0.002f, 0.11f));
+                    Material kiwiSeed = m_FruitTheme.FruitPartMaterial(FruitPart.KiwiSeed);
+                    for (int k = 0; k < 4; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Seed", block, kiwiSeed,
+                            new Vector3(k % 2 == 0 ? -0.115f : 0.115f, top, k < 2 ? -0.085f : 0.085f), new Vector3(0.03f, 0.012f, 0.03f));
+                    break;
+                case FruitKind.Blueberry:
+                    FruitShapes.Star("Star", block, m_FruitTheme.FruitPartMaterial(FruitPart.Crown), new Vector3(0f, top, 0f), 0.1f);
+                    break;
+                default:
+                    Material dimple = m_FruitTheme.FruitPartMaterial(FruitPart.Dimple);
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Dimple", block, dimple, new Vector3(-0.07f, top, 0.05f), new Vector3(0.035f, 0.002f, 0.035f));
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Dimple", block, dimple, new Vector3(0.08f, top, 0.0f), new Vector3(0.035f, 0.002f, 0.035f));
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Dimple", block, dimple, new Vector3(-0.01f, top, -0.08f), new Vector3(0.035f, 0.002f, 0.035f));
+                    break;
+            }
         }
     }
 }

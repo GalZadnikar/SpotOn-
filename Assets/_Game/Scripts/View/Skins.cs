@@ -13,7 +13,7 @@ namespace ExpandPuzzle
         Default,
         /// <summary>A sunken pit in the colour it wants, like a mould waiting for its piece.</summary>
         Socket,
-        /// <summary>Pale tile with a dashed outline of the piece and a sleepy face.</summary>
+        /// <summary>Pale tile with a dashed outline of the piece and a happy face. The owner's pick, and the default.</summary>
         Ghost
     }
 
@@ -61,7 +61,7 @@ namespace ExpandPuzzle
     {
         const string SkinKey = "ExpandPuzzle.Skin";
         const string EveryKey = "ExpandPuzzle.Skin.FruitEvery";
-        const string TargetKey = "ExpandPuzzle.Skin.Targets";
+        const string TargetKey = "ExpandPuzzle.Skin.Targets2";   // "2": Ghost became the default (owner's pick 2026-12-02)
 
         /// <summary>Choices offered for "New fruit every N levels".</summary>
         public static readonly int[] EveryChoices = { 1, 3, 5, 10, 20 };
@@ -87,7 +87,7 @@ namespace ExpandPuzzle
 
         public static TargetStyle Targets
         {
-            get { return (TargetStyle)Mathf.Clamp(PlayerPrefs.GetInt(TargetKey, (int)TargetStyle.Default), 0, 2); }
+            get { return (TargetStyle)Mathf.Clamp(PlayerPrefs.GetInt(TargetKey, (int)TargetStyle.Ghost), 0, 2); }
             set { PlayerPrefs.SetInt(TargetKey, (int)value); Save(); }
         }
 
@@ -168,7 +168,7 @@ namespace ExpandPuzzle
             Leaf(parent, theme, at + Vector3.up * 0.05f * size, -20f, size * 1.1f, true);
         }
 
-        /// <summary>The blueberry's dark five-point crown with one leaf beside it.</summary>
+        /// <summary>The blueberry's dark five-point crown in 3D (on the pump bulb; the blob wears the flat icon, FruitShapes.Crown).</summary>
         public static void BlueberryTop(Transform parent, GameTheme theme, Vector3 at, float size)
         {
             Material crown = theme.FruitPartMaterial(FruitPart.Crown);
@@ -181,7 +181,6 @@ namespace ExpandPuzzle
                     at + (dir * 0.07f + Vector3.up * 0.03f) * size, new Vector3(0.05f, 0.075f, 0.05f) * size,
                     new Vector3(dir.z * 28f, 0f, -dir.x * 28f));
             }
-            Leaf(parent, theme, at + new Vector3(0.06f, 0.03f, 0.02f) * size, -25f, size, true);
         }
     }
 }

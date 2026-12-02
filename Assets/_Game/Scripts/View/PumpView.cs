@@ -233,6 +233,7 @@ namespace ExpandPuzzle
             if (m_SupplyMesh != null) Destroy(m_SupplyMesh);
             if (m_BodyMesh != null) Destroy(m_BodyMesh);
             if (m_SupplyRindMesh != null) Destroy(m_SupplyRindMesh);
+            if (m_SupplyBandMesh != null) Destroy(m_SupplyBandMesh);
         }
     }
 }

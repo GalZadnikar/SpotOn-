@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>Little decorations of the fruit skin, each with one shared material.</summary>
-    public enum FruitPart { Seed, KiwiSeed, Cream, Leaf, LeafLight, Stem, Crown, Blush, Moustache, Speck, Dimple }
+    public enum FruitPart { Seed, KiwiSeed, Cream, Leaf, LeafLight, Stem, Crown, CrownDark, CrownLight, Blush, Moustache, Speck, Dimple }
 
     /// <summary>
     /// The skin: in the fruit skin every colour is worn by a fruit (see <see cref="Fruits"/>). Colour stays
@@ -73,7 +73,9 @@ namespace ExpandPuzzle
                 case FruitPart.Leaf:      m = MaterialFactory.Toon(MaterialFactory.Hex(0x3FA34D), 0.15f, 0f); break;
                 case FruitPart.LeafLight: m = MaterialFactory.Toon(MaterialFactory.Hex(0x56BE5E), 0.15f, 0f); break;
                 case FruitPart.Stem:      m = MaterialFactory.Toon(MaterialFactory.Hex(0x6B3F12), 0f, 0f); break;
-                case FruitPart.Crown:     m = MaterialFactory.Toon(MaterialFactory.Hex(0x23246B), 0.15f, 0f); break;
+                case FruitPart.Crown:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0x23246B)); break;
+                case FruitPart.CrownDark: m = MaterialFactory.Unlit(MaterialFactory.Hex(0x1D1E5C)); break;
+                case FruitPart.CrownLight: m = MaterialFactory.Unlit(MaterialFactory.Hex(0x3C3D96)); break;
                 case FruitPart.Blush:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xFF8FA3)); break;
                 case FruitPart.Moustache: m = MaterialFactory.Toon(MaterialFactory.Hex(0x1B1C4D), 0.2f, 0f); break;
                 case FruitPart.Speck:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xA3A9F7)); break;

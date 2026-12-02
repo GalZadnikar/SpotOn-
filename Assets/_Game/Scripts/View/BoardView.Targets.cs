@@ -6,7 +6,7 @@ namespace ExpandPuzzle
     /// <summary>
     /// Target tiles in three looks (Skins.Targets), so they can be compared in play:
     /// Default = cream tile with a coloured dot; Socket = cream tile with a sunken pit in the colour it wants;
-    /// Ghost = pale tile in that colour with a dashed outline of a piece and a sleepy face.
+    /// Ghost = pale tile in that colour with a dashed outline of a piece and a happy face (the default).
     /// Each returns the part that pulses as the "last open target" hint as <c>dot</c>.
     /// </summary>
     public partial class BoardView
@@ -62,10 +62,10 @@ namespace ExpandPuzzle
                 FruitParts.Prim(PrimitiveType.Cube, "Dash", ghost, ink, new Vector3(p.x, 0.004f, p.y),
                     new Vector3(perimeter / dashes * 0.55f, 0.008f, 0.045f), new Vector3(0f, -Mathf.Atan2(t.y, t.x) * Mathf.Rad2Deg, 0f));
             }
-            // Sleepy face: two closed eyes and a little mouth.
-            FruitParts.Prim(PrimitiveType.Sphere, "Eye", ghost, ink, new Vector3(-0.1f, 0.004f, 0.05f), new Vector3(0.1f, 0.008f, 0.032f));
-            FruitParts.Prim(PrimitiveType.Sphere, "Eye", ghost, ink, new Vector3(0.1f, 0.004f, 0.05f), new Vector3(0.1f, 0.008f, 0.032f));
-            FruitParts.Prim(PrimitiveType.Sphere, "Mouth", ghost, ink, new Vector3(0f, 0.004f, -0.06f), new Vector3(0.07f, 0.008f, 0.035f));
+            // Happy face like the concept: two smiling closed eyes and a smile.
+            FruitShapes.Smile("Eye", ghost, ink, new Vector3(-0.115f, 0.004f, 0.035f), 0.12f, 0.034f);
+            FruitShapes.Smile("Eye", ghost, ink, new Vector3(0.115f, 0.004f, 0.035f), 0.12f, 0.034f);
+            FruitShapes.Smile("Mouth", ghost, ink, new Vector3(0f, 0.004f, -0.115f), 0.11f, 0.034f);
             return tile;
         }
 
