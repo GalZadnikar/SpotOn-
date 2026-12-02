@@ -54,6 +54,15 @@ namespace ExpandPuzzle
         /// <summary>Said when the training board is solved, before the real level comes back.</summary>
         public TutorialLine[] practiceDone;
         public bool IsPractice { get { return practiceRows != null && practiceRows.Length > 0; } }
+
+        // ---- booster used on the real level (star shower on the first forbidden level).
+        /// <summary>After the talk the board is locked and the hand taps the booster until the player uses it (free).</summary>
+        public bool forceUse;
+        /// <summary>Said once the forced booster has done its work.</summary>
+        public TutorialLine[] afterUse;
+
+        /// <summary>Wait with this tutorial until the player has made a move (step back: then it can be tried at once).</summary>
+        public bool afterFirstMove;
     }
 
     /// <summary>
@@ -185,21 +194,39 @@ namespace ExpandPuzzle
             id = "booster_step_back",
             needsBoosters = true,
             booster = BoosterType.StepBack,
+            afterFirstMove = true,
             lines = new[]
             {
                 new TutorialLine("Made a slip? " + Gold + "Step back" + End + " takes your last move back - the move counter too, so your stars are safe.", TutorialFocus.BoosterStepBack),
             }
         };
 
-        // The bomb and the star shower are learnt on a small training board that can only be finished with them.
-        // It opens before a level with forbidden tiles (once the forbidden tiles have been explained), so the
-        // booster is useful right away. Star shower first, the bomb on a later forbidden level.
+        // The star shower is shown on the first level with forbidden tiles: right after the forbidden tiles are
+        // explained, the player has to tap it (free) and it clears every cross. The bomb is learnt on a small
+        // training board before the next level with forbidden tiles: it can only be finished with the bomb.
 
-        public static readonly TutorialDef StarPractice = new TutorialDef
+        public static readonly TutorialDef StarLevel = new TutorialDef
         {
-            id = "booster_star_practice",
+            id = "booster_star_level",
             needsBoosters = true,
             booster = BoosterType.Clear,
+            forceUse = true,
+            lines = new[]
+            {
+                new TutorialLine("Here's a present to start with: the " + Gold + "star shower" + End + "!", TutorialFocus.BoosterClear),
+                new TutorialLine("It turns every " + Grey + "forbidden tile" + End + " into plain floor - for this level only. Tap it!", TutorialFocus.BoosterClear),
+            },
+            afterUse = new[]
+            {
+                new TutorialLine("Poof - no more crosses! Use it whenever a forbidden tile is in your way. Now finish the level."),
+            }
+        };
+
+        public static readonly TutorialDef BombPractice = new TutorialDef
+        {
+            id = "booster_bomb_training",
+            needsBoosters = true,
+            booster = BoosterType.Pop,
             guide = TutorialGoal.Shape,
             lines = new[]
             {
@@ -216,51 +243,16 @@ namespace ExpandPuzzle
             },
             practiceProblem = new[]
             {
-                new TutorialLine("Oh no! A " + Grey + "forbidden tile" + End + " sits right between the dots. There's no way around it...", TutorialFocus.Forbidden),
-            },
-            practiceUse = new[]
-            {
-                new TutorialLine("...but I brought the " + Gold + "star shower" + End + "! It turns every forbidden tile into plain floor - for this level only.", TutorialFocus.BoosterClear),
-                new TutorialLine("Tap it!", TutorialFocus.BoosterClear),
-            },
-            practiceDone = new[]
-            {
-                new TutorialLine("Brilliant! The star shower is yours now. Use it when a forbidden tile is in your way."),
-            }
-        };
-
-        public static readonly TutorialDef BombPractice = new TutorialDef
-        {
-            id = "booster_bomb_practice",
-            needsBoosters = true,
-            booster = BoosterType.Pop,
-            guide = TutorialGoal.Shape,
-            lines = new[]
-            {
-                new TutorialLine("Training time! One more trick before the next level."),
-                new TutorialLine("Pump the blob and push it into the corner. " + Gold + "Follow my hand!" + End, TutorialFocus.Blob),
-            },
-            practiceRows = new[]
-            {
-                "####",
-                "#TX#",
-                "#TX#",
-                "#..#",
-                "#HP#",
-                "#^##",
-            },
-            practiceProblem = new[]
-            {
-                new TutorialLine("Hmm, too big: a pump always adds a whole layer, and now two blocks stand on " + Grey + "forbidden tiles" + End + ".", TutorialFocus.Forbidden),
+                new TutorialLine("Oh no! A " + Grey + "forbidden tile" + End + " sits right between the dots, and your blob is on it.", TutorialFocus.Forbidden),
             },
             practiceUse = new[]
             {
                 new TutorialLine("Time for the " + Gold + "bomb" + End + "! It blows one block off your blob.", TutorialFocus.BoosterPop),
-                new TutorialLine("Tap the bomb, then tap a block on a forbidden tile. Do it twice!", TutorialFocus.BoosterPop),
+                new TutorialLine("Tap the bomb, then tap the block on the forbidden tile!", TutorialFocus.BoosterPop),
             },
             practiceDone = new[]
             {
-                new TutorialLine("Boom! The bomb is yours now. Use it when you grew a block too many."),
+                new TutorialLine("Boom! The bomb is yours now. Use it when a block is where it shouldn't be."),
             }
         };
 
@@ -268,7 +260,7 @@ namespace ExpandPuzzle
         public static readonly TutorialDef[] All =
         {
             Basics, DoublePump, Forbidden, Colour, MovableWall, Loose, Trap, Linked,
-            BoosterHint, BoosterStepBack, StarPractice, BombPractice
+            BoosterHint, BoosterStepBack, StarLevel, BombPractice
         };
 
         /// <summary>Player setting: tutorials on or off.</summary>
@@ -319,19 +311,20 @@ namespace ExpandPuzzle
                 bool late = baseNumber == 0 || baseNumber >= 6;
                 if (baseNumber >= 2 || late) Add(list, BoosterHint);
                 if (baseNumber >= 3 || late) Add(list, BoosterStepBack);
-                // Star shower and bomb: training boards, see PracticeFor.
+                // Star shower: used on the first level with forbidden tiles, right after they are explained.
+                if (lvl.forbidden.Count > 0) Add(list, StarLevel);
+                // Bomb: training board, see PracticeFor.
             }
             return list;
         }
 
         /// <summary>
         /// The training board to play before this level, or null. Only before a level with forbidden tiles
-        /// (that is where the star shower and the bomb help), and only once forbidden tiles have been explained.
+        /// (that is where the bomb helps), once forbidden tiles and the star shower have been shown.
         /// </summary>
         public static TutorialDef PracticeFor(LevelData lvl)
         {
-            if (!Enabled || lvl == null || lvl.forbidden.Count == 0 || !Seen(Forbidden)) return null;
-            if (!Seen(StarPractice)) return StarPractice;
+            if (!Enabled || lvl == null || lvl.forbidden.Count == 0 || !Seen(Forbidden) || !Seen(StarLevel)) return null;
             if (!Seen(BombPractice)) return BombPractice;
             return null;
         }
@@ -344,7 +337,7 @@ namespace ExpandPuzzle
                 case BoosterType.Hint: return BoosterHint;
                 case BoosterType.StepBack: return BoosterStepBack;
                 case BoosterType.Pop: return BombPractice;
-                default: return StarPractice;
+                default: return StarLevel;
             }
         }
 

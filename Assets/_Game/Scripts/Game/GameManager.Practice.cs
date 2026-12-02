@@ -4,7 +4,8 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>
-    /// Training boards for the star shower and the bomb (<see cref="Tutorials.StarPractice"/>, <see cref="Tutorials.BombPractice"/>).
+    /// Training board for the bomb (<see cref="Tutorials.BombPractice"/>); the star shower is used on the real level
+    /// instead (<see cref="Tutorials.StarLevel"/>, GameManager.Tutorial.cs ForcedBooster).
     /// Before a level where the booster helps, the game plays a small board that can only be finished with it:
     ///  1. King Cubert sets it up and the hand walks the blob into place (forbidden tiles count as dots for that),
     ///  2. he points out the problem, the booster's button pops in, the hand taps it (and, for the bomb, the block),
@@ -20,6 +21,8 @@ namespace ExpandPuzzle
         bool m_PracticeTalked;        // the intro was told (a restart of the board skips it)
         int m_PracticeStage;          // 0 talk, 1 walk into place, 2 use the booster
         LevelData m_ShapeLevel;       // the board with its forbidden tiles turned into dots: where the hand leads
+        BoosterType? m_ForcedBooster; // a tutorial makes the player use this booster now (free, board locked)
+        bool m_ForcedUsed;            // ...and it has been used
 
         bool OnPracticeBoard
         {
@@ -32,10 +35,23 @@ namespace ExpandPuzzle
             get { return m_Guide != null && m_Guide.guide == TutorialGoal.Shape && m_ShapeLevel != null ? m_ShapeLevel : m_Level; }
         }
 
-        /// <summary>Training board: once the booster part has started, the blob may not walk off.</summary>
+        /// <summary>Training board once the booster part has started, or a booster the player has to use now: no walking.</summary>
         bool PracticeBlocksSteps()
         {
+            if (m_ForcedBooster.HasValue && !m_Solved) return true;
             return OnPracticeBoard && m_PracticeStage >= 2 && !m_Solved;
+        }
+
+        /// <summary>Free: everything on a training board, and the booster a tutorial makes the player use.</summary>
+        bool FreeBooster(BoosterType type)
+        {
+            return OnPracticeBoard || (m_ForcedBooster.HasValue && m_ForcedBooster.Value == type);
+        }
+
+        /// <summary>While a tutorial makes the player use one booster, the others don't react.</summary>
+        bool ForcedBlocksBooster(BoosterType type)
+        {
+            return m_ForcedBooster.HasValue && m_ForcedBooster.Value != type;
         }
 
         /// <summary>Called first thing when a level is built: returns the training board instead when one is due.</summary>
@@ -61,6 +77,7 @@ namespace ExpandPuzzle
 
             if (index == m_NoPracticeFor) return index;
             m_NoPracticeFor = -1;
+            if (m_Level != null && index == m_LevelIndex) return index;   // a restart: the training waits for the next level
             if (!tutorials || kingBody == null || m_Bar == null || Levels.IsTemporary(index)) return index;
 
             TutorialDef due = Tutorials.PracticeFor(Levels.Load(index));
@@ -93,10 +110,15 @@ namespace ExpandPuzzle
             return Tutorials.Seen(Tutorials.ForBooster(type));
         }
 
-        /// <summary>Free on a training board.</summary>
+        /// <summary>Free on a training board and when a tutorial makes the player use it.</summary>
         bool SpendBooster(BoosterType type)
         {
-            return OnPracticeBoard || Boosters.Spend(type);
+            if (FreeBooster(type))
+            {
+                if (m_ForcedBooster.HasValue) m_ForcedUsed = true;
+                return true;
+            }
+            return Boosters.Spend(type);
         }
 
         // ---------------------------------------------------------------- the script

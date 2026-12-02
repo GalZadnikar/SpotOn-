@@ -151,6 +151,7 @@ namespace ExpandPuzzle
         {
             if (m_Solved || m_BoosterBusy || m_Level == null) return;
             if (ui != null && ui.PickerOpen) return;
+            if (ForcedBlocksBooster(type)) return;   // a tutorial wants another booster tapped now
 
             if (m_Aiming)
             {
@@ -176,7 +177,7 @@ namespace ExpandPuzzle
                 return;
             }
 
-            if (!OnPracticeBoard && Boosters.Count(type) <= 0)
+            if (!FreeBooster(type) && Boosters.Count(type) <= 0)
             {
                 if (!freeRefillWhenEmpty)
                 {

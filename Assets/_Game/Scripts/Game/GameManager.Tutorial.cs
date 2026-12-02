@@ -70,6 +70,8 @@ namespace ExpandPuzzle
             m_TutorialRoutine = null;
             if (m_Coach != null && m_Coach.IsOpen) m_Coach.Abort();
             m_Guide = null;
+            m_ForcedBooster = null;
+            m_ForcedUsed = false;
             if (!tutorials || kingBody == null) return;
 
             // A training board (star shower, bomb) runs its own script: GameManager.Practice.cs.
@@ -84,38 +86,104 @@ namespace ExpandPuzzle
         IEnumerator TutorialRoutine(List<TutorialDef> queue)
         {
             // Talks first, the one that ends in "follow my hand" last, so the hand can start right after it.
-            var talks = queue.FindAll(t => t.guide == TutorialGoal.None);
-            talks.AddRange(queue.FindAll(t => t.guide != TutorialGoal.None));
+            // Tutorials that wait for the player's first move (step back) come after all of them.
+            var later = queue.FindAll(t => t.afterFirstMove);
+            var talks = queue.FindAll(t => t.guide == TutorialGoal.None && !t.afterFirstMove);
+            talks.AddRange(queue.FindAll(t => t.guide != TutorialGoal.None && !t.afterFirstMove));
             queue = talks;
             TutorialDef guide = null;
+            bool skipped = false;
 
             yield return new WaitForSeconds(tutorialDelay);
             for (int i = 0; i < queue.Count; i++)
             {
-                // A booster's button stays hidden until the king explains it: it pops in first.
-                if (queue[i].booster.HasValue && m_Bar != null && !m_Bar.IsShown(queue[i].booster.Value))
-                {
-                    m_Bar.SetShown(queue[i].booster.Value, true, true);
-                    sound.Play(sound.boosterRefill);
-                    Haptics.Light();
-                    yield return new WaitForSeconds(0.6f);
-                }
-                bool finished = false;
-                Coach.Play(queue[i].lines, ResolveFocus, () => finished = true);
-                while (!finished) yield return null;
-                Tutorials.MarkSeen(queue[i]);
+                yield return PlayTutorial(queue[i]);
                 if (queue[i].guide != TutorialGoal.None && !m_Coach.Skipped) guide = queue[i];
                 if (m_Coach.Skipped)
                 {
                     // Skip ends this level's tutorials; they all count as seen.
                     for (int j = i + 1; j < queue.Count; j++) Tutorials.MarkSeen(queue[j]);
+                    foreach (var t in later) Tutorials.MarkSeen(t);
+                    skipped = true;
                     break;
+                }
+                if (queue[i].forceUse)
+                {
+                    yield return ForcedBooster(queue[i]);
+                    if (m_Solved) break;
                 }
                 yield return new WaitForSeconds(0.25f);
             }
-            m_TutorialRoutine = null;
             ShowUnlockedBoosters(true);   // skipped booster tutorials count as seen: their buttons come out too
             if (guide != null && !m_Solved) StartGuide(guide);
+
+            // Step back: only once there is a move to take back, so the player can try it right away.
+            if (!skipped && later.Count > 0)
+            {
+                while (!m_Solved && (m_Moves == 0 || m_Guide != null || m_BoosterBusy || m_Aiming || (m_Coach != null && m_Coach.IsOpen)))
+                    yield return null;
+                if (!m_Solved)
+                {
+                    yield return new WaitForSeconds(0.35f);
+                    for (int i = 0; i < later.Count && !m_Solved; i++)
+                    {
+                        yield return PlayTutorial(later[i]);
+                        if (m_Coach.Skipped)
+                        {
+                            for (int j = i + 1; j < later.Count; j++) Tutorials.MarkSeen(later[j]);
+                            break;
+                        }
+                    }
+                    ShowUnlockedBoosters(true);
+                }
+            }
+            m_TutorialRoutine = null;
+        }
+
+        /// <summary>One tutorial's talk; a booster's button (hidden until now) pops in first.</summary>
+        IEnumerator PlayTutorial(TutorialDef def)
+        {
+            if (def.booster.HasValue && m_Bar != null && !m_Bar.IsShown(def.booster.Value))
+            {
+                m_Bar.SetShown(def.booster.Value, true, true);
+                sound.Play(sound.boosterRefill);
+                Haptics.Light();
+                yield return new WaitForSeconds(0.6f);
+            }
+            bool finished = false;
+            Coach.Play(def.lines, ResolveFocus, () => finished = true);
+            while (!finished) yield return null;
+            if (!def.forceUse || m_Coach.Skipped) Tutorials.MarkSeen(def);   // a forced booster counts once it is used
+        }
+
+        /// <summary>
+        /// The player has to use the booster now (free): the board is locked and the hand taps the button
+        /// until it has done its work. Star shower on the first level with forbidden tiles.
+        /// </summary>
+        IEnumerator ForcedBooster(TutorialDef def)
+        {
+            if (!def.booster.HasValue || m_Bar == null) { Tutorials.MarkSeen(def); yield break; }
+            BoosterType type = def.booster.Value;
+            m_ForcedBooster = type;
+            while (!m_Solved && !ForcedBoosterDone(type))
+            {
+                PointPractice(type);
+                yield return null;
+            }
+            if (m_HintHand != null) m_HintHand.Hide();
+            m_ForcedBooster = null;
+            Tutorials.MarkSeen(def);
+            UpdateBoosterAvailability();
+            if (m_Solved) yield break;
+            yield return new WaitForSeconds(0.5f);
+            yield return Say(def.afterUse);
+        }
+
+        bool ForcedBoosterDone(BoosterType type)
+        {
+            if (m_BoosterBusy || m_Aiming) return false;
+            if (type == BoosterType.Clear) return m_Level.forbidden.Count == 0;
+            return m_ForcedUsed;
         }
 
         // ---------------------------------------------------------------- learn by doing
