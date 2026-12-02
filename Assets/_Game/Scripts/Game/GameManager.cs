@@ -212,6 +212,7 @@ namespace ExpandPuzzle
             if (input.ToggleFxPressed && fx != null) fx.starParticlesOnWin = !fx.starParticlesOnWin;
             if (ui != null && ui.PickerOpen) return;
             if (BoostersBlockInput()) return;   // aiming a booster, or one is in flight
+            if (PracticeBlocksSteps()) { if (input.RestartPressed) Restart(); return; }   // training board: only the booster now
 
             if (input.RestartPressed) { Restart(); return; }
             if (input.UndoPressed) { Undo(); return; }
@@ -260,6 +261,7 @@ namespace ExpandPuzzle
 
         void BuildLevel(int index, bool instantCamera)
         {
+            index = PracticeRedirect(index);   // a training board may come first (GameManager.Practice.cs)
             m_LevelIndex = ((index % Levels.Count) + Levels.Count) % Levels.Count;
             if (rememberProgress)
             {
@@ -581,6 +583,8 @@ public bool Step(Vector2Int dir, bool isRepeat)
 
         IEnumerator WinRoutine()
         {
+            if (OnPracticeBoard) { yield return PracticeWin(); yield break; }
+
             // 1. The click: everything settles into place.
             yield return new WaitForSeconds(0.16f);
             m_Blob.Settle();

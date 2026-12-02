@@ -120,6 +120,7 @@ namespace ExpandPuzzle
             if (m_Bar == null) return;
             m_Bar.EndTargeting();
             m_Bar.SetVisible(true);
+            ShowUnlockedBoosters(false);   // a booster's button only shows once its tutorial has explained it
             UpdateBoosterAvailability();
         }
 
@@ -175,7 +176,7 @@ namespace ExpandPuzzle
                 return;
             }
 
-            if (Boosters.Count(type) <= 0)
+            if (!OnPracticeBoard && Boosters.Count(type) <= 0)
             {
                 if (!freeRefillWhenEmpty)
                 {
@@ -197,7 +198,7 @@ namespace ExpandPuzzle
                     break;
 
                 case BoosterType.StepBack:
-                    Boosters.Spend(type);
+                    SpendBooster(type);
                     m_Bar.Punch(type);
                     Haptics.Medium();
                     Undo();
@@ -218,7 +219,7 @@ namespace ExpandPuzzle
         void StarShower()
         {
             Camera cam = cameraFramer != null && cameraFramer.cam != null ? cameraFramer.cam : Camera.main;
-            if (cam == null || !Boosters.Spend(BoosterType.Clear)) return;
+            if (cam == null || !SpendBooster(BoosterType.Clear)) return;
 
             var tiles = new List<Vector2Int>(m_Level.forbidden);
             Vector2Int head = m_Head;
@@ -311,7 +312,7 @@ namespace ExpandPuzzle
             Vector2Int target = m_AimCells[best];
             float height = m_AimHeights[best];
             CancelAim();
-            if (!Boosters.Spend(type)) return;
+            if (!SpendBooster(type)) return;
             m_Bar.Punch(type);
             sound.Play(sound.boosterThrow);
             Haptics.Light();
@@ -547,7 +548,7 @@ namespace ExpandPuzzle
                     Deny(BoosterType.Hint, "Too open to work out", "Try again a few moves further on.");
                 return;
             }
-            if (result.moves.Count == 0 || !Boosters.Spend(BoosterType.Hint)) return;
+            if (result.moves.Count == 0 || !SpendBooster(BoosterType.Hint)) return;
 
             if (result.steps[0].block >= 0)
             {

@@ -72,6 +72,9 @@ namespace ExpandPuzzle
             m_Guide = null;
             if (!tutorials || kingBody == null) return;
 
+            // A training board (star shower, bomb) runs its own script: GameManager.Practice.cs.
+            if (OnPracticeBoard) { m_TutorialRoutine = StartCoroutine(PracticeRoutine()); return; }
+
             bool isBase = Levels.SectionOf(m_LevelIndex) == Levels.BaseSection;
             int baseNumber = isBase && !Levels.IsTemporary(m_LevelIndex) ? Levels.NumberInSection(m_LevelIndex) : 0;
             List<TutorialDef> queue = Tutorials.For(m_Level, baseNumber, m_Bar != null);
@@ -89,6 +92,14 @@ namespace ExpandPuzzle
             yield return new WaitForSeconds(tutorialDelay);
             for (int i = 0; i < queue.Count; i++)
             {
+                // A booster's button stays hidden until the king explains it: it pops in first.
+                if (queue[i].booster.HasValue && m_Bar != null && !m_Bar.IsShown(queue[i].booster.Value))
+                {
+                    m_Bar.SetShown(queue[i].booster.Value, true, true);
+                    sound.Play(sound.boosterRefill);
+                    Haptics.Light();
+                    yield return new WaitForSeconds(0.6f);
+                }
                 bool finished = false;
                 Coach.Play(queue[i].lines, ResolveFocus, () => finished = true);
                 while (!finished) yield return null;
@@ -103,6 +114,7 @@ namespace ExpandPuzzle
                 yield return new WaitForSeconds(0.25f);
             }
             m_TutorialRoutine = null;
+            ShowUnlockedBoosters(true);   // skipped booster tutorials count as seen: their buttons come out too
             if (guide != null && !m_Solved) StartGuide(guide);
         }
 
@@ -118,7 +130,7 @@ namespace ExpandPuzzle
         void Guide()
         {
             if (m_Guide == null || m_Solved || m_Level == null) return;
-            SolveResult result = Solver.Solve(m_Level, m_State, 60000);
+            SolveResult result = Solver.Solve(GuideLevel, m_State, 60000);
             if (!result.solvable || result.steps.Count == 0) { StopGuide(); return; }
             ClearHint();
             if (result.steps[0].block >= 0) { ShowBlockHint(result.steps[0]); return; }
@@ -145,7 +157,12 @@ namespace ExpandPuzzle
         {
             if (m_Guide == null) return;
             if (m_Solved) { m_Guide = null; return; }
-            if (GoalReached(m_Guide.guide, r)) { HandOver(m_Guide); return; }
+            if (GoalReached(m_Guide.guide, r))
+            {
+                if (m_Guide.guide == TutorialGoal.Shape) { StopGuide(); return; }   // training board: the booster part follows
+                HandOver(m_Guide);
+                return;
+            }
             if (m_Hint.Count == 0 && !m_BlockHint) Guide();   // went another way (or the arrows ran out): show the way from here
         }
 
@@ -167,6 +184,7 @@ namespace ExpandPuzzle
             switch (goal)
             {
                 case TutorialGoal.Pump: return r.kind == StepKind.Pump;
+                case TutorialGoal.Shape: return m_ShapeLevel != null && Rules.IsSolved(m_ShapeLevel, m_Cells);
                 case TutorialGoal.Loose: return r.merged.Count > 0;
                 case TutorialGoal.Trap: return r.popped.Count > 0;
                 case TutorialGoal.ColorPump:

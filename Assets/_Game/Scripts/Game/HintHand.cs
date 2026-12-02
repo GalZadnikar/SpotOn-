@@ -15,7 +15,7 @@ namespace ExpandPuzzle
         /// <summary>Where on the sprite the fingertip is (0..1, from the bottom left).</summary>
         public Vector2 fingertip = new Vector2(0.15f, 0.85f);
 
-        enum Gesture { None, Swipe, Drag }
+        enum Gesture { None, Swipe, Drag, Tap }
 
         RectTransform m_Rect, m_Hand, m_Ring;
         Image m_HandImage, m_RingImage;
@@ -30,6 +30,9 @@ namespace ExpandPuzzle
         float m_Time;
         float m_Alpha;
         bool m_WasPressed;
+        bool m_OnScreen;          // a tap on a screen point (a button) instead of a world point
+        Vector2 m_ScreenPoint;
+        Transform m_Below;        // its usual place: right above this (the touch surface)
 
         /// <summary>Creates the hand under the canvas, right above <paramref name="below"/> (the touch surface).</summary>
         public static HintHand Create(Canvas canvas, Transform below, Sprite hand, Sprite ring)
@@ -40,6 +43,7 @@ namespace ExpandPuzzle
             go.transform.SetParent(canvas.transform, false);
             if (below != null && below.parent == canvas.transform) go.transform.SetSiblingIndex(below.GetSiblingIndex() + 1);
             var h = go.AddComponent<HintHand>();
+            h.m_Below = below;
             h.Build(canvas, hand, ring);
             return h;
         }
@@ -102,9 +106,33 @@ namespace ExpandPuzzle
             Show(Gesture.Drag, cam, from, to, cellStep);
         }
 
+        /// <summary>Shows tapping a point on the screen (pixels), e.g. a booster button. Drawn above the HUD.</summary>
+        public void ShowTap(Vector2 screen)
+        {
+            bool same = gameObject.activeSelf && m_Gesture == Gesture.Tap && m_OnScreen && (screen - m_ScreenPoint).sqrMagnitude < 4f;
+            m_Gesture = Gesture.Tap;
+            m_OnScreen = true;
+            m_ScreenPoint = screen;
+            transform.SetAsLastSibling();
+            if (same) return;
+            m_Time = 0f;
+            gameObject.SetActive(true);
+        }
+
+        /// <summary>Shows tapping a spot on the board (world point), e.g. the block to bomb. Drawn above the HUD.</summary>
+        public void ShowTap(Camera cam, Vector3 at, Vector3 cellStep)
+        {
+            Show(Gesture.Tap, cam, at, at, cellStep);
+            transform.SetAsLastSibling();
+        }
+
         void Show(Gesture gesture, Camera cam, Vector3 from, Vector3 to, Vector3 cellStep)
         {
-            bool same = gameObject.activeSelf && gesture == m_Gesture && (from - m_WorldFrom).sqrMagnitude < 0.0001f && (to - m_WorldTo).sqrMagnitude < 0.0001f;
+            bool wasScreen = m_OnScreen;
+            m_OnScreen = false;
+            if (gesture != Gesture.Tap && m_Below != null && m_Below.parent == transform.parent)
+                transform.SetSiblingIndex(m_Below.GetSiblingIndex() + 1);   // back under the HUD
+            bool same = !wasScreen && gameObject.activeSelf && gesture == m_Gesture && (from - m_WorldFrom).sqrMagnitude < 0.0001f && (to - m_WorldTo).sqrMagnitude < 0.0001f;
             m_Gesture = gesture;
             m_Camera = cam;
             m_WorldFrom = from;
@@ -118,6 +146,12 @@ namespace ExpandPuzzle
         /// <summary>Turns the world points into this frame's screen points. False when they are not on screen.</summary>
         bool Project()
         {
+            if (m_OnScreen)
+            {
+                m_From = m_To = m_ScreenPoint;
+                m_Size = Mathf.Min(Screen.width, Screen.height) * 0.14f;
+                return true;
+            }
             if (m_Camera == null) return false;
             Vector3 a = m_Camera.WorldToScreenPoint(m_WorldFrom);
             Vector3 b = m_Camera.WorldToScreenPoint(m_WorldTo);
@@ -167,7 +201,8 @@ namespace ExpandPuzzle
             m_WasPressed = pressed;
 
             bool drag = m_Gesture == Gesture.Drag;
-            float appear = 0.22f, press = 0.12f, move = drag ? 0.75f : 0.42f, lift = 0.12f, fade = 0.25f, rest = drag ? 0.45f : 0.4f;
+            bool tap = m_Gesture == Gesture.Tap;
+            float appear = 0.22f, press = 0.12f, move = drag ? 0.75f : tap ? 0.1f : 0.42f, lift = 0.12f, fade = 0.25f, rest = drag ? 0.45f : 0.4f;
             float cycle = appear + press + move + lift + fade + rest;
             m_Time += dt;
             float t = m_Time % cycle;

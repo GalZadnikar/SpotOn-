@@ -37,6 +37,10 @@ namespace ExpandPuzzle
             public Text count;
             public float punch, shake, glowBlend;
             public bool available = true;
+            public Button button;
+            public bool shown = true;   // false until a tutorial has brought it out
+            public float appear = 1f;   // 0 = hidden, 1 = in place
+            public float x;             // slides when buttons appear, so the row stays centred
         }
 
         /// <summary>Invisible full-screen surface that catches the tap on the board while picking a target.</summary>
@@ -121,7 +125,8 @@ namespace ExpandPuzzle
                 var slotGo = NewChild(type.ToString(), row.transform);
                 slot.rect = (RectTransform)slotGo.transform;
                 slot.rect.anchorMin = slot.rect.anchorMax = new Vector2(0.5f, 0.5f);
-                slot.rect.anchoredPosition = new Vector2((i - (m_Slots.Length - 1) * 0.5f) * ButtonPitch, 0f);
+                slot.x = (i - (m_Slots.Length - 1) * 0.5f) * ButtonPitch;
+                slot.rect.anchoredPosition = new Vector2(slot.x, 0f);
                 slot.rect.sizeDelta = new Vector2(ButtonSize, ButtonSize);
 
                 slot.glow = NewImage("Glow", slot.rect, circle, Gold, ButtonSize);
@@ -132,6 +137,7 @@ namespace ExpandPuzzle
                 slot.body = body.rectTransform;
                 var button = body.gameObject.AddComponent<Button>();
                 button.targetGraphic = body;
+                slot.button = button;
                 button.transition = Selectable.Transition.None;
                 button.onClick.AddListener(() => { if (Pressed != null) Pressed(type); });
                 PressScale.AddTo(button);
@@ -279,6 +285,47 @@ namespace ExpandPuzzle
             Find(type).available = available;
         }
 
+        /// <summary>
+        /// Shows or hides one booster's button (a booster stays hidden until its tutorial explains it).
+        /// <paramref name="animate"/>: it pops in with a glow instead of just being there.
+        /// </summary>
+        public void SetShown(BoosterType type, bool shown, bool animate)
+        {
+            Slot s = Find(type);
+            if (s.shown == shown && (animate || s.appear == (shown ? 1f : 0f))) return;
+            bool popIn = shown && !s.shown && animate;
+            s.shown = shown;
+            if (s.button != null) s.button.interactable = shown;
+            if (!animate)
+            {
+                s.appear = shown ? 1f : 0f;
+                s.x = TargetX(s);
+            }
+            if (popIn)
+            {
+                s.appear = 0f;
+                s.x = TargetX(s);
+                s.punch = 1f;
+                s.glowBlend = 1f;
+            }
+        }
+
+        public bool IsShown(BoosterType type) { return Find(type).shown; }
+
+        /// <summary>Place in the row: the shown buttons sit side by side, centred.</summary>
+        float TargetX(Slot slot)
+        {
+            int count = 0, index = 0;
+            for (int i = 0; i < m_Slots.Length; i++)
+            {
+                if (!m_Slots[i].shown) continue;
+                if (m_Slots[i] == slot) index = count;
+                count++;
+            }
+            if (!slot.shown) return slot.x;
+            return (index - (count - 1) * 0.5f) * ButtonPitch;
+        }
+
         /// <summary>Hides the whole bar (during the win celebration) or brings it back.</summary>
         public void SetVisible(bool visible)
         {
@@ -360,12 +407,16 @@ namespace ExpandPuzzle
 
                 s.punch = Mathf.MoveTowards(s.punch, 0f, dt * 2.8f);
                 s.shake = Mathf.MoveTowards(s.shake, 0f, dt * 2.6f);
-                s.glowBlend = Mathf.MoveTowards(s.glowBlend, selected ? 1f : 0f, dt * 7f);
+                s.glowBlend = Mathf.MoveTowards(s.glowBlend, selected ? 1f : 0f, dt * (s.appear < 1f ? 1.2f : 7f));
+                s.appear = Mathf.MoveTowards(s.appear, s.shown ? 1f : 0f, dt * (s.shown ? 2.2f : 6f));
+                s.x = Mathf.Lerp(s.x, TargetX(s), dt * 10f);
+                float grow = s.shown ? OutBack(s.appear) : s.appear;
+                s.rect.localScale = new Vector3(grow, grow, 1f);
 
                 float pop = Mathf.Sin((1f - s.punch) * Mathf.PI) * (s.punch > 0f ? 1f : 0f);
                 float lift = selected ? 14f + 5f * Mathf.Sin(Time.unscaledTime * 6f) : 0f;
                 s.rect.anchoredPosition = new Vector2(
-                    (i - (m_Slots.Length - 1) * 0.5f) * ButtonPitch + Mathf.Sin(s.shake * 26f) * 12f * s.shake,
+                    s.x + Mathf.Sin(s.shake * 26f) * 12f * s.shake,
                     Mathf.Lerp(s.rect.anchoredPosition.y, lift + pop * 26f, dt * 18f));
 
                 s.icon.rectTransform.localScale = Vector3.one * (1f + pop * 0.35f);

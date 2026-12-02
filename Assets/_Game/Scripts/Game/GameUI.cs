@@ -80,6 +80,7 @@ namespace ExpandPuzzle
             if (pickerRoot != null) pickerRoot.SetActive(false);
             if (fader != null) fader.enabled = false;
             BuildExtras();   // menu button, star total, win card buttons (GameUI.Extras.cs)
+            BuildPickerScroll();   // the level overview scrolls and fits short screens (GameUI.PickerScroll.cs)
         }
 
         // ---------------------------------------------------------------- top bar
@@ -107,6 +108,15 @@ namespace ExpandPuzzle
             m_CurrentLevel = index >= 0 ? index : number - 1;
             HideWin();
             ClosePicker();
+        }
+
+        /// <summary>Shows a word instead of "LEVEL n" at the top (the training board).</summary>
+        public void SetTitle(string text)
+        {
+            if (levelLabel == null) return;
+            levelLabel.text = text;
+            m_LevelText = null;
+            m_LevelShown = -1;
         }
 
         /// <param name="limit">Most moves that still keep the current star count (int.MaxValue = no limit).</param>
@@ -349,6 +359,7 @@ namespace ExpandPuzzle
             float dt = Time.unscaledDeltaTime;
             UpdateJuice(dt);
             UpdateExtras(dt);
+            UpdatePickerFit();
 
             if (hudStars != null)
             {
@@ -674,6 +685,7 @@ namespace ExpandPuzzle
             m_Page = m_CurrentLevel >= 0 && m_CurrentLevel < m_EntryPage.Count ? m_EntryPage[m_CurrentLevel] : 0;   // open on the page of the level being played
             RefreshPicker();
             if (m_ToggleRefresh != null) m_ToggleRefresh();
+            FitPicker(true);   // start at the top, scaled to this screen
         }
 
         public void ClosePicker()

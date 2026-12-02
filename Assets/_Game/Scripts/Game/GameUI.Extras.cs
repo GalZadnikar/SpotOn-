@@ -285,9 +285,19 @@ namespace ExpandPuzzle
             m_ReplayButton.onClick.AddListener(() => { if (ReplayClicked != null) ReplayClicked(); });
             m_NextButton.onClick.AddListener(() => { if (NextClicked != null) NextClicked(); });
 
-            // The card sits on its own camera canvas: it needs a raycaster for the buttons to be pressed.
-            Canvas canvas = winBanner.GetComponentInParent<Canvas>();
-            if (canvas != null && canvas.GetComponent<GraphicRaycaster>() == null) canvas.gameObject.AddComponent<GraphicRaycaster>();
+            // The card sits on its own camera canvas. A plain GraphicRaycaster there always loses to the HUD's
+            // overlay canvas, whose full-screen swipe pad / joystick then swallowed every tap on the buttons
+            // (mouse and touch alike). WinCardRaycaster ranks the card above the HUD.
+            Canvas canvas = winBanner.GetComponentInParent<Canvas>(true);
+            if (canvas != null)
+            {
+                canvas = canvas.rootCanvas;
+                GraphicRaycaster old = canvas.GetComponent<GraphicRaycaster>();
+                if (old != null && !(old is WinCardRaycaster)) DestroyImmediate(old);
+                if (canvas.GetComponent<WinCardRaycaster>() == null) canvas.gameObject.AddComponent<WinCardRaycaster>();
+            }
+            // Taps on the card itself (between the buttons) stay on the card instead of reaching the swipe pad.
+            if (card != null) card.raycastTarget = true;
         }
 
         Button WinButton(string name, string text, Color color, Color textColor, Vector2 position, float width, Image card)
