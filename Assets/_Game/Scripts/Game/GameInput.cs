@@ -203,6 +203,8 @@ namespace ExpandPuzzle
 
         static Vector2Int ReadKeyboard(Keyboard kb)
         {
+            // On-screen arrow keycaps (web) held with the mouse count as keys.
+            if (WebArrowKeys.Held != Vector2Int.zero) return WebArrowKeys.Held;
             if (kb == null) return Vector2Int.zero;
             if (kb.upArrowKey.isPressed || kb.wKey.isPressed) return Vector2Int.up;
             if (kb.downArrowKey.isPressed || kb.sKey.isPressed) return Vector2Int.down;

@@ -4,7 +4,8 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>Little decorations of the fruit skin, each with one shared material.</summary>
-    public enum FruitPart { Seed, KiwiSeed, Cream, Leaf, LeafLight, Stem, Crown, CrownDark, CrownLight, Blush, Moustache, Speck, Dimple }
+    public enum FruitPart { Seed, KiwiSeed, Cream, Leaf, LeafLight, Stem, Crown, CrownDark, CrownLight, Blush, Moustache, Speck, Dimple,
+        BananaRidge, BananaSpeck, BananaTip, BananaStem, BananaGroove, BananaGrooveLight, BananaCrown, SleepyLine, KiwiHalo, ApricotSeam, ApricotCheek1, ApricotCheek2, ApricotCheek3, ApricotCheek4, ApricotCheek5, ApricotCheek, ApricotFreckle, Fuzz, CherryShine, CherryStem, CherryDimple }
 
     /// <summary>
     /// The skin: in the fruit skin every colour is worn by a fruit (see <see cref="Fruits"/>). Colour stays
@@ -22,11 +23,11 @@ namespace ExpandPuzzle
         /// <summary>True while the fruit skin is on for the current level.</summary>
         public bool FruitSkin { get { return m_FruitOn; } }
 
-        /// <summary>Index into <see cref="Fruits.All"/> for a colour, or -1 when that colour is not a fruit (classic skin, or more colours than fruits).</summary>
+        /// <summary>Index into <see cref="Fruits.All"/> for a colour, or -1 when that colour is not a fruit (classic skin, or more colours than rotation slots).</summary>
         public int FruitIndexOf(int color)
         {
-            if (!m_FruitOn || color < 0 || color >= Fruits.Count) return -1;
-            return (color + m_FruitShift) % Fruits.Count;
+            if (!m_FruitOn) return -1;
+            return Fruits.At(color, m_FruitShift);
         }
 
         public bool TryFruit(int color, out FruitLook look)
@@ -60,6 +61,12 @@ namespace ExpandPuzzle
             return m_BandByColor[Mathf.Clamp(color, 0, m_BandByColor.Length - 1)];
         }
 
+        /// <summary>The apricot's flesh, <paramref name="rosy"/> of the way to the red of its sun side.</summary>
+        static Material Cheek(float rosy)
+        {
+            return MaterialFactory.Toon(Color.Lerp(Fruits.Of(FruitKind.Apricot).flesh, MaterialFactory.Hex(0xF8402E), rosy), 0f, 0f);
+        }
+
         public Material FruitPartMaterial(FruitPart part)
         {
             if (m_FruitParts == null) m_FruitParts = new Dictionary<FruitPart, Material>();
@@ -79,6 +86,28 @@ namespace ExpandPuzzle
                 case FruitPart.Blush:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xFF8FA3)); break;
                 case FruitPart.Moustache: m = MaterialFactory.Toon(MaterialFactory.Hex(0x1B1C4D), 0.2f, 0f); break;
                 case FruitPart.Speck:     m = MaterialFactory.Unlit(MaterialFactory.Hex(0xA3A9F7)); break;
+                case FruitPart.BananaRidge:  m = MaterialFactory.Toon(MaterialFactory.Hex(0xEDB928), 0f, 0f); break;
+                case FruitPart.BananaSpeck:  m = MaterialFactory.Toon(MaterialFactory.Hex(0x8A5A1E), 0.2f, 0f); break;
+                case FruitPart.BananaTip:    m = MaterialFactory.Toon(MaterialFactory.Hex(0x4A3418), 0.2f, 0f); break;
+                case FruitPart.BananaStem:   m = MaterialFactory.Toon(MaterialFactory.Hex(0x9AA83A), 0.15f, 0f); break;
+                case FruitPart.BananaGroove: m = MaterialFactory.Toon(MaterialFactory.Hex(0xDDA20C), 0f, 0f); break;
+                case FruitPart.BananaGrooveLight: m = MaterialFactory.Toon(MaterialFactory.Hex(0xFFE680), 0f, 0f); break;
+                case FruitPart.BananaCrown:  m = MaterialFactory.Toon(MaterialFactory.Hex(0x7E8C2C), 0.1f, 0f); break;
+                case FruitPart.SleepyLine:   m = MaterialFactory.Unlit(MaterialFactory.Hex(0x6B4A08)); break;
+                case FruitPart.KiwiHalo:     m = MaterialFactory.Toon(MaterialFactory.Hex(0xA3DD74), 0f, 0f); break;
+                case FruitPart.ApricotSeam:  m = MaterialFactory.Toon(Color.Lerp(Fruits.Of(FruitKind.Apricot).flesh, MaterialFactory.Hex(0xD9703A), 0.55f), 0f, 0f); break;
+                // The sun cheek is a soft blush: six rings, each a little rosier, from nearly the flesh colour (1) to its middle.
+                case FruitPart.ApricotCheek1: m = Cheek(0.05f); break;
+                case FruitPart.ApricotCheek2: m = Cheek(0.1f); break;
+                case FruitPart.ApricotCheek3: m = Cheek(0.15f); break;
+                case FruitPart.ApricotCheek4: m = Cheek(0.2f); break;
+                case FruitPart.ApricotCheek5: m = Cheek(0.25f); break;
+                case FruitPart.ApricotCheek:  m = Cheek(0.3f); break;
+                case FruitPart.ApricotFreckle: m = Cheek(0.75f); break;
+                case FruitPart.Fuzz:         m = MaterialFactory.Toon(Color.Lerp(Fruits.Of(FruitKind.Apricot).flesh, Color.white, 0.42f), 0f, 0f); break;
+                case FruitPart.CherryShine:  m = MaterialFactory.Unlit(MaterialFactory.Hex(0xF5B3BC)); break;
+                case FruitPart.CherryStem:   m = MaterialFactory.Toon(MaterialFactory.Hex(0x3F7A2A), 0.15f, 0f); break;
+                case FruitPart.CherryDimple: m = MaterialFactory.Toon(MaterialFactory.Hex(0xA8182E), 0f, 0f); break;
                 default:                  m = MaterialFactory.Toon(MaterialFactory.Hex(0xE07210), 0f, 0f); break;   // orange peel dimple
             }
             m.name = "Fruit " + part;
@@ -88,13 +117,13 @@ namespace ExpandPuzzle
 
         /// <summary>
         /// Switches the per-colour materials to the skin for this level. In the fruit skin the fruits move on
-        /// by one every <see cref="Skins.FruitEvery"/> levels. Classic puts the original colours back.
+        /// by one step every <see cref="Skins.FruitEvery"/> levels (see <see cref="Fruits.Slots"/>). Classic puts the original colours back.
         /// </summary>
         public void ApplySkin(int levelIndex)
         {
             Prepare();
             m_FruitOn = Skins.IsFruit;
-            m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Count : 0;
+            m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Period : 0;
 
             int n = ColorCount;
             if (m_SkinByColor == null || m_SkinByColor.Length != n)

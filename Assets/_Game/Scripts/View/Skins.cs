@@ -17,7 +17,7 @@ namespace ExpandPuzzle
         Ghost
     }
 
-    public enum FruitKind { Watermelon, Kiwi, Blueberry, Orange }
+    public enum FruitKind { Watermelon, Kiwi, Blueberry, Orange, Banana, Cherry, Apricot }
 
     /// <summary>The colours of one fruit. Flesh = top of the piece, skin = its sides, band = a stripe between them.</summary>
     public struct FruitLook
@@ -38,19 +38,53 @@ namespace ExpandPuzzle
 
     public static class Fruits
     {
-        /// <summary>
-        /// In colour order: colour 0 (coral) is a watermelon, 1 (green) a kiwi, 2 (purple) a blueberry, 3 (orange) an orange.
-        /// Every few levels the whole list turns by one, so the same colour becomes another fruit.
-        /// </summary>
+        /// <summary>Every fruit, indexed by <see cref="Slots"/>. Banana, cherry and apricot joined on 2026-12-03 (canvas artboard "New fruits").</summary>
         public static readonly FruitLook[] All =
         {
             new FruitLook(FruitKind.Watermelon, 0xFF6B6B, 0x4FA53A, 0xE9F5CF),
             new FruitLook(FruitKind.Kiwi,       0x86CF55, 0x8A5A34, 0x8A5A34),
             new FruitLook(FruitKind.Blueberry,  0x5960D8, 0x2E2F8A, 0x2E2F8A),
             new FruitLook(FruitKind.Orange,     0xFF9B2B, 0xE8780C, 0xE8780C),
+            new FruitLook(FruitKind.Banana,     0xFFD84D, 0xD9A514, 0xD9A514),
+            new FruitLook(FruitKind.Cherry,     0xB3102B, 0x6A0C1E, 0x6A0C1E),   // darker than the concept's #D7263D: the blob's lighting lifts it, and it must stay well apart from watermelon
+            new FruitLook(FruitKind.Apricot,    0xFFAE62, 0xE9783F, 0xE9783F),   // deeper than the concept's #FFC88A: the blob's lighting washed that out to cream
         };
 
+        /// <summary>
+        /// The rotation, as slots of look-alike fruits. Cherry is close to watermelon and apricot close to orange,
+        /// so each pair shares a slot and the two take turns: they are never on the board in the same level.
+        /// Step s gives colour c the slot (c + s) % 5, and in that slot the fruit of pass (c + s) / 5.
+        /// Step 0 is the original line-up: colour 0 watermelon, 1 kiwi, 2 blueberry, 3 orange.
+        /// </summary>
+        public static readonly int[][] Slots =
+        {
+            new[] { 0, 5 },   // watermelon / cherry
+            new[] { 1 },      // kiwi
+            new[] { 2 },      // blueberry
+            new[] { 3 },      // orange (apricot, index 6, is out of the rotation for now: owner 2026-12-03; put it back as { 3, 6 })
+            new[] { 4 },      // banana
+        };
+
+        /// <summary>Steps before the rotation repeats (5 slots, pairs take turns).</summary>
+        public const int Period = 10;
+
         public static int Count { get { return All.Length; } }
+
+        public static FruitLook Of(FruitKind kind)
+        {
+            for (int i = 0; i < All.Length; i++)
+                if (All[i].kind == kind) return All[i];
+            return All[0];
+        }
+
+        /// <summary>The fruit (index into <see cref="All"/>) worn by a colour at a rotation step, or -1 past the last slot.</summary>
+        public static int At(int color, int step)
+        {
+            if (color < 0 || color >= Slots.Length) return -1;
+            int s = color + Mathf.Max(0, step);
+            int[] slot = Slots[s % Slots.Length];
+            return slot[(s / Slots.Length) % slot.Length];
+        }
     }
 
     /// <summary>
@@ -166,6 +200,56 @@ namespace ExpandPuzzle
             Stem(parent, theme, at, size);
             Leaf(parent, theme, at + Vector3.up * 0.05f * size, 200f, size, false);
             Leaf(parent, theme, at + Vector3.up * 0.05f * size, -20f, size * 1.1f, true);
+        }
+
+        /// <summary>A cylinder from <paramref name="a"/> to <paramref name="b"/>.</summary>
+        public static Transform Rod(string name, Transform parent, Material material, Vector3 a, Vector3 b, float thick)
+        {
+            Vector3 d = b - a;
+            Transform t = Prim(PrimitiveType.Cylinder, name, parent, material, (a + b) * 0.5f, new Vector3(thick, d.magnitude * 0.5f, thick));
+            t.localRotation = Quaternion.FromToRotation(Vector3.up, d);
+            return t;
+        }
+
+        /// <summary>The banana's stubby green stem with its dark tip.</summary>
+        public static void BananaTop(Transform parent, GameTheme theme, Vector3 at, float size)
+        {
+            Vector3 tip = at + new Vector3(0.035f, 0.12f, 0.055f) * size;
+            Rod("Stem", parent, theme.FruitPartMaterial(FruitPart.BananaStem), at - Vector3.up * 0.01f, tip, 0.075f * size);
+            Prim(PrimitiveType.Sphere, "Tip", parent, theme.FruitPartMaterial(FruitPart.BananaTip), tip, new Vector3(0.078f, 0.05f, 0.078f) * size);
+        }
+
+        /// <summary>The apricot's short stem with one small leaf (never two, so it is not the orange).</summary>
+        public static void ApricotTop(Transform parent, GameTheme theme, Vector3 at, float size)
+        {
+            Stem(parent, theme, at, size);
+            Leaf(parent, theme, at + Vector3.up * 0.05f * size, -25f, size * 0.95f, true);
+        }
+
+        /// <summary>
+        /// The cherry's long thin stem and leaf. With <paramref name="twin"/> (base of a second cherry) a second
+        /// stem rises from there and both meet under one leaf, like the 2 x 1 piece in the concept.
+        /// </summary>
+        public static void CherryTop(Transform parent, GameTheme theme, Vector3 at, float size, Vector3? twin)
+        {
+            Material stem = theme.FruitPartMaterial(FruitPart.CherryStem);
+            Vector3 apex = twin.HasValue
+                ? (at + twin.Value) * 0.5f + new Vector3(0f, 0.3f, 0.32f) * size     // leans up the screen, so it reads from the game camera
+                : at + new Vector3(0.08f, 0.28f, 0.22f) * size;
+            CherryStem(parent, theme, stem, at, apex, size);
+            if (twin.HasValue) CherryStem(parent, theme, stem, twin.Value, apex, size);
+            Leaf(parent, theme, apex, 25f, size * 1.05f, true);
+        }
+
+        static void CherryStem(Transform parent, GameTheme theme, Material stem, Vector3 from, Vector3 apex, float size)
+        {
+            // Rises steeply, then leans over to the apex.
+            Vector3 bend = new Vector3(Mathf.Lerp(from.x, apex.x, 0.2f), Mathf.Lerp(from.y, apex.y, 0.62f), Mathf.Lerp(from.z, apex.z, 0.2f));
+            float thick = 0.028f * size;
+            Prim(PrimitiveType.Cylinder, "Dimple", parent, theme.FruitPartMaterial(FruitPart.CherryDimple), from, new Vector3(0.11f, 0.002f, 0.06f) * size);
+            Rod("Stem", parent, stem, from, bend, thick);
+            Rod("Stem", parent, stem, bend, apex, thick);
+            Prim(PrimitiveType.Sphere, "Stem joint", parent, stem, bend, Vector3.one * thick);
         }
 
         /// <summary>The blueberry's dark five-point crown in 3D (on the pump bulb; the blob wears the flat icon, FruitShapes.Crown).</summary>

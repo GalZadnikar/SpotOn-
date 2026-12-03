@@ -45,6 +45,65 @@ namespace ExpandPuzzle
                 at + new Vector3(0f, 0.003f, 0.004f * width), new Vector3(width * 0.42f, 0.0015f, width * 0.13f));
         }
 
+        /// <summary>
+        /// The banana's stem as a flat icon, like the concept art: a stubby green stroke leaning right with a dark
+        /// round tip. <paramref name="at"/> is its foot, <paramref name="size"/> 1 = the art's size on a one-cell piece.
+        /// </summary>
+        public static void BananaStem(Transform parent, GameTheme theme, Vector3 at, float size)
+        {
+            Material green = theme.FruitPartMaterial(FruitPart.BananaStem);
+            Mesh stem = Cached("banana stem", () =>
+            {
+                var batch = new FlatBatch();
+                batch.Path(green, FlatBatch.Curve(new Vector2(0f, 0f), new Vector2(0f, 0.083f), new Vector2(0.021f, 0.146f), new Vector2(0.073f, 0.198f), 8), 0.078f, 0f);
+                return batch.MeshOf(green);
+            });
+            Vector3 scale = new Vector3(size, 1f, size);
+            Place("Stem", parent, green, stem, at, scale);
+            Material brown = theme.FruitPartMaterial(FruitPart.BananaTip);
+            Mesh tip = Cached("banana stem tip", () =>
+            {
+                var batch = new FlatBatch();
+                batch.Dot(brown, Vector2.zero, 0.05f, 0f);
+                return batch.MeshOf(brown);
+            });
+            Place("Stem tip", parent, brown, tip, at + new Vector3(0.08f * size, 0.001f, 0.206f * size), scale);
+        }
+
+        /// <summary>The apricot's short brown stem with one leaf pointing right, flat, like the concept art.</summary>
+        public static void ApricotLeaf(Transform parent, GameTheme theme, Vector3 at, float size)
+        {
+            Material brown = theme.FruitPartMaterial(FruitPart.Stem);
+            Material green = theme.FruitPartMaterial(FruitPart.LeafLight);
+            Material dark = theme.FruitPartMaterial(FruitPart.Leaf);
+            Mesh stem = Cached("apricot stem", () =>
+            {
+                var batch = new FlatBatch();
+                batch.Line(brown, new Vector2(0f, 0f), new Vector2(0.004f, 0.1f), 0.044f, 0f);
+                return batch.MeshOf(brown);
+            });
+            Mesh leaf = Cached("leaf", () =>
+            {
+                var outline = FlatBatch.Curve(new Vector2(0f, 0f), new Vector2(0.0625f, 0.135f), new Vector2(0.208f, 0.156f), new Vector2(0.271f, 0.083f), 10);
+                var back = FlatBatch.Curve(new Vector2(0.271f, 0.083f), new Vector2(0.1875f, 0.021f), new Vector2(0.083f, 0f), new Vector2(0f, 0f), 10);
+                for (int i = 1; i < back.Count - 1; i++) outline.Add(back[i]);
+                var batch = new FlatBatch();
+                batch.Polygon(green, outline, 0f);
+                return batch.MeshOf(green);
+            });
+            Mesh rib = Cached("leaf rib", () =>
+            {
+                var batch = new FlatBatch();
+                batch.Path(dark, FlatBatch.Curve(new Vector2(0.03f, 0.022f), new Vector2(0.1f, 0.066f), new Vector2(0.17f, 0.088f), new Vector2(0.225f, 0.083f), 6), 0.016f, 0f);
+                return batch.MeshOf(dark);
+            });
+            Vector3 scale = new Vector3(size, 1f, size);
+            Vector3 foot = at + new Vector3(0.004f, 0f, 0.085f) * size;
+            Place("Leaf", parent, green, leaf, foot + Vector3.up * 0.001f, scale);
+            Place("Leaf rib", parent, dark, rib, foot + Vector3.up * 0.002f, scale);
+            Place("Stem", parent, brown, stem, at + Vector3.up * 0.003f, scale);
+        }
+
         // ---------------------------------------------------------------- meshes
 
         static Mesh Cached(string key, Func<Mesh> make)

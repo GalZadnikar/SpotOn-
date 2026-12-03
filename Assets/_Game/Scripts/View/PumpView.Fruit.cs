@@ -63,6 +63,23 @@ namespace ExpandPuzzle
                         FruitParts.Prim(PrimitiveType.Sphere, "Speck", m_Body, theme.FruitPartMaterial(FruitPart.Speck),
                             OnBulb(c, 55f, k * 120f + 40f, 0.995f), new Vector3(0.05f, 0.012f, 0.05f));
                     break;
+                case FruitKind.Banana:
+                    FruitParts.BananaTop(m_Body, theme, c + Vector3.up * 0.26f, 1.2f);
+                    for (int k = 0; k < 4; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Speck", m_Body, theme.FruitPartMaterial(FruitPart.BananaSpeck),
+                            OnBulb(c, 40f + (k % 2) * 18f, k * 90f + 30f, 0.995f), new Vector3(0.035f, 0.012f, 0.045f), new Vector3(0f, k * 50f, 0f));
+                    break;
+                case FruitKind.Apricot:
+                    FruitParts.ApricotTop(m_Body, theme, c + Vector3.up * 0.26f, 1.2f);
+                    FruitParts.Prim(PrimitiveType.Sphere, "Sun cheek", m_Body, theme.FruitPartMaterial(FruitPart.ApricotCheek),
+                        OnBulb(c, 70f, 290f, 0.86f), new Vector3(0.2f, 0.16f, 0.2f));
+                    for (int k = 0; k < 4; k++)
+                        FruitParts.Prim(PrimitiveType.Sphere, "Fuzz", m_Body, theme.FruitPartMaterial(FruitPart.Fuzz),
+                            OnBulb(c, 35f + (k % 2) * 20f, k * 90f + 10f, 0.998f), new Vector3(0.022f, 0.01f, 0.022f));
+                    break;
+                case FruitKind.Cherry:
+                    FruitParts.CherryTop(m_Body, theme, c + Vector3.up * 0.265f, 1.2f, null);
+                    break;
                 default:
                     FruitParts.OrangeTop(m_Body, theme, c + Vector3.up * 0.26f, 1.2f);
                     for (int k = 0; k < 5; k++)
@@ -123,6 +140,23 @@ namespace ExpandPuzzle
                     break;
                 case FruitKind.Blueberry:
                     FruitShapes.Star("Star", block, m_FruitTheme.FruitPartMaterial(FruitPart.Crown), new Vector3(0f, top, 0f), 0.1f);
+                    break;
+                case FruitKind.Banana:
+                    Material ridge = m_FruitTheme.FruitPartMaterial(FruitPart.BananaRidge);
+                    FruitParts.Prim(PrimitiveType.Cube, "Ridge", block, ridge, new Vector3(-0.055f, top, 0f), new Vector3(0.022f, 0.003f, 0.3f));
+                    FruitParts.Prim(PrimitiveType.Cube, "Ridge", block, ridge, new Vector3(0.055f, top, 0f), new Vector3(0.022f, 0.003f, 0.3f));
+                    Material speck = m_FruitTheme.FruitPartMaterial(FruitPart.BananaSpeck);
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Speck", block, speck, new Vector3(-0.13f, top, 0.09f), new Vector3(0.03f, 0.002f, 0.036f));
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Speck", block, speck, new Vector3(0.13f, top, -0.1f), new Vector3(0.03f, 0.002f, 0.036f));
+                    break;
+                case FruitKind.Apricot:
+                    FruitParts.Prim(PrimitiveType.Cube, "Seam", block, m_FruitTheme.FruitPartMaterial(FruitPart.ApricotSeam), new Vector3(-0.12f, top, 0f), new Vector3(0.022f, 0.003f, 0.28f));
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Sun cheek", block, m_FruitTheme.FruitPartMaterial(FruitPart.ApricotCheek), new Vector3(0.06f, top, -0.06f), new Vector3(0.16f, 0.002f, 0.13f));
+                    break;
+                case FruitKind.Cherry:
+                    FruitParts.Prim(PrimitiveType.Sphere, "Shine", block, m_FruitTheme.FruitPartMaterial(FruitPart.CherryShine), new Vector3(-0.08f, top, 0.08f), new Vector3(0.13f, 0.008f, 0.045f), new Vector3(0f, -45f, 0f));
+                    FruitParts.Prim(PrimitiveType.Cylinder, "Dimple", block, m_FruitTheme.FruitPartMaterial(FruitPart.CherryDimple), new Vector3(0.02f, top, -0.03f), new Vector3(0.06f, 0.002f, 0.035f));
+                    FruitParts.Rod("Stem", block, m_FruitTheme.FruitPartMaterial(FruitPart.CherryStem), new Vector3(0.02f, top, -0.03f), new Vector3(0.07f, top + 0.08f, 0.02f), 0.018f);
                     break;
                 default:
                     Material dimple = m_FruitTheme.FruitPartMaterial(FruitPart.Dimple);

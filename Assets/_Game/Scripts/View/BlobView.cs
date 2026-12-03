@@ -738,6 +738,7 @@ namespace ExpandPuzzle
 
             for (int i = 0; i < m_Badges.Count; i++)
                 if (!m_Badges[i].used) m_Badges[i].root.gameObject.SetActive(false);
+            FruitAfterBadges(infos);   // fruit skin: sleeping faces step aside for marks (BlobView.Fruit.cs)
         }
 
         /// <summary>Replays the pop of the badge on a cell (used by the win sequence).</summary>

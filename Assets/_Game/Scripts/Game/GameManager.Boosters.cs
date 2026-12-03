@@ -18,8 +18,10 @@ namespace ExpandPuzzle
         [Header("Boosters")]
         [Tooltip("Show the booster bar at the bottom. The undo button then leaves the top bar (Step back replaces it).")]
         public bool boosters = true;
-        [Tooltip("PLACEHOLDER until ads or a shop exist: tapping an empty booster gives one for free.")]
+        [Tooltip("PLACEHOLDER until ads or a shop exist: tapping an empty booster gives some for free.")]
         public bool freeRefillWhenEmpty = true;
+        [Tooltip("How many boosters one free refill gives.")]
+        [Range(1, 10)] public int freeRefillAmount = 3;
         [Tooltip("How many moves one hint shows, one after another, as long as the player follows them.")]
         [Range(1, 6)] public int hintMoves = 3;
         [Tooltip("Hint: a hand acts out the move. Off (or no sprite) = arrows on the board.")]
@@ -184,11 +186,11 @@ namespace ExpandPuzzle
                     Deny(type, "None left", "You are out of this booster.");
                     return;
                 }
-                Boosters.Add(type, 1);
+                Boosters.Add(type, freeRefillAmount);
                 m_Bar.Punch(type);
                 sound.Play(sound.boosterRefill);
                 Haptics.Light();
-                m_Bar.Toast(type, "+1 " + Boosters.Title(type), "Free for now. Tap again to use it.");
+                m_Bar.Toast(type, "+" + freeRefillAmount + " " + Boosters.Title(type), "Free for now. Tap again to use it.");
                 return;
             }
 

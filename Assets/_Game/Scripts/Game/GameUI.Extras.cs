@@ -51,6 +51,7 @@ namespace ExpandPuzzle
             BuildMenuButton();
             BuildScorePill();
             BuildWinButtons();
+            WebArrowKeys.Create(this);   // web desktop: arrow keycaps in the corner (WebArrowKeys.cs)
         }
 
         // ---------------------------------------------------------------- menu button
