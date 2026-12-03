@@ -93,20 +93,21 @@ namespace ExpandPuzzle
     /// </summary>
     public static class Skins
     {
-        const string SkinKey = "ExpandPuzzle.Skin";
-        const string EveryKey = "ExpandPuzzle.Skin.FruitEvery";
+        const string SkinKey = "ExpandPuzzle.Skin2";   // "2": Fruit became the default (owner's pick 2026-12-03)
+        const string EveryKey = "ExpandPuzzle.Skin.FruitEvery2";   // "2": every level became the default (owner's pick 2026-12-03)
         const string TargetKey = "ExpandPuzzle.Skin.Targets2";   // "2": Ghost became the default (owner's pick 2026-12-02)
 
         /// <summary>Choices offered for "New fruit every N levels".</summary>
         public static readonly int[] EveryChoices = { 1, 3, 5, 10, 20 };
-        public const int DefaultEvery = 5;
+        /// <summary>A new fruit every level (owner's pick 2026-12-03). With 1, Base level 9 (index 8, step 8) shows colour 1, its green chain, as banana.</summary>
+        public const int DefaultEvery = 1;
 
         /// <summary>Raised after any setting changed.</summary>
         public static event Action Changed;
 
         public static SkinKind Skin
         {
-            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Classic), 0, 1); }
+            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Fruit), 0, 1); }
             set { PlayerPrefs.SetInt(SkinKey, (int)value); Save(); }
         }
 
