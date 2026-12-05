@@ -193,10 +193,16 @@ namespace ExpandPuzzle
         /// <summary>Reads the shape values from the theme. Returns true when any of them changed.</summary>
         bool ReadTuning()
         {
-            height = m_Theme.blobHeight;
+            height = m_Theme.WatercolorSkin ? WatercolorHeight : m_Theme.blobHeight;   // watercolor: flat paint (BlobView.Watercolor.cs)
             margin = m_Theme.blobMargin;
             cornerRadius = m_Theme.blobCornerRadius;
             bevel = m_Theme.blobBevel;
+            if (m_Theme.WatercolorSkin)
+            {
+                // Watercolor: a low block with a flat top for the paint to lie on (BlobView.Watercolor.cs).
+                cornerRadius = Mathf.Min(cornerRadius, WatercolorCorner);
+                bevel = Mathf.Min(bevel, WatercolorBevel);
+            }
 
             bool changed = false;
             for (int i = 0; i < m_Tuning.Length; i++)
@@ -225,7 +231,8 @@ namespace ExpandPuzzle
             var s = CellMesh.Settings.Create(margin, cornerRadius, 0f, height, bevel, true);
             s.cornerSegments = 8;
             s.bevelSegments = 5;
-            if (m_Theme.colorSeam == ColorSeam.SoftBlend && m_Theme.colorBlend > 0.001f && m_Theme.BlobBlendMaterial != null)
+            bool painted = m_Theme.WatercolorSkin || (m_Theme.colorSeam == ColorSeam.SoftBlend && m_Theme.colorBlend > 0.001f);   // watercolor: always one fused block
+            if (painted && m_Theme.BlobBlendMaterial != null)
             {
                 // One piece of jelly; the colours are painted on with a texture so they can run into each other.
                 CellMesh.Build(m_Rel, s, m_Mesh);
@@ -255,6 +262,7 @@ namespace ExpandPuzzle
             }
 
             FruitAfterMesh();   // fruit skin: rind layers (BlobView.Fruit.cs)
+            WatercolorAfterMesh(min, max);   // watercolor skin: a painted quad instead of the body (BlobView.Watercolor.cs)
         }
 
         // ---------------------------------------------------------------- colours
@@ -483,6 +491,7 @@ namespace ExpandPuzzle
             WakeUp();
             SetShape(cells, head);
             StartPulse(dir, pulseColor);
+            WatercolorPulse(1f);
             Vector3 along = new Vector3(Mathf.Abs(dir.x), 0f, Mathf.Abs(dir.y));
             m_ScaleVel += new Vector3(2.6f, 3.4f, 2.6f) + along * 1.6f;
             m_SquintTime = 0.22f;
@@ -498,6 +507,7 @@ namespace ExpandPuzzle
             Vector3 along = new Vector3(Mathf.Abs(dir.x), 0f, Mathf.Abs(dir.y));
             Vector3 across = new Vector3(1f, 0f, 1f) - along;
             m_NudgeVel += d * 2.6f;
+            WatercolorPulse(0.5f);
             m_ScaleVel += -along * 2.2f + across * 1.1f + Vector3.up * 0.8f;
             m_SquintTime = 0.18f;
             LookAt(dir);
@@ -916,6 +926,7 @@ namespace ExpandPuzzle
             UpdateFace(dt);
             UpdateBadges(dt);
             UpdatePulse(dt);
+            WatercolorUpdate(dt);
         }
 
         void UpdateFace(float dt)
@@ -968,6 +979,7 @@ namespace ExpandPuzzle
             if (m_ColorTex != null) Destroy(m_ColorTex);
             if (m_BlendMaterial != null) Destroy(m_BlendMaterial);
             FruitOnDestroy();
+            WatercolorOnDestroy();
         }
     }
 }

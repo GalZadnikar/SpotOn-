@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>How the blob, its pumps and its colours are dressed.</summary>
-    public enum SkinKind { Classic, Fruit }
+    public enum SkinKind { Classic, Fruit, Watercolor }
 
     /// <summary>How a target tile shows that a piece has to cover it.</summary>
     public enum TargetStyle
@@ -107,11 +107,24 @@ namespace ExpandPuzzle
 
         public static SkinKind Skin
         {
-            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Fruit), 0, 1); }
+            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Fruit), 0, 2); }
             set { PlayerPrefs.SetInt(SkinKey, (int)value); Save(); }
         }
 
         public static bool IsFruit { get { return Skin == SkinKind.Fruit; } }
+
+        /// <summary>Flat painted blob with frayed edges, colours running into each other, sparkles and a glow (BlobView.Watercolor.cs).</summary>
+        public static bool IsWatercolor { get { return Skin == SkinKind.Watercolor; } }
+
+        public static string SkinLabel(SkinKind kind)
+        {
+            switch (kind)
+            {
+                case SkinKind.Fruit: return "FRUIT";
+                case SkinKind.Watercolor: return "WATERCOLOR";
+                default: return "CLASSIC";
+            }
+        }
 
         /// <summary>Every this many levels the fruits move on by one (colour 0 becomes the next fruit, and so on).</summary>
         public static int FruitEvery
@@ -126,7 +139,7 @@ namespace ExpandPuzzle
             set { PlayerPrefs.SetInt(TargetKey, (int)value); Save(); }
         }
 
-        public static void NextSkin() { Skin = Skin == SkinKind.Classic ? SkinKind.Fruit : SkinKind.Classic; }
+        public static void NextSkin() { Skin = (SkinKind)(((int)Skin + 1) % 3); }
 
         public static void NextTargets() { Targets = (TargetStyle)(((int)Targets + 1) % 3); }
 

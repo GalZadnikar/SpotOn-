@@ -10,7 +10,7 @@ namespace ExpandPuzzle
         void SetupSkins()
         {
             if (ui == null) return;
-            ui.AddPickerChoice("Skin", () => Skins.IsFruit ? "FRUIT" : "CLASSIC", () => { Skins.NextSkin(); ReloadSkin(); });
+            ui.AddPickerChoice("Skin", () => Skins.SkinLabel(Skins.Skin), () => { Skins.NextSkin(); ReloadSkin(); });
             ui.AddPickerChoice("New fruit every", () => Skins.FruitEvery == 1 ? "LEVEL" : Skins.FruitEvery + " LEVELS",
                 () => { Skins.NextEvery(); ReloadSkin(); });
         }

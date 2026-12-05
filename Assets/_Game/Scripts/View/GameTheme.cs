@@ -119,6 +119,7 @@ namespace ExpandPuzzle
 
         public BoardPalette PaletteFor(int levelIndex)
         {
+            if (Skins.IsWatercolor) return new BoardPalette("Sky wash", 0xCFDDF3, 0x9FB8E2, 0xB7CBEC);   // watercolor skin: a soft sky under the paint
             if (palettes == null || palettes.Length == 0) return new BoardPalette("Mint", 0xD2ECCB, 0x80BE90, 0x9BD0A6);
             int per = Mathf.Max(1, levelsPerPalette);
             return palettes[(levelIndex / per) % palettes.Length];

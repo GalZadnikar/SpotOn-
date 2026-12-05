@@ -20,6 +20,26 @@ namespace ExpandPuzzle
         [System.NonSerialized] Material[] m_BandByColor;
         [System.NonSerialized] Dictionary<FruitPart, Material> m_FruitParts;
 
+        [System.NonSerialized] bool m_WatercolorOn;
+        [System.NonSerialized] Material m_Wash;
+
+        /// <summary>Watercolor skin: how strongly the blob glows at rest, and how much a grow or bump adds for a moment.</summary>
+        [System.NonSerialized] public float washIdleGlow = 0.12f;
+        [System.NonSerialized] public float washPulseGlow = 0.7f;
+
+        /// <summary>True while the watercolor skin is on for the current level.</summary>
+        public bool WatercolorSkin { get { return m_WatercolorOn; } }
+
+        /// <summary>The painted blob's material (Assets/Resources/Skins/WatercolorWash.mat, tune the look there). Null when missing: the blob then stays classic.</summary>
+        public Material WashMaterial
+        {
+            get
+            {
+                if (m_Wash == null) m_Wash = Resources.Load<Material>("Skins/WatercolorWash");
+                return m_Wash;
+            }
+        }
+
         /// <summary>True while the fruit skin is on for the current level.</summary>
         public bool FruitSkin { get { return m_FruitOn; } }
 
@@ -123,6 +143,7 @@ namespace ExpandPuzzle
         {
             Prepare();
             m_FruitOn = Skins.IsFruit;
+            m_WatercolorOn = Skins.IsWatercolor;
             m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Period : 0;
 
             int n = ColorCount;
