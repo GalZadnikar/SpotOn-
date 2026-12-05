@@ -40,6 +40,79 @@ namespace ExpandPuzzle
             }
         }
 
+        // ---------------------------------------------------------------- watercolor world
+
+        [System.NonSerialized] Material m_Solid;
+        [System.NonSerialized] Dictionary<Material, Shader> m_ToonShaders;
+
+        static readonly int SkyId = Shader.PropertyToID("_Sky");
+        static readonly int SoftShadeId = Shader.PropertyToID("_SoftShade");
+
+        /// <summary>The painted look of everything solid (Assets/Resources/Skins/WatercolorSolid.mat, tune the look there).</summary>
+        Material SolidMaterial
+        {
+            get
+            {
+                if (m_Solid == null) m_Solid = Resources.Load<Material>("Skins/WatercolorSolid");
+                return m_Solid;
+            }
+        }
+
+        /// <summary>
+        /// Watercolor skin: board, tiles and pumps switch from the toon shader to the painted one (and back in the
+        /// other skins). The materials stay the same objects, so every tint the game makes keeps working.
+        /// <paramref name="sky"/>: how much of the pale drifting clouds the material shows (the board's top has them all).
+        /// </summary>
+        void Paint(Material m, bool on, float sky, float shade)
+        {
+            if (m == null) return;
+            if (m_ToonShaders == null) m_ToonShaders = new Dictionary<Material, Shader>();
+            Material solid = SolidMaterial;
+            if (on && solid != null)
+            {
+                if (!m_ToonShaders.ContainsKey(m)) m_ToonShaders[m] = m.shader;
+                if (m.shader != solid.shader)
+                {
+                    m.shader = solid.shader;
+                    // Take the painted look's settings one by one: the toon shader's own values stay stored on the
+                    // material, so switching back to another skin restores it exactly.
+                    Shader sh = solid.shader;
+                    for (int p = 0; p < sh.GetPropertyCount(); p++)
+                    {
+                        string prop = sh.GetPropertyName(p);
+                        if (prop == "_BaseColor") continue;
+                        var type = sh.GetPropertyType(p);
+                        if (type == UnityEngine.Rendering.ShaderPropertyType.Color) m.SetColor(prop, solid.GetColor(prop));
+                        else if (type == UnityEngine.Rendering.ShaderPropertyType.Float || type == UnityEngine.Rendering.ShaderPropertyType.Range) m.SetFloat(prop, solid.GetFloat(prop));
+                    }
+                }
+                m.SetFloat(SkyId, sky);
+                m.SetFloat(SoftShadeId, shade);
+            }
+            else
+            {
+                Shader toon;
+                if (m_ToonShaders.TryGetValue(m, out toon) && toon != null && m.shader != toon) m.shader = toon;
+            }
+        }
+
+        void ApplyWatercolorWorld(bool on)
+        {
+            if (on) WatercolorNoise.Ensure();
+            Paint(boardSurface, on, 1f, 0.16f);
+            Paint(boardPit, on, 0.45f, 0.16f);
+            Paint(floorPad, on, 0.7f, 0.12f);
+            Paint(target, on, 0.3f, 0.12f);
+            Paint(targetMark, on, 0f, 0.1f);
+            Paint(forbidden, on, 0f, 0.15f);
+            Paint(forbiddenMark, on, 0f, 0.1f);
+            Paint(pumpBody, on, 0f, 0.34f);
+            Paint(pumpNozzle, on, 0f, 0.34f);
+            Paint(pumpKnob, on, 0f, 0.34f);
+            for (int i = 0; i < m_PumpByColor.Length; i++) Paint(m_PumpByColor[i], on, 0f, 0.34f);
+            for (int i = 0; i < m_MarkByColor.Length; i++) Paint(m_MarkByColor[i], on, 0f, 0.1f);
+        }
+
         /// <summary>True while the fruit skin is on for the current level.</summary>
         public bool FruitSkin { get { return m_FruitOn; } }
 
@@ -144,6 +217,7 @@ namespace ExpandPuzzle
             Prepare();
             m_FruitOn = Skins.IsFruit;
             m_WatercolorOn = Skins.IsWatercolor;
+            ApplyWatercolorWorld(m_WatercolorOn);   // board, tiles and pumps: painted or toon
             m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Period : 0;
 
             int n = ColorCount;
