@@ -12,8 +12,11 @@ namespace ExpandPuzzle.EditorTools
         [MenuItem(Root + "Classic", true)] static bool ClassicCheck() { Menu.SetChecked(Root + "Classic", Skins.Skin == SkinKind.Classic); return true; }
         [MenuItem(Root + "Fruit", false, 1)] static void Fruit() { Skins.Skin = SkinKind.Fruit; Reload(); }
         [MenuItem(Root + "Fruit", true)] static bool FruitCheck() { Menu.SetChecked(Root + "Fruit", Skins.IsFruit); return true; }
-        [MenuItem(Root + "Watercolor", false, 2)] static void Watercolor() { Skins.Skin = SkinKind.Watercolor; Reload(); }
-        [MenuItem(Root + "Watercolor", true)] static bool WatercolorCheck() { Menu.SetChecked(Root + "Watercolor", Skins.IsWatercolor); return true; }
+        [MenuItem(Root + "Dreamy", false, 2)] static void Watercolor() { Skins.Skin = SkinKind.Watercolor; Reload(); }
+        [MenuItem(Root + "Dreamy", true)] static bool WatercolorCheck() { Menu.SetChecked(Root + "Dreamy", Skins.IsWatercolor); return true; }
+
+        [MenuItem(Root + "Dreamy world (board, tiles, pumps)", false, 3)] static void DreamyWorld() { Skins.DreamyWorld = !Skins.DreamyWorld; Reload(); }
+        [MenuItem(Root + "Dreamy world (board, tiles, pumps)", true)] static bool DreamyWorldCheck() { Menu.SetChecked(Root + "Dreamy world (board, tiles, pumps)", Skins.DreamyWorld); return true; }
 
         [MenuItem(Root + "New fruit every/1 level", false, 20)] static void Every1() { SetEvery(1); }
         [MenuItem(Root + "New fruit every/1 level", true)] static bool Every1Check() { return CheckEvery("1 level", 1); }

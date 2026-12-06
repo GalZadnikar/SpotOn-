@@ -12,10 +12,11 @@ namespace ExpandPuzzle
         /// </summary>
         public void AddPickerChoice(string label, Func<string> value, Action next)
         {
-            if (pickerGrid == null || pickerGrid.parent == null) return;
+            Transform rows = RowParent;
+            if (rows == null) return;
 
             var go = new GameObject("Choice - " + label, typeof(RectTransform));
-            go.transform.SetParent(pickerGrid.parent, false);
+            go.transform.SetParent(rows, false);
             var img = go.AddComponent<Image>();
             img.color = new Color(0.86f, 0.9f, 1f, 1f);
             var layout = go.AddComponent<LayoutElement>();

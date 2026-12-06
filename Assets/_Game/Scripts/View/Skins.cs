@@ -88,6 +88,32 @@ namespace ExpandPuzzle
     }
 
     /// <summary>
+    /// The colours of the dreamy (watercolor) skin. Like the fruits they move on by one every
+    /// <see cref="Skins.FruitEvery"/> levels: at step s colour c wears <c>Colors[(c + s) % Count]</c>, so a one-colour
+    /// level is crimson, then green, violet, amber, azure, and crimson again. Neighbours in the list are far apart in
+    /// hue, so the two to four colours of one level never look alike. Each colour stays in its own family on the
+    /// blob (deeper and rosier splashes of itself, see the Watercolor Wash shader).
+    /// </summary>
+    public static class Dreamy
+    {
+        public static readonly Color[] Colors =
+        {
+            MaterialFactory.Hex(0xE8404F),   // crimson
+            MaterialFactory.Hex(0x58B947),   // leaf green
+            MaterialFactory.Hex(0x8D5CE0),   // violet
+            MaterialFactory.Hex(0xF6A21E),   // amber
+            MaterialFactory.Hex(0x2E9FE6),   // azure
+        };
+
+        public static int Count { get { return Colors.Length; } }
+
+        public static Color At(int color, int step)
+        {
+            return Colors[(Mathf.Max(0, color) + Mathf.Max(0, step)) % Colors.Length];
+        }
+    }
+
+    /// <summary>
     /// The player's look settings, saved on the device. Change them in the level overview
     /// (Skin / New fruit every / Targets) or in Tools > Expand Puzzle > Skin.
     /// </summary>
@@ -95,6 +121,7 @@ namespace ExpandPuzzle
     {
         const string SkinKey = "ExpandPuzzle.Skin2";   // "2": Fruit became the default (owner's pick 2026-12-03)
         const string EveryKey = "ExpandPuzzle.Skin.FruitEvery2";   // "2": every level became the default (owner's pick 2026-12-03)
+        const string DreamyWorldKey = "ExpandPuzzle.Skin.DreamyWorld2";   // "2": the normal world became the default (owner 2026-12-06)
         const string TargetKey = "ExpandPuzzle.Skin.Targets2";   // "2": Ghost became the default (owner's pick 2026-12-02)
 
         /// <summary>Choices offered for "New fruit every N levels".</summary>
@@ -116,17 +143,31 @@ namespace ExpandPuzzle
         /// <summary>Flat painted blob with frayed edges, colours running into each other, sparkles and a glow (BlobView.Watercolor.cs).</summary>
         public static bool IsWatercolor { get { return Skin == SkinKind.Watercolor; } }
 
+        /// <summary>
+        /// Dreamy skin only: true = board, tiles and pumps are painted too (sky-wash board, soft clouds, painted pumps);
+        /// false = the dreamy blob on the normal board with the normal toon pumps (they still wear the dreamy colours).
+        /// A testing switch in the DEBUG panel and in Tools > Expand Puzzle > Skin. Default off: the normal world (owner's pick 2026-12-06).
+        /// </summary>
+        public static bool DreamyWorld
+        {
+            get { return PlayerPrefs.GetInt(DreamyWorldKey, 0) != 0; }
+            set { PlayerPrefs.SetInt(DreamyWorldKey, value ? 1 : 0); Save(); }
+        }
+
+        /// <summary>The dreamy skin with its painted world (board, tiles, pumps) on.</summary>
+        public static bool IsDreamyWorld { get { return IsWatercolor && DreamyWorld; } }
+
         public static string SkinLabel(SkinKind kind)
         {
             switch (kind)
             {
                 case SkinKind.Fruit: return "FRUIT";
-                case SkinKind.Watercolor: return "WATERCOLOR";
+                case SkinKind.Watercolor: return "DREAMY";
                 default: return "CLASSIC";
             }
         }
 
-        /// <summary>Every this many levels the fruits move on by one (colour 0 becomes the next fruit, and so on).</summary>
+        /// <summary>Every this many levels the fruits (and the dreamy skin's colours) move on by one (colour 0 becomes the next fruit, and so on).</summary>
         public static int FruitEvery
         {
             get { return Mathf.Max(1, PlayerPrefs.GetInt(EveryKey, DefaultEvery)); }

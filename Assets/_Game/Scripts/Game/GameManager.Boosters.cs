@@ -152,7 +152,7 @@ namespace ExpandPuzzle
         void OnBoosterPressed(BoosterType type)
         {
             if (m_Solved || m_BoosterBusy || m_Level == null) return;
-            if (ui != null && ui.PickerOpen) return;
+            if (ui != null && ui.MenuOpen) return;
             if (ForcedBlocksBooster(type)) return;   // a tutorial wants another booster tapped now
 
             if (m_Aiming)

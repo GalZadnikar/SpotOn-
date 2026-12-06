@@ -134,6 +134,8 @@ namespace ExpandPuzzle
                 ui.WinStarShown += OnWinStar;
                 ui.NextClicked += OnWinNext;
                 ui.ReplayClicked += OnWinReplay;
+                ui.SkinPicked += ReloadSkin;
+                ui.BoosterBought += OnBoosterBought;
             }
             PressScale.Pressed += OnButtonPressed;
         }
@@ -163,6 +165,8 @@ namespace ExpandPuzzle
                 ui.WinStarShown -= OnWinStar;
                 ui.NextClicked -= OnWinNext;
                 ui.ReplayClicked -= OnWinReplay;
+                ui.SkinPicked -= ReloadSkin;
+                ui.BoosterBought -= OnBoosterBought;
             }
             PressScale.Pressed -= OnButtonPressed;
         }
@@ -183,12 +187,13 @@ namespace ExpandPuzzle
 #endif
             if (ui != null)
             {
-                ui.BuildPicker(Levels.Count, i => Levels.Load(i).UsesColor, BestStars, IsUnlocked, Levels.SectionOf, Levels.NumberInSection);
-                ui.AddPickerToggle("Swipe controls", () => GameInput.SwipeMode, () => GameInput.SwipeMode = !GameInput.SwipeMode);
+                ui.BuildPicker(Levels.Count, i => LevelFeatures.Of(Levels.Load(i)), BestStars, IsUnlocked, Levels.SectionOf, Levels.NumberInSection);
+                // Settings stay under the level overview; testing options live behind the DEBUG button (GameUI.Menus.cs).
+                ui.AddDebugToggle("Swipe controls", () => GameInput.SwipeMode, () => GameInput.SwipeMode = !GameInput.SwipeMode);
                 ui.AddPickerToggle("Sound", () => GameAudio.Enabled, () => GameAudio.Enabled = !GameAudio.Enabled);
                 ui.AddPickerToggle("Vibration", () => Haptics.Enabled, () => { Haptics.Enabled = !Haptics.Enabled; Haptics.Medium(); });
                 if (fx != null)
-                    ui.AddPickerToggle("Star particles on win", () => fx.starParticlesOnWin, () => fx.starParticlesOnWin = !fx.starParticlesOnWin);
+                    ui.AddDebugToggle("Star particles on win", () => fx.starParticlesOnWin, () => fx.starParticlesOnWin = !fx.starParticlesOnWin);
             }
             SetupBoosters();
             SetupTutorials();
@@ -211,7 +216,7 @@ namespace ExpandPuzzle
             bool stepped = input.TryGetStep(out dir, out isRepeat);
 
             if (input.ToggleFxPressed && fx != null) fx.starParticlesOnWin = !fx.starParticlesOnWin;
-            if (ui != null && ui.PickerOpen) return;
+            if (ui != null && ui.MenuOpen) return;
             if (BoostersBlockInput()) return;   // aiming a booster, or one is in flight
             if (PracticeBlocksSteps()) { if (input.RestartPressed) Restart(); return; }   // training board: only the booster now
 

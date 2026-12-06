@@ -81,6 +81,7 @@ namespace ExpandPuzzle
             if (fader != null) fader.enabled = false;
             BuildExtras();   // menu button, star total, win card buttons (GameUI.Extras.cs)
             BuildPickerScroll();   // the level overview scrolls and fits short screens (GameUI.PickerScroll.cs)
+            BuildMenus();   // shop button + screen, debug button + panel (GameUI.Menus.cs)
         }
 
         // ---------------------------------------------------------------- top bar
@@ -233,6 +234,7 @@ namespace ExpandPuzzle
             TintIcon(undoButton);
             TintIcon(restartButton);
             TintIcon(m_MenuButton);
+            TintIcon(m_ShopButton);
             if (m_ScoreText != null) m_ScoreText.color = m_Ink;
             if (m_ReplayButton != null) m_ReplayButton.GetComponentInChildren<Text>().color = m_Ink;
         }
@@ -359,6 +361,7 @@ namespace ExpandPuzzle
             float dt = Time.unscaledDeltaTime;
             UpdateJuice(dt);
             UpdateExtras(dt);
+            UpdateMenus(dt);
             UpdatePickerFit();
 
             if (hudStars != null)
@@ -420,7 +423,8 @@ namespace ExpandPuzzle
             public Button button;
             public Text label;
             public Image[] stars;
-            public bool colored;
+            public LevelFeature features;   // what the level has; decides the button's colour (GameUI.Features.cs)
+            public Image[] pips;
         }
 
         readonly System.Collections.Generic.List<PickerEntry> m_Entries = new System.Collections.Generic.List<PickerEntry>();
@@ -444,7 +448,8 @@ namespace ExpandPuzzle
         /// </summary>
         /// <param name="sectionOf">Name of the section a level belongs to (null = one list).</param>
         /// <param name="numberOf">Number shown on a level's button (null = its place in the whole list).</param>
-        public void BuildPicker(int levelCount, Func<int, bool> usesColor, Func<int, int> starsOf = null, Func<int, bool> unlocked = null,
+        /// <param name="featuresOf">What a level has (forbidden tiles, more colours, ...): a basic level stays white, every feature has its own colour.</param>
+        public void BuildPicker(int levelCount, Func<int, LevelFeature> featuresOf, Func<int, int> starsOf = null, Func<int, bool> unlocked = null,
             Func<int, string> sectionOf = null, Func<int, int> numberOf = null)
         {
             if (m_PickerBuilt || pickerGrid == null) return;
@@ -488,7 +493,7 @@ namespace ExpandPuzzle
                 m_EntryPage.Add(m_PageSection.Count - 1);
 
                 var entry = new PickerEntry();
-                entry.colored = usesColor != null && usesColor(i);
+                entry.features = featuresOf != null ? featuresOf(i) : LevelFeature.None;
 
                 entry.go = new GameObject("Level " + (i + 1), typeof(RectTransform));
                 entry.go.transform.SetParent(pickerGrid, false);
@@ -522,6 +527,7 @@ namespace ExpandPuzzle
                     img.raycastTarget = false;
                     entry.stars[s] = img;
                 }
+                entry.pips = BuildPips(entry.go.transform, entry.features);
                 m_Entries.Add(entry);
             }
 
@@ -560,6 +566,7 @@ namespace ExpandPuzzle
                 }
             }
 
+            BuildLegend(panel, useFont);   // which colour is which feature (GameUI.Features.cs)
             RefreshPicker();
         }
 
@@ -616,7 +623,7 @@ namespace ExpandPuzzle
                 bool current = i == m_CurrentLevel;
 
                 e.button.interactable = open;
-                Color back = e.colored ? new Color(0.78f, 0.95f, 0.8f, 1f) : new Color(0.93f, 0.95f, 0.97f, 1f);
+                Color back = FeatureColor(LevelFeatures.Main(e.features));   // white = basic level
                 if (current) back = PickerInk;
                 e.background.color = back;
                 Color ink = current ? Color.white : PickerInk;
@@ -626,6 +633,12 @@ namespace ExpandPuzzle
                 {
                     e.stars[s].enabled = open;
                     e.stars[s].color = s < stars ? PickerGold : new Color(0.72f, 0.75f, 0.78f, 1f);
+                }
+                for (int p = 0; p < e.pips.Length; p++)
+                {
+                    Color dot = e.pips[p].color;
+                    dot.a = open ? 1f : 0.3f;
+                    e.pips[p].color = dot;
                 }
             }
             for (int p = 0; p < m_Tabs.Count; p++)
@@ -637,13 +650,14 @@ namespace ExpandPuzzle
             }
         }
 
-        /// <summary>Adds an on/off row under the level buttons (debug options).</summary>
+        /// <summary>Adds an on/off row under the level buttons (settings). Testing options go to the debug panel: <see cref="AddDebugToggle"/>.</summary>
         public void AddPickerToggle(string label, Func<bool> isOn, Action toggle)
         {
-            if (pickerGrid == null || pickerGrid.parent == null) return;
+            Transform rows = RowParent;
+            if (rows == null) return;
 
             var go = new GameObject("Toggle - " + label, typeof(RectTransform));
-            go.transform.SetParent(pickerGrid.parent, false);
+            go.transform.SetParent(rows, false);
             var img = go.AddComponent<Image>();
             var layout = go.AddComponent<LayoutElement>();
             layout.preferredHeight = 96f;

@@ -21,6 +21,7 @@ namespace ExpandPuzzle
         [System.NonSerialized] Dictionary<FruitPart, Material> m_FruitParts;
 
         [System.NonSerialized] bool m_WatercolorOn;
+        [System.NonSerialized] int m_DreamShift;
         [System.NonSerialized] Material m_Wash;
 
         /// <summary>Watercolor skin: how strongly the blob glows at rest, and how much a grow or bump adds for a moment.</summary>
@@ -135,6 +136,7 @@ namespace ExpandPuzzle
         {
             int f = FruitIndexOf(color);
             if (f >= 0) return Fruits.All[f].flesh;
+            if (m_WatercolorOn) return Dreamy.At(color, m_DreamShift);   // dreamy skin: its own colours, a new one every level
             if (cellColors == null || cellColors.Length == 0) return Color.white;
             return cellColors[Mathf.Clamp(color, 0, cellColors.Length - 1)];
         }
@@ -217,8 +219,9 @@ namespace ExpandPuzzle
             Prepare();
             m_FruitOn = Skins.IsFruit;
             m_WatercolorOn = Skins.IsWatercolor;
-            ApplyWatercolorWorld(m_WatercolorOn);   // board, tiles and pumps: painted or toon
+            ApplyWatercolorWorld(m_WatercolorOn && Skins.DreamyWorld);   // board, tiles and pumps: painted, or toon (also with Dreamy world off)
             m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Period : 0;
+            m_DreamShift = m_WatercolorOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Dreamy.Count : 0;
 
             int n = ColorCount;
             if (m_SkinByColor == null || m_SkinByColor.Length != n)

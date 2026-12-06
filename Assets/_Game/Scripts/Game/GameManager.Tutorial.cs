@@ -33,8 +33,8 @@ namespace ExpandPuzzle
         void SetupTutorials()
         {
             if (ui == null) return;
-            ui.AddPickerToggle("Tutorials", () => Tutorials.Enabled, () => Tutorials.Enabled = !Tutorials.Enabled);
-            ui.AddPickerToggle("Replay all tutorials", () => false, () => { Tutorials.ResetAll(); Tutorials.Enabled = true; });
+            ui.AddDebugToggle("Tutorials", () => Tutorials.Enabled, () => Tutorials.Enabled = !Tutorials.Enabled);
+            ui.AddDebugToggle("Replay all tutorials", () => false, () => { Tutorials.ResetAll(); Tutorials.Enabled = true; });
         }
 
         TutorialCoach Coach

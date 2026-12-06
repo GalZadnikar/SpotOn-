@@ -2,6 +2,8 @@
 // A stack of flat quads: the top one is the paint, the ones under it (vertex colour r < 1) are its dimmed sides. _MainTex: rgb = the cells' colours run into each other, a = soft coverage
 // (0.5 exactly on the outline). Noise frays the outline, mottles the pigment and warps the colours; on top a faint
 // grid, drifting sparkles, a darker wash peeking out underneath and a white bloom round the edge (_Glow).
+// The outline is alive: the fray is two noise layers sliding across each other plus a slow swell, so the edge ripples in place.
+// Splashes: a few bold spots of the same colour family, some deep (crimson: #741B34), some rosy (#D1395D).
 Shader "ExpandPuzzle/Watercolor Wash"
 {
     Properties
@@ -10,6 +12,8 @@ Shader "ExpandPuzzle/Watercolor Wash"
         _Cells ("Size in cells (xy), first cell (zw)", Vector) = (1, 1, 0, 0)
         _NoiseScale ("Noise scale (per cell)", Range(0.05, 1)) = 0.22
         _Fray ("Edge fray", Range(0, 0.5)) = 0.1
+        _FraySpeed ("Edge: how fast the fray ripples (0 = still)", Range(0, 8)) = 2.4
+        _EdgeFloat ("Edge: slow swell in and out", Range(0, 0.4)) = 0.1
         _Soft ("Edge softness", Range(0.005, 0.3)) = 0.07
         _Warp ("Colour warp (cells)", Range(0, 0.6)) = 0.22
         _Mottle ("Pigment mottling", Range(0, 1)) = 0.5
@@ -17,6 +21,12 @@ Shader "ExpandPuzzle/Watercolor Wash"
         _CloudDark ("Clouds: deep tone clusters", Range(0, 1)) = 0.45
         _CloudLight ("Clouds: light tone clusters", Range(0, 1)) = 0.2
         _HueSpread ("Clouds: hue shift (radians, keep small)", Range(0, 0.5)) = 0.06
+        _Splash ("Splashes: strength", Range(0, 1)) = 0.85
+        _SplashSize ("Splashes: size (smaller number = bigger spots)", Range(0.2, 2)) = 0.55
+        _SplashAmount ("Splashes: how much of the paint they cover", Range(0, 1)) = 0.36
+        _SplashDeep ("Splashes: deep spot brightness", Range(0, 1)) = 0.26
+        _SplashRosy ("Splashes: rosy spot brightness", Range(0, 1.5)) = 0.8
+        _SplashHue ("Splashes: hue turn (radians; red goes towards pink)", Range(0, 0.6)) = 0.16
         _EdgeDark ("Pigment pooling at the edge", Range(0, 1)) = 0.22
         _Opacity ("Opacity", Range(0, 1)) = 0.94
         _Grid ("Grid lines", Range(0, 1)) = 0.15
@@ -58,6 +68,8 @@ Shader "ExpandPuzzle/Watercolor Wash"
                 half4 _SideTint;
                 half _SideFloor;
                 half _CloudSpeed, _CloudDark, _CloudLight, _HueSpread;
+                half _FraySpeed, _EdgeFloat;
+                half _Splash, _SplashSize, _SplashAmount, _SplashDeep, _SplashRosy, _SplashHue;
                 half _NoiseScale, _Fray, _Soft, _Warp, _Mottle, _EdgeDark, _Opacity, _Grid, _GridWidth, _Sparkle, _ShadowAlpha, _Glow;
             CBUFFER_END
 
@@ -112,7 +124,15 @@ Shader "ExpandPuzzle/Watercolor Wash"
                 // r, g: big soft blotches; b: fibres; a: fine grain.
                 float2 warp = (float2(n1.r, n1.g) - 0.5) * _Warp / _Cells.xy;
                 half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv + warp);
-                half fray = ((n2.b - 0.5) + (n1.b - 0.5) * 0.6 + (n2.a - 0.5) * 0.35) * _Fray;
+                // The fray moves: two fibre layers slide across each other in opposite directions, so the frayed edge
+                // ripples in place instead of drifting off; a much bigger, slower layer lets whole stretches of the
+                // outline swell and sink a little.
+                float ft = _Time.y * _FraySpeed;
+                half4 fa = SAMPLE_TEXTURE2D(_WatercolorNoise, sampler_WatercolorNoise, nuv * 2.7 + 0.37 + ft * float2(0.011, 0.006));
+                half4 fb = SAMPLE_TEXTURE2D(_WatercolorNoise, sampler_WatercolorNoise, nuv * 2.3 + 0.81 - ft * float2(0.008, 0.012));
+                half swell = SAMPLE_TEXTURE2D(_WatercolorNoise, sampler_WatercolorNoise, nuv * 1.1 + 0.19 + ft * float2(-0.0035, 0.0045)).g;
+                half fray = ((fa.b - 0.5) * 0.75 + (fb.b - 0.5) * 0.75 + (n1.b - 0.5) * 0.3 + (fa.a - 0.5) * 0.35) * _Fray
+                          + (swell - 0.5) * _EdgeFloat;
 
                 half cov = c.a + fray;
                 half alpha = smoothstep(0.5 - _Soft, 0.5 + _Soft, cov);
@@ -132,6 +152,16 @@ Shader "ExpandPuzzle/Watercolor Wash"
                 col = max(HueTurn(col, (c1 - c2) * 1.5 * _HueSpread), 0.0);
                 col *= 1.0 - _CloudDark * smoothstep(0.5, 0.85, pile);
                 col = lerp(col, col * 1.2 + 0.06, _CloudLight * smoothstep(0.46, 0.22, pile));
+                // Splashes: a few bold spots, still the same colour family. Deep ones (crimson -> #741B34) and rosy ones
+                // (crimson -> #D1395D) each come from their own slow blotch layer; the fibre noise roughens their rims.
+                float2 suv = nuv * _SplashSize;
+                half rim = (n2.b - 0.5) * 0.1;
+                half sDeep = SAMPLE_TEXTURE2D(_WatercolorNoise, sampler_WatercolorNoise, suv + 0.27 + t * float2(0.0022, -0.0016) + (n1.rg - 0.5) * 0.05).g + rim;
+                half sRosy = SAMPLE_TEXTURE2D(_WatercolorNoise, sampler_WatercolorNoise, suv * 1.13 + 0.71 + t * float2(-0.0018, 0.0021) + (n1.gr - 0.5) * 0.05).r + rim;
+                half edge = 1.0 - _SplashAmount;
+                half3 turned = max(HueTurn(col, -_SplashHue), 0.0);
+                col = lerp(col, turned * _SplashRosy, _Splash * 0.9 * smoothstep(edge + 0.03, edge + 0.11, sRosy));
+                col = lerp(col, turned * _SplashDeep, _Splash * smoothstep(edge, edge + 0.07, sDeep));
                 col *= 1.0 - _EdgeDark * (1.0 - smoothstep(0.5, 0.78, cov));
                 col *= 0.94 + 0.12 * n2.a;
                 col = saturate(col);
