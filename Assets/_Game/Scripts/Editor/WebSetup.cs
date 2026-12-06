@@ -51,6 +51,14 @@ namespace ExpandPuzzle.EditorTools
 
         /// <summary>Builds the web player into &lt;project&gt;/Builds/Web (scenes from Build Settings).</summary>
         [MenuItem("Tools/Expand Puzzle/Web/Build Web Player")]
+        static void BuildFromMenu()
+        {
+            // Menu items discard return values, so show the result (or the reason nothing was built).
+            string msg = Build();
+            Debug.Log(msg);
+            EditorUtility.DisplayDialog("Build Web Player", msg, "OK");
+        }
+
         public static string Build()
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL))
