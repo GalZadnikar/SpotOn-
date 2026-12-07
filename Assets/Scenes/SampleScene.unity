@@ -1174,6 +1174,11 @@ MonoBehaviour:
   levelsIcon: {fileID: 21300000, guid: 06b5c81d9cecc491abe4d47aa3817f01, type: 3}
   primaryButton: {r: 0.29, g: 0.74, b: 0.45, a: 1}
   secondaryButton: {r: 0.93, g: 0.95, b: 0.93, a: 1}
+  shopButton: 1
+  debugButton: 1
+  shopBoosterPack: 3
+  pickerMargin: 36
+  pickerMinScale: 0.7
   levelLabel: {fileID: 1951231109}
   levelButton: {fileID: 1951231108}
   movesLabel: {fileID: 883155038}
@@ -2538,6 +2543,9 @@ MonoBehaviour:
   padSides: 0.035
   padTop: 0.14
   padBottom: 0.1
+  landscapePadSides: 0.1
+  landscapePadTop: 0.26
+  landscapePadBottom: 0.19
   smoothTime: 0.35
   respectSafeArea: 1
   fitShadowDistance: 1
@@ -2579,6 +2587,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExpandPuzzle.GameManager
   boosters: 1
   freeRefillWhenEmpty: 1
+  freeRefillAmount: 3
   hintMoves: 3
   hintHand: 1
   hintHandSprite: {fileID: 21300000, guid: 9e9f454c3263d794299980e7f9b23f30, type: 3}
@@ -2695,6 +2704,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 48ea6c42dac01d64e9ef2a2aec245c65, type: 3}
   musicVolume: 0.25
   musicFade: 3
+  webMusic:
+  - {fileID: 8300000, guid: caf04ce96f2fb5143b09f570ac3cd563, type: 3}
+  - {fileID: 8300000, guid: 11b09517fdaa84e4484afe4d3ea847f4, type: 3}
   move:
     clip: {fileID: 8300000, guid: 19f89c6e740e7447f9e12a8310d3e973, type: 3}
     volume: 0.3

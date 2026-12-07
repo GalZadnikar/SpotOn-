@@ -44,11 +44,12 @@ namespace ExpandPuzzle
         public bool ShopOpen { get { return m_ShopRoot != null && m_ShopRoot.activeSelf; } }
         public bool DebugOpen { get { return m_DebugRoot != null && m_DebugRoot.activeSelf; } }
         /// <summary>The level overview, the shop or the debug panel covers the board: the game ignores moves.</summary>
-        public bool MenuOpen { get { return PickerOpen || ShopOpen || DebugOpen; } }
+        public bool MenuOpen { get { return PickerOpen || ShopOpen || DebugOpen || SettingsOpen; } }
 
         void BuildMenus()
         {
             BuildShopButton();
+            BuildSettingsButton();   // gear, top right (GameUI.Settings.cs)
             BuildDebugButton();
             BuildShop();
             Boosters.Changed += RefreshShop;
@@ -233,10 +234,11 @@ namespace ExpandPuzzle
                 if (p.rect != null) p.rect.localScale = Vector3.one * (1f + Mathf.Sin(p.t * Mathf.PI) * 0.3f);
                 if (p.t <= 0f) m_Punches.RemoveAt(i);
             }
-            if ((ShopOpen || DebugOpen) && (Screen.width != m_MenuFitScreen.x || Screen.height != m_MenuFitScreen.y))
+            if ((ShopOpen || DebugOpen || SettingsOpen) && (Screen.width != m_MenuFitScreen.x || Screen.height != m_MenuFitScreen.y))
             {
                 FitOverlay(m_ShopRoot, m_ShopPanel);
                 FitOverlay(m_DebugRoot, m_DebugPanel);
+                FitOverlay(m_SettingsRoot, m_SettingsPanel);
             }
         }
 
@@ -285,11 +287,12 @@ namespace ExpandPuzzle
             FitOverlay(m_DebugRoot, m_DebugPanel);
         }
 
-        /// <summary>Closes the level overview, the shop and the debug panel.</summary>
+        /// <summary>Closes the level overview, the shop, the settings and the debug panel.</summary>
         public void CloseMenus()
         {
             ClosePicker();
             if (m_ShopRoot != null) m_ShopRoot.SetActive(false);
+            if (m_SettingsRoot != null) m_SettingsRoot.SetActive(false);
             if (m_DebugRoot != null) m_DebugRoot.SetActive(false);
         }
 

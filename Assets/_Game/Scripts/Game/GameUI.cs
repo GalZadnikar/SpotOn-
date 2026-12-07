@@ -235,6 +235,7 @@ namespace ExpandPuzzle
             TintIcon(restartButton);
             TintIcon(m_MenuButton);
             TintIcon(m_ShopButton);
+            TintIcon(m_SettingsButton);
             if (m_ScoreText != null) m_ScoreText.color = m_Ink;
             if (m_ReplayButton != null) m_ReplayButton.GetComponentInChildren<Text>().color = m_Ink;
         }

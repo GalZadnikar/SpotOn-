@@ -188,10 +188,13 @@ namespace ExpandPuzzle
             if (ui != null)
             {
                 ui.BuildPicker(Levels.Count, i => LevelFeatures.Of(Levels.Load(i)), BestStars, IsUnlocked, Levels.SectionOf, Levels.NumberInSection);
-                // Settings stay under the level overview; testing options live behind the DEBUG button (GameUI.Menus.cs).
+                // Player settings live behind the gear button (GameUI.Settings.cs); testing options behind the DEBUG button (GameUI.Menus.cs).
                 ui.AddDebugToggle("Swipe controls", () => GameInput.SwipeMode, () => GameInput.SwipeMode = !GameInput.SwipeMode);
-                ui.AddPickerToggle("Sound", () => GameAudio.Enabled, () => GameAudio.Enabled = !GameAudio.Enabled);
-                ui.AddPickerToggle("Vibration", () => Haptics.Enabled, () => { Haptics.Enabled = !Haptics.Enabled; Haptics.Medium(); });
+                ui.AddSettingsToggle("Sound", () => GameAudio.Enabled, () => GameAudio.Enabled = !GameAudio.Enabled);
+#if !UNITY_WEBGL || UNITY_EDITOR
+                // Browsers can't vibrate (Haptics.cs only buzzes on Android / iOS), so the web build leaves this out.
+                ui.AddSettingsToggle("Vibration", () => Haptics.Enabled, () => { Haptics.Enabled = !Haptics.Enabled; Haptics.Medium(); });
+#endif
                 if (fx != null)
                     ui.AddDebugToggle("Star particles on win", () => fx.starParticlesOnWin, () => fx.starParticlesOnWin = !fx.starParticlesOnWin);
             }

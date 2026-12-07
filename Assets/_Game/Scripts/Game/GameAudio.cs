@@ -27,6 +27,8 @@ namespace ExpandPuzzle
         [Range(0f, 1f)] public float musicVolume = 0.25f;
         [Tooltip("Seconds to fade in at the start of each track and out at its end.")]
         [Range(0f, 10f)] public float musicFade = 3f;
+        [Tooltip("Web build only: the music tracks it keeps. The others stay out of the web download (Android keeps all of Music). Empty = all. See Editor/WebMusicBuild.cs.")]
+        public AudioClip[] webMusic;
 
         [Header("Moving")]
         [Tooltip("Every step of the blob. Keep it quiet: it plays all the time.")]
@@ -126,6 +128,9 @@ namespace ExpandPuzzle
             // Follow the sound switch with a short fade instead of a hard cut.
             m_MusicLevel = Mathf.MoveTowards(m_MusicLevel, Enabled ? 1f : 0f, Time.unscaledDeltaTime * 2f);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (UpdateWebLoading()) return;   // the next track is still being decoded
+#endif
             if (m_Music.clip != null && !m_Music.isPlaying && m_Music.time == 0f) NextTrack();
             if (m_Music.clip == null) return;
 
@@ -142,10 +147,56 @@ namespace ExpandPuzzle
             if (music.Length > 1 && pick == m_Track) pick = (pick + 1) % music.Length;   // no repeats back to back
             m_Track = pick;
             if (music[pick] == null) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            StartLoading(music[pick]);
+#else
             m_Music.clip = music[pick];
             m_Music.volume = 0f;
             m_Music.Play();
+#endif
         }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Web build: a track is decoded only when it is about to play, and the one before it is freed again.
+        // Chrome-based browsers decode a whole track into raw audio (about 40 MB for two minutes of stereo), so
+        // loading the whole playlist at start-up costs hundreds of MB on a phone. For the web the music clips have
+        // "Preload Audio Data" off in their import settings, so nothing is decoded until it is needed.
+        AudioClip m_Loading;
+        int m_LoadFailures;
+        bool m_MusicGaveUp;
+
+        void StartLoading(AudioClip clip)
+        {
+            m_Loading = clip;
+            if (clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();
+        }
+
+        /// <summary>True while the music waits: the next track is still loading (or no track could be loaded).</summary>
+        bool UpdateWebLoading()
+        {
+            if (m_MusicGaveUp) return true;
+            if (m_Loading == null) return false;
+            AudioDataLoadState state = m_Loading.loadState;
+            if (state == AudioDataLoadState.Unloaded) { m_Loading.LoadAudioData(); return true; }
+            if (state == AudioDataLoadState.Loading) return true;
+
+            AudioClip clip = m_Loading;
+            m_Loading = null;
+            if (state == AudioDataLoadState.Failed)
+            {
+                if (++m_LoadFailures >= music.Length * 2) { m_MusicGaveUp = true; return true; }
+                NextTrack();   // try another one
+                return true;
+            }
+            m_LoadFailures = 0;
+            AudioClip previous = m_Music.clip;
+            m_Music.clip = clip;
+            m_Music.volume = 0f;
+            m_Music.Play();
+            if (previous != null && previous != clip) previous.UnloadAudioData();
+            return false;
+        }
+#endif
 
         AudioSource NewSource()
         {
