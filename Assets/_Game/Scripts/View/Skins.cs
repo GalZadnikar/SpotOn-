@@ -4,7 +4,13 @@ using UnityEngine;
 namespace ExpandPuzzle
 {
     /// <summary>How the blob, its pumps and its colours are dressed.</summary>
-    public enum SkinKind { Classic, Fruit, Watercolor }
+    public enum SkinKind { Classic, Fruit, Watercolor, Symbols, Mono }
+
+    /// <summary>The shape a colour wears in the Symbols skin.</summary>
+    public enum SymbolKind { Heart, Moon, Star, Drop }
+
+    /// <summary>The pattern a colour wears in the Mono skin.</summary>
+    public enum MonoPattern { Checker, Ink, Stripes, Paper, Dots }
 
     /// <summary>How a target tile shows that a piece has to cover it.</summary>
     public enum TargetStyle
@@ -114,6 +120,83 @@ namespace ExpandPuzzle
     }
 
     /// <summary>
+    /// The Symbols skin, made for players who cannot tell the colours apart: every colour has a shape of its own
+    /// (on every blob cell, pump, supply block and target), and the four colours also step from light to dark
+    /// (yellow, sky, vermilion, indigo), so they stay apart with any kind of colour vision and in pure grey.
+    /// The colours keep their lightness order; the shape worn by each colour steps on every level (see <see cref="Shift"/>), so each level has its own characters.
+    /// The values are deeper than they look in play: the toon light lifts every colour towards white by about a third,
+    /// and they are chosen so the lit tops end up evenly spaced in lightness (about L* 45, 61, 78, 94).
+    /// </summary>
+    public static class Symbols
+    {
+        public static readonly Color[] Colors =
+        {
+            MaterialFactory.Hex(0xCC3311),   // vermilion - heart
+            MaterialFactory.Hex(0x1E1C6E),   // indigo - moon
+            MaterialFactory.Hex(0xF5D547),   // yellow - star
+            MaterialFactory.Hex(0x45ACEB),   // sky - drop
+        };
+
+        /// <summary>The shape as it is drawn on the blob: darker than the colour, or lighter on the dark indigo.</summary>
+        public static readonly Color[] Marks =
+        {
+            MaterialFactory.Hex(0x7A1E05), MaterialFactory.Hex(0xA9A8F0), MaterialFactory.Hex(0xB88F06), MaterialFactory.Hex(0x175A8C),
+        };
+
+        /// <summary>Outline and shape on a pale target tile.</summary>
+        public static readonly Color[] Inks =
+        {
+            MaterialFactory.Hex(0x8F2408), MaterialFactory.Hex(0x1E1C6E), MaterialFactory.Hex(0x9A7B08), MaterialFactory.Hex(0x175A8C),
+        };
+
+        public static readonly BoardPalette Board = new BoardPalette("Mist", 0xECEEF5, 0xB4BAD3, 0xC9CFE3);
+
+        public static int Count { get { return Colors.Length; } }
+
+        /// <summary>How many steps the shapes have moved on (set by GameTheme.ApplySkin once per level).</summary>
+        public static int Shift;
+
+        static int Slot(int color) { return ((color % Colors.Length) + Colors.Length) % Colors.Length; }
+
+        public static Color ColorOf(int color) { return Colors[Slot(color)]; }
+        public static Color MarkOf(int color) { return Marks[Slot(color)]; }
+        public static Color InkOf(int color) { return Inks[Slot(color)]; }
+        public static SymbolKind KindOf(int color) { return (SymbolKind)Slot(color + Shift); }
+    }
+
+    /// <summary>
+    /// The Mono skin: black and white only. Colours become patterns, in this order: checker, solid ink, stripes,
+    /// solid paper white, and dots as a spare fifth. The world turns to paper: a cream sheet, pale tiles, ink details.
+    /// </summary>
+    public static class Monochrome
+    {
+        public static readonly Color Ink = MaterialFactory.Hex(0x1B1B1F);
+        public static readonly Color Paper = MaterialFactory.Hex(0xFFFFFF);
+
+        public static readonly BoardPalette Board = new BoardPalette("Paper", 0xF3F0E8, 0x4A4A50, 0xDDD9CE);
+
+        public const int PatternCount = 5;
+
+        /// <summary>How many steps the patterns have moved on (set by GameTheme.ApplySkin once per level).</summary>
+        public static int Shift;
+
+        public static MonoPattern PatternOf(int color) { return (MonoPattern)((((color + Shift) % PatternCount) + PatternCount) % PatternCount); }
+
+        /// <summary>A grey that stands for the pattern where one flat colour is needed (effects, marks).</summary>
+        public static Color GreyOf(int color)
+        {
+            switch (PatternOf(color))
+            {
+                case MonoPattern.Ink: return Ink;
+                case MonoPattern.Paper: return Paper;
+                case MonoPattern.Stripes: return MaterialFactory.Hex(0xB5B5B8);
+                case MonoPattern.Dots: return MaterialFactory.Hex(0xD5D5D8);
+                default: return MaterialFactory.Hex(0x77777C);
+            }
+        }
+    }
+
+    /// <summary>
     /// The player's look settings, saved on the device. Change them in the level overview
     /// (Skin / New fruit every / Targets) or in Tools > Expand Puzzle > Skin.
     /// </summary>
@@ -121,7 +204,7 @@ namespace ExpandPuzzle
     {
         const string SkinKey = "ExpandPuzzle.Skin2";   // "2": Fruit became the default (owner's pick 2026-12-03)
         const string EveryKey = "ExpandPuzzle.Skin.FruitEvery2";   // "2": every level became the default (owner's pick 2026-12-03)
-        const string DreamyWorldKey = "ExpandPuzzle.Skin.DreamyWorld2";   // "2": the normal world became the default (owner 2026-12-06)
+        const string DreamyWorldKey = "ExpandPuzzle.Skin.DreamyWorld3";   // "3": dreamy world back on by default (owner 2026-12-07); "2" defaulted to off and may be stored
         const string TargetKey = "ExpandPuzzle.Skin.Targets2";   // "2": Ghost became the default (owner's pick 2026-12-02)
 
         /// <summary>Choices offered for "New fruit every N levels".</summary>
@@ -134,11 +217,19 @@ namespace ExpandPuzzle
 
         public static SkinKind Skin
         {
-            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Fruit), 0, 2); }
+            get { return (SkinKind)Mathf.Clamp(PlayerPrefs.GetInt(SkinKey, (int)SkinKind.Fruit), 0, SkinCount - 1); }
             set { PlayerPrefs.SetInt(SkinKey, (int)value); Save(); }
         }
 
+        public const int SkinCount = 5;
+
         public static bool IsFruit { get { return Skin == SkinKind.Fruit; } }
+
+        /// <summary>A shape on every colour, for colour-blind players (BlobView.Symbols.cs).</summary>
+        public static bool IsSymbols { get { return Skin == SkinKind.Symbols; } }
+
+        /// <summary>Black and white: patterns instead of colours, and a paper world (MonoPattern.shader).</summary>
+        public static bool IsMono { get { return Skin == SkinKind.Mono; } }
 
         /// <summary>Flat painted blob with frayed edges, colours running into each other, sparkles and a glow (BlobView.Watercolor.cs).</summary>
         public static bool IsWatercolor { get { return Skin == SkinKind.Watercolor; } }
@@ -150,7 +241,7 @@ namespace ExpandPuzzle
         /// </summary>
         public static bool DreamyWorld
         {
-            get { return PlayerPrefs.GetInt(DreamyWorldKey, 0) != 0; }
+            get { return PlayerPrefs.GetInt(DreamyWorldKey, 1) != 0; }
             set { PlayerPrefs.SetInt(DreamyWorldKey, value ? 1 : 0); Save(); }
         }
 
@@ -163,6 +254,8 @@ namespace ExpandPuzzle
             {
                 case SkinKind.Fruit: return "FRUIT";
                 case SkinKind.Watercolor: return "DREAMY";
+                case SkinKind.Symbols: return "SYMBOLS";
+                case SkinKind.Mono: return "MONO";
                 default: return "CLASSIC";
             }
         }
@@ -180,7 +273,7 @@ namespace ExpandPuzzle
             set { PlayerPrefs.SetInt(TargetKey, (int)value); Save(); }
         }
 
-        public static void NextSkin() { Skin = (SkinKind)(((int)Skin + 1) % 3); }
+        public static void NextSkin() { Skin = (SkinKind)(((int)Skin + 1) % SkinCount); }
 
         public static void NextTargets() { Targets = (TargetStyle)(((int)Targets + 1) % 3); }
 

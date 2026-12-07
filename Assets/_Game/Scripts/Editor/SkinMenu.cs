@@ -15,7 +15,12 @@ namespace ExpandPuzzle.EditorTools
         [MenuItem(Root + "Dreamy", false, 2)] static void Watercolor() { Skins.Skin = SkinKind.Watercolor; Reload(); }
         [MenuItem(Root + "Dreamy", true)] static bool WatercolorCheck() { Menu.SetChecked(Root + "Dreamy", Skins.IsWatercolor); return true; }
 
-        [MenuItem(Root + "Dreamy world (board, tiles, pumps)", false, 3)] static void DreamyWorld() { Skins.DreamyWorld = !Skins.DreamyWorld; Reload(); }
+        [MenuItem(Root + "Symbols (colour-blind)", false, 3)] static void SymbolsSkin() { Skins.Skin = SkinKind.Symbols; Reload(); }
+        [MenuItem(Root + "Symbols (colour-blind)", true)] static bool SymbolsCheck() { Menu.SetChecked(Root + "Symbols (colour-blind)", Skins.IsSymbols); return true; }
+        [MenuItem(Root + "Mono (black and white)", false, 4)] static void MonoSkin() { Skins.Skin = SkinKind.Mono; Reload(); }
+        [MenuItem(Root + "Mono (black and white)", true)] static bool MonoCheck() { Menu.SetChecked(Root + "Mono (black and white)", Skins.IsMono); return true; }
+
+        [MenuItem(Root + "Dreamy world (board, tiles, pumps)", false, 10)] static void DreamyWorld() { Skins.DreamyWorld = !Skins.DreamyWorld; Reload(); }
         [MenuItem(Root + "Dreamy world (board, tiles, pumps)", true)] static bool DreamyWorldCheck() { Menu.SetChecked(Root + "Dreamy world (board, tiles, pumps)", Skins.DreamyWorld); return true; }
 
         [MenuItem(Root + "New fruit every/1 level", false, 20)] static void Every1() { SetEvery(1); }

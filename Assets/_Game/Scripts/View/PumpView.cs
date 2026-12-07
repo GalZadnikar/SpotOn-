@@ -68,7 +68,8 @@ namespace ExpandPuzzle
             m_Body.SetParent(transform, false);
             int bodyColor = data.color >= 0 ? data.color : plainColor;
             Material bodyMaterial = theme.PumpMaterial(bodyColor);
-            if (!BuildFruitBulb(theme, bodyColor, bodyMaterial))   // fruit skin: a squeeze bulb instead (PumpView.Fruit.cs)
+            if (!BuildFruitBulb(theme, bodyColor, bodyMaterial)       // fruit skin: a squeeze bulb instead (PumpView.Fruit.cs)
+                && !BuildSkinBulb(theme, bodyColor, bodyMaterial))     // symbols and mono skins: a bulb too (PumpView.Symbols.cs)
             {
                 m_BodyMesh = CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.17f, 0.2f, 0f, 0.3f, 0.09f, false));
                 m_BodyMesh.name = "PumpBody";
@@ -133,6 +134,7 @@ namespace ExpandPuzzle
             go.AddComponent<MeshFilter>().sharedMesh = m_SupplyMesh;
             go.AddComponent<MeshRenderer>().sharedMaterial = material;
             FruitSupplyRind(go.transform);
+            SkinSupplyTop(go.transform);
             return go.transform;
         }
 

@@ -100,6 +100,16 @@ namespace ExpandPuzzle
             }
         }
 
+        /// <summary>Ready-made triangles (see SkinShapes), scaled by <paramref name="size"/> and moved to <paramref name="centre"/>.</summary>
+        public void Shape(Material material, IList<Vector2> points, IList<int> triangles, Vector2 centre, float size, float height)
+        {
+            Part part = For(material);
+            int first = part.vertices.Count;
+            for (int i = 0; i < points.Count; i++)
+                part.vertices.Add(new Vector3(centre.x + points[i].x * size, height, centre.y + points[i].y * size));
+            for (int i = 0; i < triangles.Count; i++) part.triangles.Add(first + triangles[i]);
+        }
+
         void Segment(Material material, Vector2 a, Vector2 b, float width, float height)
         {
             Vector2 d = b - a;

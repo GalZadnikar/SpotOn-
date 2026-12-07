@@ -7,7 +7,7 @@ namespace ExpandPuzzle
     /// The loose things on a board: movable walls, traps, and blob body waiting to be picked up.
     /// Game logic is instant; this class shows where things are and animates the changes.
     /// </summary>
-    public class PiecesView : MonoBehaviour
+    public partial class PiecesView : MonoBehaviour
     {
         /// <summary>Movable walls stand a little taller than the fixed ones, so they read as separate pieces.</summary>
         public const float BlockHeight = 0.5f;
@@ -385,6 +385,7 @@ namespace ExpandPuzzle
             {
                 m_LooseMesh.Clear();
                 m_LooseRenderer.enabled = false;
+                SkinLoose(null);
                 return;
             }
 
@@ -401,6 +402,7 @@ namespace ExpandPuzzle
             m_LooseRenderer.sharedMaterials = m_Theme.BlobMaterials;
             m_LooseRenderer.enabled = true;
             m_LoosePop = 0f;
+            SkinLoose(loose);   // symbols skin: the sleeping body keeps its shapes (BlobView.Symbols.cs)
         }
 
         // ---------------------------------------------------------------- animation
@@ -450,6 +452,7 @@ namespace ExpandPuzzle
             if (m_BlockMesh != null) Destroy(m_BlockMesh);
             if (m_SpikeMesh != null) Destroy(m_SpikeMesh);
             if (m_LooseMesh != null) Destroy(m_LooseMesh);
+            SkinLooseDestroy();
             if (m_BlockMaterial != null) Destroy(m_BlockMaterial);
             if (m_TrapBodyMaterial != null) Destroy(m_TrapBodyMaterial);
             if (m_TrapPitMaterial != null) Destroy(m_TrapPitMaterial);

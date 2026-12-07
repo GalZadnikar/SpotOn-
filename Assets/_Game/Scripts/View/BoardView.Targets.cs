@@ -16,8 +16,9 @@ namespace ExpandPuzzle
 
         Transform BuildTarget(Transform tiles, Mesh tileMesh, Mesh dotMesh, int need, out Transform dot)
         {
-            TargetStyle style = Skins.Targets;
             Transform tile;
+            if (need >= 0 && (m_Theme.SymbolsSkin || m_Theme.MonoSkin)) return BuildSkinTarget(tiles, tileMesh, need, out dot);
+            TargetStyle style = Skins.Targets;
             if (style == TargetStyle.Default)
             {
                 tile = Part("Target", tiles, tileMesh, m_Theme.target);
@@ -66,6 +67,47 @@ namespace ExpandPuzzle
             FruitShapes.Smile("Eye", ghost, ink, new Vector3(-0.115f, 0.004f, 0.035f), 0.12f, 0.034f);
             FruitShapes.Smile("Eye", ghost, ink, new Vector3(0.115f, 0.004f, 0.035f), 0.12f, 0.034f);
             FruitShapes.Smile("Mouth", ghost, ink, new Vector3(0f, 0.004f, -0.115f), 0.11f, 0.034f);
+            return tile;
+        }
+
+        Mesh m_ChipMesh;
+
+        /// <summary>
+        /// Symbols and Mono skins: a pale tile with the dashed outline of a piece, like Ghost, and in its middle what
+        /// the tile wants: the colour's shape (Symbols) or a little chip of its pattern (Mono).
+        /// </summary>
+        Transform BuildSkinTarget(Transform tiles, Mesh tileMesh, int need, out Transform dot)
+        {
+            bool mono = m_Theme.MonoSkin;
+            Color c = m_Theme.CellColor(need);
+            Transform tile = Part("Target", tiles, tileMesh, mono ? Tint(Monochrome.Paper, 0f, 1f) : Tint(c, 0.78f, 1f));
+            var ghost = new GameObject("Ghost").transform;
+            ghost.SetParent(tile, false);
+            ghost.localPosition = new Vector3(0f, 0.05f, 0f);
+            dot = ghost;
+
+            Material ink = Tint(mono ? Monochrome.Ink : Symbols.InkOf(need), 0f, 1f);
+            const int dashes = 12;
+            const float half = 0.3f, radius = 0.11f;
+            float perimeter = 8f * (half - radius) + 2f * Mathf.PI * radius;
+            for (int i = 0; i < dashes; i++)
+            {
+                Vector2 p, t;
+                RoundedRectPoint((i + 0.5f) / dashes * perimeter, half, radius, out p, out t);
+                FruitParts.Prim(PrimitiveType.Cube, "Dash", ghost, ink, new Vector3(p.x, 0.004f, p.y),
+                    new Vector3(perimeter / dashes * 0.55f, 0.008f, 0.045f), new Vector3(0f, -Mathf.Atan2(t.y, t.x) * Mathf.Rad2Deg, 0f));
+            }
+
+            if (mono)
+            {
+                if (m_ChipMesh == null)
+                    m_ChipMesh = Keep(CellMesh.Build(new[] { Vector2Int.zero }, CellMesh.Settings.Create(0.31f, 0.09f, 0f, 0.014f, 0.006f, false)), "Pattern chip");
+                Part("Pattern", ghost, m_ChipMesh, m_Theme.MonoChipMaterial(need));
+            }
+            else
+            {
+                SkinShapes.Place("Shape", ghost, ink, Symbols.KindOf(need), new Vector3(0f, 0.005f, 0f), 0.17f);
+            }
             return tile;
         }
 

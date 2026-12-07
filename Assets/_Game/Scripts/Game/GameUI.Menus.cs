@@ -36,7 +36,8 @@ namespace ExpandPuzzle
         class Punch { public RectTransform rect; public float t; }
         readonly List<Punch> m_Punches = new List<Punch>();
 
-        static readonly SkinKind[] ShopSkins = { SkinKind.Classic, SkinKind.Fruit, SkinKind.Watercolor };
+        static readonly SkinKind[] ShopSkins = { SkinKind.Classic, SkinKind.Fruit, SkinKind.Watercolor, SkinKind.Symbols, SkinKind.Mono };
+        const int ShopSkinsPerRow = 3;
 
         /// <summary>Where <see cref="AddPickerToggle"/> / <see cref="AddPickerChoice"/> put their row: the overview, or the debug panel.</summary>
         Transform RowParent { get { return m_RowParent != null ? m_RowParent : (pickerGrid != null ? pickerGrid.parent : null); } }
@@ -319,14 +320,29 @@ namespace ExpandPuzzle
             m_ShopRoot = NewOverlay("Shop", "SHOP", out m_ShopPanel);
 
             ShopHeading("SKINS");
-            var row = new GameObject("Skins", typeof(RectTransform));
-            row.transform.SetParent(m_ShopPanel, false);
-            var hlg = row.AddComponent<HorizontalLayoutGroup>();
-            hlg.spacing = 20f;
-            hlg.childControlWidth = hlg.childControlHeight = true;
-            hlg.childForceExpandWidth = hlg.childForceExpandHeight = true;
-            row.AddComponent<LayoutElement>().preferredHeight = 330f;
-            for (int i = 0; i < ShopSkins.Length; i++) SkinCard(row.transform, ShopSkins[i]);
+            // Three cards to a row; a last row that is not full gets empty places, so every card keeps the same width.
+            int rows = (ShopSkins.Length + ShopSkinsPerRow - 1) / ShopSkinsPerRow;
+            for (int r = 0; r < rows; r++)
+            {
+                var row = new GameObject("Skins " + (r + 1), typeof(RectTransform));
+                row.transform.SetParent(m_ShopPanel, false);
+                var hlg = row.AddComponent<HorizontalLayoutGroup>();
+                hlg.spacing = 20f;
+                hlg.childControlWidth = hlg.childControlHeight = true;
+                hlg.childForceExpandWidth = hlg.childForceExpandHeight = true;
+                row.AddComponent<LayoutElement>().preferredHeight = 330f;
+                for (int k = 0; k < ShopSkinsPerRow; k++)
+                {
+                    int i = r * ShopSkinsPerRow + k;
+                    if (i < ShopSkins.Length) SkinCard(row.transform, ShopSkins[i]);
+                    else
+                    {
+                        var empty = new GameObject("Empty place", typeof(RectTransform));
+                        empty.transform.SetParent(row.transform, false);
+                        empty.AddComponent<LayoutElement>().preferredWidth = 0f;
+                    }
+                }
+            }
 
             ShopHeading("BOOSTERS");
             var list = new GameObject("Boosters", typeof(RectTransform));
@@ -364,6 +380,7 @@ namespace ExpandPuzzle
             var go = new GameObject("Skin - " + kind, typeof(RectTransform));
             go.transform.SetParent(row, false);
             Image back = RoundedImage(go, BasicTile, 1f);
+            go.AddComponent<LayoutElement>().preferredWidth = 0f;   // every place in a row gets the same share, empty ones too
             var button = go.AddComponent<Button>();
             button.targetGraphic = back;
             PressScale.AddTo(button);
@@ -501,7 +518,7 @@ namespace ExpandPuzzle
     public static class MenuArt
     {
         static Sprite s_Bag;
-        static readonly Texture2D[] s_Skins = new Texture2D[3];
+        static readonly Texture2D[] s_Skins = new Texture2D[Skins.SkinCount];
 
         static float Box(float x, float y, float halfX, float halfY, float r)
         {
@@ -564,7 +581,8 @@ namespace ExpandPuzzle
                 for (int x = 0; x < S; x++)
                 {
                     float u = (x + 0.5f) / S * 2f - 1f, v = (y + 0.5f) / S * 2f - 1f;
-                    Color c = kind == SkinKind.Fruit ? FruitPixel(u, v) : kind == SkinKind.Watercolor ? DreamyPixel(u, v) : ClassicPixel(u, v);
+                    Color c = kind == SkinKind.Fruit ? FruitPixel(u, v) : kind == SkinKind.Watercolor ? DreamyPixel(u, v)
+                        : kind == SkinKind.Symbols ? SymbolsPixel(u, v) : kind == SkinKind.Mono ? MonoPixel(u, v) : ClassicPixel(u, v);
                     px[y * S + x] = c;
                 }
             }
@@ -618,6 +636,40 @@ namespace ExpandPuzzle
                 c = Over(c, MaterialFactory.Hex(0x3A1A1A), Cover(d * 0.04f, 0.025f));
             }
             return Eyes(c, u, v, 0f);
+        }
+
+        /// <summary>Symbols: a vermilion blob with its heart above the eyes.</summary>
+        static Color SymbolsPixel(float u, float v)
+        {
+            Color c = new Color(1f, 1f, 1f, 0f);
+            c = Over(c, MaterialFactory.Hex(0xA93A17), Cover(Box(u, v + 0.12f, 0.76f, 0.72f, 0.3f), 0.03f));   // side
+            c = Over(c, MaterialFactory.Hex(0xE2572B), Cover(Box(u, v - 0.08f, 0.76f, 0.68f, 0.3f), 0.03f));               // top
+            // Heart: the classic curve (x2 + y2 - 1)3 = x2 y3, drawn small above the eyes.
+            float hx = u / 0.19f, hy = (v - 0.36f) / 0.19f;
+            float k = hx * hx + hy * hy - 1f;
+            float heart = k * k * k - hx * hx * hy * hy * hy;
+            c = Over(c, Symbols.Marks[0], Mathf.Clamp01(0.5f - heart * 14f));
+            for (int side = -1; side <= 1; side += 2)   // blush
+            {
+                float bx = u - side * 0.44f, by = v + 0.26f;
+                c = Over(c, MaterialFactory.Hex(0xFF8FA3), 0.8f * Cover(Mathf.Sqrt(bx * bx / (0.11f * 0.11f) + by * by / (0.07f * 0.07f)) * 0.08f - 0.08f, 0.03f));
+            }
+            return Eyes(c, u, v, -0.16f);
+        }
+
+        /// <summary>Mono: a checker blob in ink, its face on a white patch.</summary>
+        static Color MonoPixel(float u, float v)
+        {
+            Color c = new Color(1f, 1f, 1f, 0f);
+            c = Over(c, MaterialFactory.Hex(0x0F0F11), Cover(Box(u, v + 0.12f, 0.76f, 0.72f, 0.3f), 0.03f));   // side
+            c = Over(c, Monochrome.Ink, Cover(Box(u, v - 0.08f, 0.76f, 0.68f, 0.3f), 0.03f));                        // rim of the top
+            bool dark = (Mathf.FloorToInt((u + 2f) * 2.6f) + Mathf.FloorToInt((v + 2f - 0.08f) * 2.6f)) % 2 == 0;
+            c = Over(c, dark ? Monochrome.Ink : Monochrome.Paper, Cover(Box(u, v - 0.08f, 0.68f, 0.6f, 0.24f), 0.03f));
+            float px = u / 0.5f, py = (v + 0.1f) / 0.3f;
+            float patch = Mathf.Sqrt(px * px + py * py) - 1f;
+            c = Over(c, Monochrome.Ink, Cover(patch * 0.3f - 0.045f, 0.03f));
+            c = Over(c, Monochrome.Paper, Cover(patch * 0.3f, 0.03f));
+            return Eyes(c, u, v, -0.08f);
         }
 
         static Color DreamyPixel(float u, float v)

@@ -186,6 +186,7 @@ namespace ExpandPuzzle
             BuildMesh();
             AssignFaces();
             FruitAfterShape();   // fruit skin: seeds, leaves, blush (BlobView.Fruit.cs)
+            SkinAfterShape();    // symbols skin: a shape on every cell; mono skin: face patches (BlobView.Symbols.cs)
         }
 
         readonly float[] m_Tuning = new float[9];
@@ -231,7 +232,7 @@ namespace ExpandPuzzle
             var s = CellMesh.Settings.Create(margin, cornerRadius, 0f, height, bevel, true);
             s.cornerSegments = 8;
             s.bevelSegments = 5;
-            bool painted = m_Theme.WatercolorSkin || (m_Theme.colorSeam == ColorSeam.SoftBlend && m_Theme.colorBlend > 0.001f);   // watercolor: always one fused block
+            bool painted = m_Theme.WatercolorSkin || (m_Theme.colorSeam == ColorSeam.SoftBlend && m_Theme.colorBlend > 0.001f && !m_Theme.MonoSkin);   // mono: patterns live on the per-colour materials   // watercolor: always one fused block
             if (painted && m_Theme.BlobBlendMaterial != null)
             {
                 // One piece of jelly; the colours are painted on with a texture so they can run into each other.
@@ -262,6 +263,7 @@ namespace ExpandPuzzle
             }
 
             FruitAfterMesh();   // fruit skin: rind layers (BlobView.Fruit.cs)
+            SkinAfterMesh();
             WatercolorAfterMesh(min, max);   // watercolor skin: a painted quad instead of the body (BlobView.Watercolor.cs)
         }
 
@@ -749,6 +751,7 @@ namespace ExpandPuzzle
             for (int i = 0; i < m_Badges.Count; i++)
                 if (!m_Badges[i].used) m_Badges[i].root.gameObject.SetActive(false);
             FruitAfterBadges(infos);   // fruit skin: sleeping faces step aside for marks (BlobView.Fruit.cs)
+            SkinAfterBadges(infos);    // symbols skin: the shape moves to the corner of a marked cell
         }
 
         /// <summary>Replays the pop of the badge on a cell (used by the win sequence).</summary>
@@ -970,6 +973,7 @@ namespace ExpandPuzzle
                 face.eyeL.localScale = Vector3.Lerp(face.eyeL.localScale, target, k);
                 face.eyeR.localScale = Vector3.Lerp(face.eyeR.localScale, target, k);
                 FruitUpdateFace(face, dt);
+                SkinUpdateFace(face, dt);
             }
         }
 
@@ -979,6 +983,7 @@ namespace ExpandPuzzle
             if (m_ColorTex != null) Destroy(m_ColorTex);
             if (m_BlendMaterial != null) Destroy(m_BlendMaterial);
             FruitOnDestroy();
+            SkinOnDestroy();
             WatercolorOnDestroy();
         }
     }

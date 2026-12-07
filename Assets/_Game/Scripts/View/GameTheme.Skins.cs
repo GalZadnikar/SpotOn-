@@ -21,6 +21,7 @@ namespace ExpandPuzzle
         [System.NonSerialized] Dictionary<FruitPart, Material> m_FruitParts;
 
         [System.NonSerialized] bool m_WatercolorOn;
+        [System.NonSerialized] bool m_SymbolsOn, m_MonoOn;
         [System.NonSerialized] int m_DreamShift;
         [System.NonSerialized] Material m_Wash;
 
@@ -114,6 +115,156 @@ namespace ExpandPuzzle
             for (int i = 0; i < m_MarkByColor.Length; i++) Paint(m_MarkByColor[i], on, 0f, 0.1f);
         }
 
+        // ---------------------------------------------------------------- symbols and mono skins
+
+        [System.NonSerialized] Material[] m_SymbolMarks;
+        [System.NonSerialized] Material[] m_MonoChips;
+        [System.NonSerialized] Material m_MonoBase, m_MonoInk, m_MonoPaper;
+        [System.NonSerialized] Dictionary<Material, Color> m_OwnColors;
+
+        static readonly int PatternId = Shader.PropertyToID("_Pattern");
+        static readonly int SquaresId = Shader.PropertyToID("_Squares");
+        static readonly int TopMinId = Shader.PropertyToID("_TopMin");
+        static readonly int AnchorId = Shader.PropertyToID("_Anchor");
+        static readonly int InkId = Shader.PropertyToID("_Ink");
+        static readonly int PaperId = Shader.PropertyToID("_Paper");
+
+        /// <summary>True while the Symbols skin (a shape on every colour) is on for the current level.</summary>
+        public bool SymbolsSkin { get { return m_SymbolsOn; } }
+
+        /// <summary>True while the Mono skin (patterns instead of colours) is on for the current level.</summary>
+        public bool MonoSkin { get { return m_MonoOn; } }
+
+        /// <summary>The pattern look (Assets/Resources/Skins/MonoPattern.mat, shader ExpandPuzzle/Mono Pattern). Null when missing: Mono then falls back to plain greys.</summary>
+        Material MonoBase
+        {
+            get
+            {
+                if (m_MonoBase == null) m_MonoBase = Resources.Load<Material>("Skins/MonoPattern");
+                return m_MonoBase;
+            }
+        }
+
+        /// <summary>Symbols skin: the flat colour a colour's shape is drawn in on the blob and the pumps.</summary>
+        public Material SymbolMarkMaterial(int color)
+        {
+            if (m_SymbolMarks == null) m_SymbolMarks = new Material[Symbols.Count];
+            int i = ((color % Symbols.Count) + Symbols.Count) % Symbols.Count;
+            if (m_SymbolMarks[i] == null)
+            {
+                m_SymbolMarks[i] = MaterialFactory.Toon(Symbols.Marks[i], 0f, 0f);
+                m_SymbolMarks[i].name = "Symbol mark " + i;
+            }
+            return m_SymbolMarks[i];
+        }
+
+        public Material MonoInkMaterial
+        {
+            get
+            {
+                if (m_MonoInk == null) { m_MonoInk = MaterialFactory.Unlit(Monochrome.Ink); m_MonoInk.name = "Mono ink"; }
+                return m_MonoInk;
+            }
+        }
+
+        public Material MonoPaperMaterial
+        {
+            get
+            {
+                if (m_MonoPaper == null) { m_MonoPaper = MaterialFactory.Unlit(Monochrome.Paper); m_MonoPaper.name = "Mono paper"; }
+                return m_MonoPaper;
+            }
+        }
+
+        /// <summary>Mono skin: a small sample of a colour's pattern, shown on its target tiles.</summary>
+        public Material MonoChipMaterial(int color)
+        {
+            if (m_MonoChips == null) m_MonoChips = new Material[Monochrome.PatternCount];
+            int i = (int)Monochrome.PatternOf(color);
+            if (m_MonoChips[i] == null)
+            {
+                Material source = MonoBase;
+                if (source == null) return MonoInkMaterial;
+                m_MonoChips[i] = new Material(source) { name = "Mono chip " + Monochrome.PatternOf(color) };
+                SetPattern(m_MonoChips[i], Monochrome.PatternOf(color), 10f, 0.9f, 0f);
+            }
+            return m_MonoChips[i];
+        }
+
+        static void SetPattern(Material m, MonoPattern pattern, float squaresPerCell, float topMin, float anchor)
+        {
+            m.SetFloat(PatternId, (float)pattern);
+            m.SetFloat(SquaresId, squaresPerCell);
+            m.SetFloat(TopMinId, topMin);
+            m.SetFloat(AnchorId, anchor);
+            m.SetColor(InkId, Monochrome.Ink);
+            m.SetColor(PaperId, Monochrome.Paper);
+        }
+
+        /// <summary>
+        /// Mono skin: a per-colour material draws its pattern instead of its colour (and goes back to the toon look in
+        /// the other skins). <paramref name="topMin"/>: how far a face has to point up to carry the pattern; everything
+        /// below it is ink, which gives every piece its dark sides and outline.
+        /// </summary>
+        void Pattern(Material m, bool on, int color, float squaresPerCell, float topMin, float anchor)
+        {
+            if (m == null) return;
+            if (m_ToonShaders == null) m_ToonShaders = new Dictionary<Material, Shader>();
+            Material source = MonoBase;
+            if (on && source != null)
+            {
+                if (!m_ToonShaders.ContainsKey(m)) m_ToonShaders[m] = m.shader;
+                if (m.shader != source.shader) m.shader = source.shader;
+                SetPattern(m, Monochrome.PatternOf(color), squaresPerCell, topMin, anchor);
+            }
+            else if (source != null && m.shader == source.shader)
+            {
+                Shader toon;
+                if (m_ToonShaders.TryGetValue(m, out toon) && toon != null) m.shader = toon;
+            }
+        }
+
+        /// <summary>A material wears a skin's own colour while that skin is on, and gets its own colour back afterwards.</summary>
+        void Wear(Material m, bool on, Color color)
+        {
+            if (m == null) return;
+            if (m_OwnColors == null) m_OwnColors = new Dictionary<Material, Color>();
+            Color own;
+            bool worn = m_OwnColors.TryGetValue(m, out own);
+            if (on)
+            {
+                if (!worn) m_OwnColors[m] = m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : m.HasProperty("_Color") ? m.GetColor("_Color") : Color.white;
+                MaterialFactory.Tint(m, color);
+            }
+            else if (worn)
+            {
+                MaterialFactory.Tint(m, own);
+                m_OwnColors.Remove(m);
+            }
+        }
+
+        /// <summary>The small parts that do not follow a colour index: forbidden tiles and the pumps' nozzles and knobs.</summary>
+        void ApplySkinWorld()
+        {
+            bool any = m_SymbolsOn || m_MonoOn;
+            Wear(forbidden, any, m_MonoOn ? Monochrome.Ink : MaterialFactory.Hex(0x5A5F7A));
+            Wear(forbiddenMark, any, m_MonoOn ? Monochrome.Paper : MaterialFactory.Hex(0xF2F3F8));
+            Wear(pumpNozzle, any, m_MonoOn ? Monochrome.Ink : MaterialFactory.Hex(0x4A4F6B));
+            Wear(pumpKnob, m_MonoOn, MaterialFactory.Hex(0xF3F0E8));
+            Wear(target, m_MonoOn, Monochrome.Paper);
+
+            for (int i = 0; i < m_BlobByColor.Length; i++)
+            {
+                Pattern(m_BlobByColor[i], m_MonoOn, i, 4f, 0.92f, 0f);    // blob: squares a quarter of a cell wide, flat top only
+                Pattern(m_PumpByColor[i], m_MonoOn, i, 8f, 0.3f, 1f);     // pumps and their spare blocks: finer, and round the bulb's shoulders
+                if (!m_MonoOn) continue;
+                // Marks pressed into a pattern: ink with a white far edge (white with a grey edge on solid ink).
+                bool ink = Monochrome.PatternOf(i) == MonoPattern.Ink;
+                MaterialFactory.Tint(m_GrooveByColor[i], ink ? Monochrome.Paper : Monochrome.Ink);
+                MaterialFactory.Tint(m_GrooveEdgeByColor[i], ink ? MaterialFactory.Hex(0x5A5A60) : Monochrome.Paper);
+            }
+        }
+
         /// <summary>True while the fruit skin is on for the current level.</summary>
         public bool FruitSkin { get { return m_FruitOn; } }
 
@@ -137,6 +288,8 @@ namespace ExpandPuzzle
             int f = FruitIndexOf(color);
             if (f >= 0) return Fruits.All[f].flesh;
             if (m_WatercolorOn) return Dreamy.At(color, m_DreamShift);   // dreamy skin: its own colours, a new one every level
+            if (m_SymbolsOn) return Symbols.ColorOf(color);              // symbols skin: four colours that also differ in lightness
+            if (m_MonoOn) return Monochrome.GreyOf(color);                     // mono skin: the pattern does the work, this is its stand-in grey
             if (cellColors == null || cellColors.Length == 0) return Color.white;
             return cellColors[Mathf.Clamp(color, 0, cellColors.Length - 1)];
         }
@@ -219,9 +372,20 @@ namespace ExpandPuzzle
             Prepare();
             m_FruitOn = Skins.IsFruit;
             m_WatercolorOn = Skins.IsWatercolor;
+            m_SymbolsOn = Skins.IsSymbols;
+            m_MonoOn = Skins.IsMono && MonoBase != null;
             ApplyWatercolorWorld(m_WatercolorOn && Skins.DreamyWorld);   // board, tiles and pumps: painted, or toon (also with Dreamy world off)
+            if (!m_MonoOn)   // leaving Mono: the toon shaders come back before the colours are set, so their shade tint is set too
+                for (int i = 0; i < m_BlobByColor.Length; i++)
+                {
+                    Pattern(m_BlobByColor[i], false, i, 4f, 0.92f, 0f);
+                    Pattern(m_PumpByColor[i], false, i, 8f, 0.3f, 1f);
+                }
             m_FruitShift = m_FruitOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Fruits.Period : 0;
             m_DreamShift = m_WatercolorOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Dreamy.Count : 0;
+            // Symbols and Mono: a new character (shape / pattern) for every colour as the levels go on, like the fruits
+            Symbols.Shift = m_SymbolsOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Symbols.Count : 0;
+            Monochrome.Shift = m_MonoOn ? (Mathf.Max(0, levelIndex) / Skins.FruitEvery) % Monochrome.PatternCount : 0;
 
             int n = ColorCount;
             if (m_SkinByColor == null || m_SkinByColor.Length != n)
@@ -256,6 +420,8 @@ namespace ExpandPuzzle
 
                 shadeSum += MaterialFactory.ShadeTint(c);
             }
+
+            ApplySkinWorld();   // after the watercolor world above: it hands the toon shaders back first
 
             if (m_BlobBlend != null && m_BlobBlend.HasProperty("_SColor"))
             {
