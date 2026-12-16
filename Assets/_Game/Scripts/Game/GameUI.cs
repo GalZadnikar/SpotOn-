@@ -23,6 +23,8 @@ namespace ExpandPuzzle
         public Image[] winStars;
 
         [Header("Win card star effects")]
+        [Tooltip("On: the win card shows the same flat gold stars as the HUD and the level overview (they pop in one by one). Off: the 3D star prefab below.")]
+        public bool plainWinStars = true;
         [Tooltip("Optional: a three-star prefab from Epic Victory Effects (Prefabs/Star_0X/Star_0X_Anim_YY). Empty = plain stars.")]
         public GameObject starEffectPrefab;
         [Tooltip("Where the effect is created: a child of the win card. The card must be on a camera canvas for particles to show.")]
@@ -44,7 +46,10 @@ namespace ExpandPuzzle
         public RectTransform pickerGrid;
         public Button pickerCloseButton;
         public Sprite pickerButtonSprite;
+        [Tooltip("Text font of the whole HUD (Nunito ExtraBold).")]
         public Font font;
+        [Tooltip("Display font for titles and big buttons (Chewy, the font of the trailer and the website). Empty = Font.")]
+        public Font titleFont;
 
         [Header("Misc")]
         [Tooltip("Full-screen image used to wipe between levels.")]
@@ -67,8 +72,36 @@ namespace ExpandPuzzle
         Color m_Ink = new Color(0.27f, 0.34f, 0.31f, 1f);
         bool m_PickerBuilt;
 
+        /// <summary>Titles and big buttons.</summary>
+        Font TitleFont { get { return titleFont != null ? titleFont : UiFont; } }
+
+        /// <summary>Empty star slot on the white win card: a clear grey star, not a faint shadow.</summary>
+        static readonly Color WinStarEmpty = new Color(0.34f, 0.38f, 0.46f, 0.34f);
+
+        /// <summary>One type pair for every text in the HUD: the scene's own labels get it too (they came with Unity's default font).</summary>
+        void ApplyFonts()
+        {
+            if (font != null)
+            {
+                foreach (Text t in new[] { levelLabel, movesLabel, winLabel, winMovesLabel })
+                    if (t != null) t.font = font;
+                Transform title = pickerGrid != null && pickerGrid.parent != null ? pickerGrid.parent.Find("Title") : null;
+                if (title != null && title.GetComponent<Text>() != null) title.GetComponent<Text>().font = TitleFont;
+            }
+            if (titleFont != null)
+            {
+                foreach (Text t in new[] { levelLabel, winLabel })
+                {
+                    if (t == null) continue;
+                    t.font = titleFont;
+                    t.fontStyle = FontStyle.Normal;   // a display font: Unity's fake bold only smears it
+                }
+            }
+        }
+
         void Awake()
         {
+            ApplyFonts();
             if (undoButton != null) undoButton.onClick.AddListener(() => { if (UndoClicked != null) UndoClicked(); });
             if (restartButton != null) restartButton.onClick.AddListener(() => { if (RestartClicked != null) RestartClicked(); });
             if (levelButton != null) levelButton.onClick.AddListener(TogglePicker);
@@ -265,8 +298,8 @@ namespace ExpandPuzzle
                 for (int i = 0; i < winStars.Length; i++)
                 {
                     if (winStars[i] == null) continue;
-                    winStars[i].color = new Color(0f, 0f, 0f, 0.1f);
-                    winStars[i].rectTransform.localScale = Vector3.one * 0.8f;
+                    winStars[i].color = WinStarEmpty;
+                    winStars[i].rectTransform.localScale = Vector3.one * 0.92f;
                 }
             }
             winBanner.gameObject.SetActive(true);
@@ -289,7 +322,7 @@ namespace ExpandPuzzle
         readonly Transform[] m_EffectStars = new Transform[3];
 
         /// <summary>Extra time the win card needs on screen so the last star effect can finish.</summary>
-        public float WinExtraTime { get { return starEffectPrefab != null && starEffectAnchor != null ? 0.9f : 0f; } }
+        public float WinExtraTime { get { return !plainWinStars && starEffectPrefab != null && starEffectAnchor != null ? 0.9f : 0f; } }
 
         /// <summary>
         /// Puts the three-star effect on the win card with all its stars switched off; Update switches the
@@ -299,7 +332,7 @@ namespace ExpandPuzzle
         {
             if (m_StarEffect != null) Destroy(m_StarEffect);
             m_StarEffect = null;
-            if (starEffectPrefab == null || starEffectAnchor == null) return;
+            if (plainWinStars || starEffectPrefab == null || starEffectAnchor == null) return;
 
             m_StarEffect = Instantiate(starEffectPrefab, starEffectAnchor, false);
             Transform root = m_StarEffect.transform;
@@ -338,7 +371,7 @@ namespace ExpandPuzzle
                 slot.sizeDelta = Vector2.one * starEffectScale * 0.8f;
                 slot.localScale = Vector3.one;
                 slot.localRotation = Quaternion.identity;
-                winStars[i].color = new Color(0f, 0f, 0f, 0.1f);
+                winStars[i].color = WinStarEmpty;
             }
         }
 
@@ -407,8 +440,8 @@ namespace ExpandPuzzle
                         m_PlainStarsShown |= 1 << i;
                         if (WinStarShown != null) WinStarShown(i);
                     }
-                    winStars[i].color = earned ? starOn : new Color(0f, 0f, 0f, 0.1f);
-                    float s = earned ? OutBack(local / 0.3f) * (1f + 0.25f * Mathf.Max(0f, 1f - local / 0.3f)) : 0.8f;
+                    winStars[i].color = earned ? starOn : WinStarEmpty;
+                    float s = earned ? OutBack(local / 0.3f) * (1f + 0.25f * Mathf.Max(0f, 1f - local / 0.3f)) : 0.92f;
                     winStars[i].rectTransform.localScale = Vector3.one * s;
                     winStars[i].rectTransform.localRotation = Quaternion.Euler(0f, 0f, earned ? (1f - Mathf.Clamp01(local / 0.3f)) * -40f : 0f);
                 }
@@ -568,6 +601,8 @@ namespace ExpandPuzzle
             }
 
             BuildLegend(panel, useFont);   // which colour is which feature (GameUI.Features.cs)
+            KeepPickerHeight();   // short pages keep the full height: the tabs never move (GameUI.PickerScroll.cs)
+            FitDragThreshold();
             RefreshPicker();
         }
 

@@ -1195,6 +1195,7 @@ MonoBehaviour:
   - {fileID: 73922809}
   - {fileID: 1451210177}
   - {fileID: 1688412832}
+  plainWinStars: 1
   starEffectPrefab: {fileID: 1645332321981044, guid: 29b11f5c9c3c8164b99c69323384424b, type: 3}
   starEffectAnchor: {fileID: 1216539439}
   starEffectScale: 136
@@ -1207,7 +1208,8 @@ MonoBehaviour:
   pickerGrid: {fileID: 2015710699}
   pickerCloseButton: {fileID: 2085937079}
   pickerButtonSprite: {fileID: 21300000, guid: 8db2a55419e50484cabc076e4309d02a, type: 3}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: d8e028d2e3451b04ca358c88cfaca2b0, type: 3}
+  titleFont: {fileID: 12800000, guid: 9f137e320139dff4eb3ba2df2a14e076, type: 3}
   fader: {fileID: 599058481}
   starOn: {r: 1, g: 0.78, b: 0.18, a: 1}
   starOff: {r: 0, g: 0, b: 0, a: 0.14}
@@ -2592,6 +2594,10 @@ MonoBehaviour:
   hintHand: 1
   hintHandSprite: {fileID: 21300000, guid: 9e9f454c3263d794299980e7f9b23f30, type: 3}
   hintPressSprite: {fileID: 21300000, guid: 8db2a55419e50484cabc076e4309d02a, type: 3}
+  deadEndNudge: 1
+  deadEndDelay: 0.6
+  deadEndSearch: 30000
+  deadEndRepeat: 3.5
   tutorials: 1
   kingBody: {fileID: 21300000, guid: 98b4a25eaca71415f8ba22fe22716a99, type: 3}
   kingEyes: {fileID: 21300000, guid: 5a7252059bfc54f17ba72aa5a9705c97, type: 3}
@@ -2695,6 +2701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpandPuzzle.GameAudio
   masterVolume: 0.8
+  effectsVolume: 0.6
   music:
   - {fileID: 8300000, guid: caf04ce96f2fb5143b09f570ac3cd563, type: 3}
   - {fileID: 8300000, guid: 537f9e2b44abc864b9038be47416abbf, type: 3}

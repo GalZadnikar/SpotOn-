@@ -233,6 +233,7 @@ namespace ExpandPuzzle
             ClearHint();
             UpdateBoosterAvailability();
             TutorialAfterDrag();
+            DeadEndAfterChange();
         }
 
         /// <summary>Lets go of a wall without moving it (undo, restart).</summary>

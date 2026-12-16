@@ -43,6 +43,8 @@ namespace ExpandPuzzle
             go.AddComponent<PickerBackdrop>().closed = ClosePicker;
 
             m_PickerPanel.SetParent(view, false);
+            // A tap on the panel itself (not on a button) must not close the overview.
+            if (m_PickerPanel.GetComponent<ClickSwallow>() == null) m_PickerPanel.gameObject.AddComponent<ClickSwallow>();
 
             m_PickerScroll = go.AddComponent<ScrollRect>();
             m_PickerScroll.viewport = view;
@@ -97,6 +99,34 @@ namespace ExpandPuzzle
                 parts++;
             }
             return height + (parts - 1) * vlg.spacing;
+        }
+
+        /// <summary>
+        /// Every page is as tall as a full one, so the page tabs stay where they are when a short page
+        /// (the last few levels) is shown: they used to jump up under the finger.
+        /// </summary>
+        void KeepPickerHeight()
+        {
+            if (pickerGrid == null) return;
+            var grid = pickerGrid.GetComponent<GridLayoutGroup>();
+            if (grid == null) return;
+            int columns = grid.constraint == GridLayoutGroup.Constraint.FixedColumnCount ? Mathf.Max(1, grid.constraintCount) : 5;
+            int rows = Mathf.CeilToInt(PerPage / (float)columns);
+            var size = pickerGrid.GetComponent<LayoutElement>();
+            if (size == null) size = pickerGrid.gameObject.AddComponent<LayoutElement>();
+            size.layoutPriority = 2;   // wins over the grid's own height
+            size.minHeight = size.preferredHeight = rows * grid.cellSize.y + Mathf.Max(0, rows - 1) * grid.spacing.y + grid.padding.vertical;
+        }
+
+        /// <summary>
+        /// Unity's default drag threshold is 10 pixels, which on a phone is well under a millimetre: a tap
+        /// that slides a little became a scroll and the button under it never got its click.
+        /// </summary>
+        static void FitDragThreshold()
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (es == null || Screen.dpi <= 0f) return;
+            es.pixelDragThreshold = Mathf.Max(es.pixelDragThreshold, Mathf.RoundToInt(Screen.dpi * 0.07f));   // about 1.8 mm
         }
 
         /// <summary>Re-fits the open overview when the screen turns or the browser window is resized.</summary>

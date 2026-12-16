@@ -99,6 +99,8 @@ namespace ExpandPuzzle
             m_Tip.localRotation = Quaternion.Euler(90f, 0f, 0f);
             m_Tip.localScale = new Vector3(0.27f, 0.035f, 0.27f);
 
+            BuildBlowMarks(theme);   // arrows on the floor in front: "it grows this way"
+
             // Linked pump: a collar in the group's colour, the same one the hose to its partner has.
             if (data.link > 0)
             {
@@ -126,6 +128,64 @@ namespace ExpandPuzzle
             handle.localRotation = Quaternion.Euler(0f, 0f, 90f);
             handle.localScale = new Vector3(0.1f, 0.19f, 0.1f);
         }
+
+        // ---------------------------------------------------------------- "grows this way" marks
+
+        Transform[] m_BlowMarks;
+        static Mesh s_BlowMesh;
+
+        /// <summary>
+        /// Two small arrowheads on the floor in front of the nozzle, pointing the way the pump blows, in the colour
+        /// of the nozzle's tip. Testers could not tell what a pump is or what it does; this shows where to stand
+        /// and which way the blob will grow. The blob covers them when it stands there.
+        /// </summary>
+        void BuildBlowMarks(GameTheme theme)
+        {
+            if (theme == null || theme.pumpKnob == null) return;
+            if (s_BlowMesh == null)
+            {
+                s_BlowMesh = new Mesh { name = "Pump Blow Mark" };
+                s_BlowMesh.vertices = new[]
+                {
+                    new Vector3(0f, 0f, 0.17f), new Vector3(0.3f, 0f, -0.1f), new Vector3(0.3f, 0f, -0.27f),
+                    new Vector3(0f, 0f, 0f), new Vector3(-0.3f, 0f, -0.27f), new Vector3(-0.3f, 0f, -0.1f)
+                };
+                s_BlowMesh.normals = new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up, Vector3.up, Vector3.up };
+                s_BlowMesh.triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5 };
+                s_BlowMesh.RecalculateBounds();
+            }
+            m_BlowMarks = new Transform[2];
+            for (int i = 0; i < m_BlowMarks.Length; i++)
+            {
+                var go = new GameObject("Blow mark " + i);
+                go.transform.SetParent(transform, false);
+                go.AddComponent<MeshFilter>().sharedMesh = s_BlowMesh;
+                var r = go.AddComponent<MeshRenderer>();
+                r.sharedMaterial = theme.pumpKnob;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                m_BlowMarks[i] = go.transform;
+            }
+            UpdateBlowMarks();
+        }
+
+        void UpdateBlowMarks()
+        {
+            if (m_BlowMarks == null) return;
+            // A slow wave runs through them away from the pump.
+            float time = Time.time * 3.2f + m_Phase;
+            for (int i = 0; i < m_BlowMarks.Length; i++)
+            {
+                float wave = Mathf.Max(0f, Mathf.Sin(time - i * 1.3f));
+                float size = 0.5f + 0.1f * wave;
+                // The pump sits on top of the wall; the floor is WallHeight below it. Just above the floor pad.
+                m_BlowMarks[i].localPosition = new Vector3(0f, -BoardView.WallHeight + BlowMarkLift, 0.86f + i * 0.2f + 0.03f * wave);
+                m_BlowMarks[i].localScale = new Vector3(size, 1f, size);
+            }
+        }
+
+        /// <summary>Height of the floor marks above the floor level (clear of the floor pad).</summary>
+        const float BlowMarkLift = 0.05f;
 
         Transform SupplyBlock(string name, Material material)
         {
@@ -192,6 +252,7 @@ namespace ExpandPuzzle
             }
 
             UpdateSupply(dt);
+            UpdateBlowMarks();
 
             if (m_Tip != null)
             {

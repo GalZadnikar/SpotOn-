@@ -384,7 +384,10 @@ namespace ExpandPuzzle.EditorTools
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
             var ui = canvasGo.AddComponent<GameUI>();
-            ui.font = s_Font;
+            // The game's type pair when it is in the project: Nunito for text, Chewy for titles.
+            Font nunito = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Game/UI/Fonts/Nunito-ExtraBold.ttf");
+            ui.font = nunito != null ? nunito : s_Font;
+            ui.titleFont = AssetDatabase.LoadAssetAtPath<Font>("Assets/LivelyChatBubbles/Assets/Fonts/Chewy.ttf");
             ui.pickerButtonSprite = circle;
             Transform root = canvasGo.transform;
 

@@ -11,6 +11,8 @@ namespace ExpandPuzzle
     public partial class BoardView : MonoBehaviour
     {
         public const float WallHeight = 0.34f;
+        /// <summary>Most spare blocks shown behind a pump, whatever the theme asks for.</summary>
+        public const int MaxSupplyShown = 1;
         public const float PitDepth = 0.2f;
         const float SurfaceExtent = 90f;
 
@@ -85,7 +87,9 @@ namespace ExpandPuzzle
                 if (level.IsFloor(c) || IsPumpCell(level, c) || (claimed != null && claimed.Contains(c))) break;
                 solidBehind++;
             }
-            int count = Mathf.Min(supplyBlocks, solidBehind * 2);
+            // One spare block per pump, everywhere: the block that goes in on the next stroke. Longer queues had a
+            // different length on every pump (it depended on how much wall was behind it) and read as ammunition.
+            int count = Mathf.Min(Mathf.Min(supplyBlocks, MaxSupplyShown), solidBehind * 2);
             if (claimed != null)
                 for (int k = 1; k <= (count + 1) / 2; k++) claimed.Add(data.cell - data.dir * k);
             return count;

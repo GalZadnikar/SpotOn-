@@ -11,7 +11,9 @@ namespace ExpandPuzzle
     /// <summary>
     /// King Cubert, the crowned square, explains things in a speech bubble (a LivelyChatBubbles bubble).
     /// Builds its own overlay canvas. While it talks the game takes no input; a tap shows the whole line
-    /// at once, the next tap goes on. A ring and the tutorial hand point at whatever the line is about.
+    /// at once, the next tap goes on. A ring and a spotlight in the dimmed screen show what the line is about.
+    /// <para>Live captions (<see cref="PlayLive"/>) are for learning by doing: no dim, nothing to tap, the board
+    /// keeps taking swipes and the game moves the caption on when the player has done what it says.</para>
     /// </summary>
     public partial class TutorialCoach : MonoBehaviour
     {
@@ -22,6 +24,8 @@ namespace ExpandPuzzle
             /// <summary>A LivelyChatBubbles bubble prefab (ChatBubbleWhite).</summary>
             public GameObject bubblePrefab;
             public Font font;
+            /// <summary>Display font for the Skip button (empty = <see cref="font"/>).</summary>
+            public Font titleFont;
             public AudioClip voice;
         }
 
@@ -36,7 +40,11 @@ namespace ExpandPuzzle
 
         RectTransform m_Root, m_Panel, m_King, m_KingBody, m_Crown, m_Ring, m_Hand, m_BubbleRt, m_Skip;
         Image m_Dim, m_Eyes, m_EyesClosed, m_RingImage, m_HandImage;
-        Text m_Continue;
+        Image m_Continue;       // small bouncing arrow in the bubble's corner: "tap for more"
+        SpotShade m_Shade;      // the dark layer with a soft hole around what the king points at
+        float m_Spot;           // 0 = no hole, 1 = hole fully open
+        Vector2 m_SpotAt;
+        bool m_Live;            // a caption while the player plays: takes no input, blocks nothing
         ChatBubble m_Bubble;
         AudioSource m_Voice;
 
@@ -61,8 +69,14 @@ namespace ExpandPuzzle
         /// <summary>True when the player pressed Skip during the last tutorial.</summary>
         public bool Skipped { get { return m_Skipped; } }
 
-        /// <summary>True from the first line until the king has left: the game ignores swipes meanwhile.</summary>
+        /// <summary>True from the first line until the king has left.</summary>
         public bool IsOpen { get { return m_Line >= 0; } }
+
+        /// <summary>True while the king talks and waits for taps: the game ignores swipes meanwhile. A live caption never blocks.</summary>
+        public bool Blocking { get { return m_Line >= 0 && !m_Live; } }
+
+        /// <summary>True while a live caption is up.</summary>
+        public bool Live { get { return m_Line >= 0 && m_Live; } }
 
         public static TutorialCoach Create(Look look)
         {
@@ -94,7 +108,16 @@ namespace ExpandPuzzle
             m_Dim.raycastTarget = true;
             m_Dim.gameObject.AddComponent<TapCatcher>().clicked = Tap;
 
-            // Pointer: a pulsing ring with the tutorial hand tapping on it.
+            // The visible dark layer: dark enough to read as "look here", with a soft hole around the thing in question.
+            var shadeGo = new GameObject("Shade", typeof(RectTransform));
+            shadeGo.transform.SetParent(m_Root, false);
+            m_Shade = shadeGo.AddComponent<SpotShade>();
+            m_Shade.raycastTarget = false;
+            m_Shade.rectTransform.anchorMin = m_Shade.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            m_Shade.rectTransform.sizeDelta = Vector2.zero;
+            m_Shade.color = new Color(0.05f, 0.06f, 0.1f, 0f);
+
+            // Pointer: a pulsing ring. (No tapping hand any more: it told players to tap things that want a swipe.)
             m_RingImage = NewImage("Ring", m_Root, look.ring);
             m_Ring = m_RingImage.rectTransform;
             m_Ring.sizeDelta = new Vector2(230f, 230f);
@@ -171,25 +194,43 @@ namespace ExpandPuzzle
                 foreach (var g in b.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
             }
 
-            m_Continue = NewText("Tap to continue", m_Panel, look.font, 30, TextAnchor.MiddleLeft);
-            m_Continue.text = "tap to continue  ▸";
-            m_Continue.color = new Color(0.2f, 0.27f, 0.24f, 0f);
+            // "Tap for more": a small arrow that bounces inside the bubble's bottom right corner once the line is complete.
+            m_Continue = NewImage("Continue arrow", m_Panel, CoachArt.Triangle());
+            m_Continue.color = new Color(0.91f, 0.34f, 0.3f, 0f);
             var crt = m_Continue.rectTransform;
             crt.anchorMin = crt.anchorMax = new Vector2(0f, 0f);
-            crt.pivot = new Vector2(0f, 1f);
-            crt.sizeDelta = new Vector2(420f, 50f);
+            crt.pivot = new Vector2(0.5f, 0.5f);
+            crt.sizeDelta = new Vector2(34f, 30f);
 
-            // Skip: ends the whole tutorial (it still counts as seen).
-            // Sits just above the bubble's top right corner, so it never covers the HUD or the board's pumps.
-            Text skip = NewText("Skip", m_Panel, look.font, 34, TextAnchor.MiddleRight);
-            skip.text = "Skip »";
-            skip.color = new Color(0.2f, 0.27f, 0.24f, 0.8f);
-            skip.raycastTarget = true;
-            m_Skip = skip.rectTransform;
+            // Skip: ends the whole tutorial (it still counts as seen). A white pill like the game's buttons,
+            // just above the bubble's top right corner, so it never covers the HUD or the board's pumps.
+            Image pill = NewImage("Skip", m_Panel, CoachArt.Pill());
+            pill.type = Image.Type.Sliced;
+            pill.color = new Color(1f, 1f, 1f, 0.94f);
+            pill.raycastTarget = true;
+            m_Skip = pill.rectTransform;
             m_Skip.anchorMin = m_Skip.anchorMax = new Vector2(0f, 0f);
             m_Skip.pivot = new Vector2(1f, 0f);
-            m_Skip.sizeDelta = new Vector2(180f, 64f);
-            skip.gameObject.AddComponent<TapCatcher>().clicked = () => { m_Skipped = true; Close(); };
+            m_Skip.sizeDelta = new Vector2(176f, 66f);
+            var pillShadow = pill.gameObject.AddComponent<Shadow>();
+            pillShadow.effectColor = new Color(0f, 0f, 0f, 0.22f);
+            pillShadow.effectDistance = new Vector2(0f, -6f);
+            Text skip = NewText("Label", m_Skip, look.titleFont != null ? look.titleFont : look.font, 36, TextAnchor.MiddleCenter);
+            skip.text = "SKIP";
+            skip.color = new Color(0.23f, 0.21f, 0.4f, 1f);
+            Stretch(skip.rectTransform, 0f);
+            skip.rectTransform.offsetMax = new Vector2(-44f, 0f);
+            for (int i = 0; i < 2; i++)
+            {
+                // Two chunky arrowheads: fast forward.
+                Image head = NewImage("Arrow " + (i + 1), m_Skip, CoachArt.Triangle());
+                head.color = skip.color;
+                head.rectTransform.anchorMin = head.rectTransform.anchorMax = new Vector2(1f, 0.5f);
+                head.rectTransform.sizeDelta = new Vector2(22f, 20f);
+                head.rectTransform.anchoredPosition = new Vector2(-50f + i * 17f, 0f);
+                head.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 90f);   // the sprite points down
+            }
+            pill.gameObject.AddComponent<TapCatcher>().clicked = () => { m_Skipped = true; Close(); };
 
             if (look.voice != null)
             {
@@ -237,7 +278,40 @@ namespace ExpandPuzzle
         /// <param name="done">Called once the king has finished (or was skipped).</param>
         public void Play(TutorialLine[] lines, Func<TutorialFocus, Vector2?> resolve, Action done)
         {
+            Play(lines, resolve, done, false);
+        }
+
+        /// <summary>
+        /// A caption while the player plays: no dim, no taps taken, the board stays live. The game calls
+        /// <see cref="AdvanceLive"/> when the player has done what the line says and <see cref="CloseLive"/> at the end.
+        /// </summary>
+        public void PlayLive(TutorialLine[] lines, Func<TutorialFocus, Vector2?> resolve)
+        {
+            Play(lines, resolve, null, true);
+        }
+
+        /// <summary>Live caption: on to the next line (leaves after the last one).</summary>
+        public void AdvanceLive()
+        {
+            if (Live && !m_Closing) Next();
+        }
+
+        /// <summary>Live caption: the king leaves.</summary>
+        public void CloseLive()
+        {
+            if (Live) Close();
+        }
+
+        /// <summary>Which line a live caption is on (-1 = none).</summary>
+        public int LiveLine { get { return Live && !m_Closing ? m_Line : -1; } }
+
+        void Play(TutorialLine[] lines, Func<TutorialFocus, Vector2?> resolve, Action done, bool live)
+        {
             if (lines == null || lines.Length == 0) { if (done != null) done(); return; }
+            m_Live = live;
+            if (m_Dim != null) m_Dim.raycastTarget = !live;   // a live caption lets every touch through to the board
+            if (m_Skip != null) m_Skip.gameObject.SetActive(!live);
+            m_Spot = 0f;
             gameObject.SetActive(true);
             ApplyKingSkin();   // fruit skin: King Ananas the pineapple (TutorialCoach.Skins.cs)
             m_Lines = lines;
@@ -263,7 +337,7 @@ namespace ExpandPuzzle
 
         void Tap()
         {
-            if (m_Line < 0 || m_Closing) return;
+            if (m_Line < 0 || m_Closing || m_Live) return;
             if (m_Shown < m_Visible) { m_Shown = m_Visible; Reveal(); return; }   // first tap: the whole line
             Next();
         }
@@ -335,6 +409,11 @@ namespace ExpandPuzzle
         bool WantsTop(TutorialFocus focus)
         {
             // Keep the king out of the way: if what he points at is low on the screen, he talks from the top.
+            // Not for a booster button on a phone: his bottom spot is already above the booster bar, and up at the
+            // top nobody looked down at the button he was talking about.
+            bool boosterButton = focus == TutorialFocus.BoosterHint || focus == TutorialFocus.BoosterStepBack ||
+                                 focus == TutorialFocus.BoosterPop || focus == TutorialFocus.BoosterClear;
+            if (boosterButton && Screen.width <= Screen.height * 1.15f) return false;
             Vector2? p = m_Resolve != null ? m_Resolve(focus) : null;
             return p.HasValue && p.Value.y < Screen.height * 0.5f;
         }
@@ -350,7 +429,7 @@ namespace ExpandPuzzle
             // Keyboard in the editor: space or return = tap.
             var kb = Keyboard.current;
             if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame)) Tap();
-            if (kb != null && kb.escapeKey.wasPressedThisFrame) Close();
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && !m_Live) Close();
 
             if (m_Closing)
             {
@@ -381,7 +460,8 @@ namespace ExpandPuzzle
             bool talking = m_Shown < m_Visible && !m_Closing;
 
             float open = Back(m_Open);
-            m_Dim.color = new Color(0.05f, 0.06f, 0.1f, 0.3f * Mathf.Clamp01(m_Open));
+            // The tap catcher stays invisible; the shade does the darkening (none at all under a live caption).
+            if (m_Shade != null) m_Shade.color = new Color(0.05f, 0.06f, 0.1f, m_Live ? 0f : 0.62f * Mathf.Clamp01(m_Open));
 
             // Panel: bottom (above the booster bar) or top (under the HUD).
             m_Top = Mathf.MoveTowards(m_Top, m_WantTop ? 1f : 0f, dt * 3.5f);
@@ -425,11 +505,12 @@ namespace ExpandPuzzle
             }
             if (m_Continue != null && m_BubbleRt != null)
             {
-                m_Continue.rectTransform.anchoredPosition = m_BubbleRt.anchoredPosition + new Vector2(24f, -8f);
-                float a = !talking && !m_Closing ? 0.55f + 0.45f * Mathf.Sin(t * 5f) : 0f;
-                m_Continue.color = new Color(0.2f, 0.27f, 0.24f, a * 0.85f * Mathf.Clamp01(m_Open));
+                float bounce = Mathf.Abs(Mathf.Sin(t * 4.5f)) * 9f;
+                m_Continue.rectTransform.anchoredPosition = m_BubbleRt.anchoredPosition + new Vector2(m_BubbleRt.rect.width - 44f, 30f + bounce);
+                float a = !talking && !m_Closing && !m_Live ? 1f : 0f;
+                m_Continue.color = new Color(0.91f, 0.34f, 0.3f, a * Mathf.Clamp01(m_Open));
             }
-            if (m_Skip != null)
+            if (m_Skip != null && m_Skip.gameObject.activeSelf)
             {
                 m_Skip.localScale = Vector3.one * Mathf.Clamp01(m_Open);
                 if (m_BubbleRt != null)
@@ -453,15 +534,16 @@ namespace ExpandPuzzle
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(m_Root, screen.Value, null, out local);
                 // The canvas pivot is its centre, so local points are relative to the middle of the screen.
                 m_Ring.anchoredPosition = local;
-                float tap = Mathf.Repeat(t * 0.9f, 1f);
-                float press = tap < 0.25f ? Mathf.Sin(tap / 0.25f * Mathf.PI) : 0f;
-                m_Hand.anchoredPosition = local + new Vector2(18f, -18f) * (1f - press) + new Vector2(10f, -10f);
-                m_Hand.localScale = Vector3.one * (1f - 0.1f * press);
+                m_SpotAt = local;
                 float pulse = 1f + 0.12f * Mathf.Sin(t * 5f);
                 m_Ring.localScale = new Vector3(pulse, pulse, 1f);
             }
             m_RingImage.color = new Color(1f, 0.86f, 0.3f, a * 0.95f);
-            m_HandImage.color = new Color(1f, 1f, 1f, a);
+            m_HandImage.color = new Color(1f, 1f, 1f, 0f);   // the hand that shows moves is the game's own (HintHand), under this canvas
+
+            // Spotlight: the hole opens around the ring and closes when there is nothing to point at.
+            m_Spot = Mathf.MoveTowards(m_Spot, screen.HasValue && !m_Live ? 1f : 0f, dt * 3.5f);
+            if (m_Shade != null) m_Shade.SetHole(m_SpotAt, 150f * Smooth(m_Spot), 250f * Smooth(m_Spot));
         }
 
         static float Smooth(float k)
@@ -478,5 +560,120 @@ namespace ExpandPuzzle
             k -= 1f;
             return k * k * ((s + 1f) * k + s) + 1f;
         }
+    }
+
+    /// <summary>
+    /// A dark layer over the whole screen with a soft round hole: everything is dimmed except what the king
+    /// points at. One mesh (two rings around the hole), so there are no seams. The colour's alpha is the darkness.
+    /// </summary>
+    [RequireComponent(typeof(CanvasRenderer))]
+    public class SpotShade : MaskableGraphic
+    {
+        const int Segments = 48;
+        const float Far = 9000f;   // canvas units: well past any screen edge
+
+        Vector2 m_Center;
+        float m_Inner, m_Outer;
+
+        /// <param name="inner">Fully clear up to here (0 with <paramref name="outer"/> 0 = no hole).</param>
+        /// <param name="outer">Fully dark from here on.</param>
+        public void SetHole(Vector2 center, float inner, float outer)
+        {
+            if (center == m_Center && Mathf.Approximately(inner, m_Inner) && Mathf.Approximately(outer, m_Outer)) return;
+            m_Center = center;
+            m_Inner = inner;
+            m_Outer = Mathf.Max(inner, outer);
+            SetVerticesDirty();
+        }
+
+        protected override void OnPopulateMesh(VertexHelper vh)
+        {
+            vh.Clear();
+            Color32 dark = color;
+            Color32 clear = new Color(color.r, color.g, color.b, 0f);
+            for (int i = 0; i <= Segments; i++)
+            {
+                float angle = i / (float)Segments * Mathf.PI * 2f;
+                var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                vh.AddVert(m_Center + dir * m_Inner, clear, Vector2.zero);
+                vh.AddVert(m_Center + dir * m_Outer, dark, Vector2.zero);
+                vh.AddVert(m_Center + dir * Far, dark, Vector2.zero);
+            }
+            for (int i = 0; i < Segments; i++)
+            {
+                int a = i * 3, b = a + 3;
+                if (m_Outer > m_Inner)
+                {
+                    vh.AddTriangle(a, a + 1, b + 1);
+                    vh.AddTriangle(a, b + 1, b);
+                }
+                vh.AddTriangle(a + 1, a + 2, b + 2);
+                vh.AddTriangle(a + 1, b + 2, b + 1);
+            }
+        }
+    }
+
+    /// <summary>Small white shapes drawn in code for the tutorial overlay (no art files needed).</summary>
+    public static class CoachArt
+    {
+        static Sprite s_Triangle, s_Pill;
+
+        /// <summary>A rounded triangle pointing down.</summary>
+        public static Sprite Triangle()
+        {
+            if (s_Triangle != null) return s_Triangle;
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.HideAndDontSave };
+            var px = new Color32[n * n];
+            // Three corner discs and the triangle between them: distance to the triangle, minus a corner radius.
+            Vector2 a = new Vector2(12f, 50f), b = new Vector2(52f, 50f), c = new Vector2(32f, 14f);
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    var p = new Vector2(x + 0.5f, y + 0.5f);
+                    float d = TriangleDistance(p, a, b, c) - 7f;
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(0.5f - d));
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            s_Triangle = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            return s_Triangle;
+        }
+
+        /// <summary>A white disc that slices into a pill of any width.</summary>
+        public static Sprite Pill()
+        {
+            if (s_Pill != null) return s_Pill;
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.HideAndDontSave };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n * 0.5f, n * 0.5f)) - (n * 0.5f - 1f);
+                    px[y * n + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(0.5f - d));
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            s_Pill = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(31f, 31f, 31f, 31f));
+            return s_Pill;
+        }
+
+        /// <summary>Signed distance from a point to a triangle (negative inside).</summary>
+        static float TriangleDistance(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d = Mathf.Min(SegmentDistance(p, a, b), Mathf.Min(SegmentDistance(p, b, c), SegmentDistance(p, c, a)));
+            bool s1 = Cross(b - a, p - a) < 0f, s2 = Cross(c - b, p - b) < 0f, s3 = Cross(a - c, p - c) < 0f;
+            return s1 == s2 && s2 == s3 ? -d : d;
+        }
+
+        static float SegmentDistance(Vector2 p, Vector2 a, Vector2 b)
+        {
+            Vector2 ab = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
+            return Vector2.Distance(p, a + ab * t);
+        }
+
+        static float Cross(Vector2 u, Vector2 v) { return u.x * v.y - u.y * v.x; }
     }
 }

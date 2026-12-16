@@ -19,4 +19,13 @@ namespace ExpandPuzzle
             if (closed != null) closed();
         }
     }
+
+    /// <summary>
+    /// Sits on a panel so that a tap on its background, title or the gaps between its buttons ends there.
+    /// Without it the click travels up to the parent (the "tap beside the panel" surface) and closes the popup.
+    /// </summary>
+    public class ClickSwallow : MonoBehaviour, IPointerClickHandler
+    {
+        public void OnPointerClick(PointerEventData eventData) { }
+    }
 }

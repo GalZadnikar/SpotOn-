@@ -47,7 +47,7 @@ namespace ExpandPuzzle
                     {
                         body = kingBody, eyes = kingEyes, eyesClosed = kingEyesClosed, crown = kingCrown,
                         ring = tutorialRing, hand = hintHandSprite, bubblePrefab = chatBubblePrefab,
-                        font = ui != null ? ui.font : null, voice = kingVoice
+                        font = ui != null ? ui.font : null, titleFont = ui != null ? ui.titleFont : null, voice = kingVoice
                     });
                 }
                 return m_Coach;
@@ -57,7 +57,7 @@ namespace ExpandPuzzle
         /// <summary>True while the king talks: the board takes no swipes or drags then.</summary>
         bool TutorialBlocksInput()
         {
-            if (m_Coach == null || !m_Coach.IsOpen) return false;
+            if (m_Coach == null || !m_Coach.Blocking) return false;   // a live caption (learn by doing) blocks nothing
             Vector2Int dir;
             bool isRepeat;
             input.TryGetStep(out dir, out isRepeat);   // swallow the swipe that tapped the bubble away
@@ -106,9 +106,10 @@ namespace ExpandPuzzle
             yield return new WaitForSeconds(tutorialDelay);
             for (int i = 0; i < queue.Count; i++)
             {
+                // Learn by doing: no talk to tap through. The caption and the hand start together below.
+                if (queue[i].Live) { guide = queue[i]; continue; }
                 yield return PlayTutorial(queue[i]);
-                if (queue[i].guide != TutorialGoal.None && !m_Coach.Skipped) guide = queue[i];
-                if (m_Coach.Skipped)
+                if (m_Coach != null && m_Coach.Skipped)
                 {
                     // Skip ends this level's tutorials; they all count as seen.
                     for (int j = i + 1; j < queue.Count; j++) Tutorials.MarkSeen(queue[j]);
@@ -131,13 +132,14 @@ namespace ExpandPuzzle
             {
                 while (!m_Solved && (m_Moves == 0 || m_Guide != null || m_BoosterBusy || m_Aiming || (m_Coach != null && m_Coach.IsOpen)))
                     yield return null;
+                later.RemoveAll(Tutorials.Seen);   // a dead end may have brought the button out already
                 if (!m_Solved)
                 {
                     yield return new WaitForSeconds(0.35f);
                     for (int i = 0; i < later.Count && !m_Solved; i++)
                     {
                         yield return PlayTutorial(later[i]);
-                        if (m_Coach.Skipped)
+                        if (m_Coach != null && m_Coach.Skipped)
                         {
                             for (int j = i + 1; j < later.Count; j++) Tutorials.MarkSeen(later[j]);
                             break;
@@ -158,6 +160,14 @@ namespace ExpandPuzzle
                 sound.Play(sound.boosterRefill);
                 Haptics.Light();
                 yield return new WaitForSeconds(0.6f);
+            }
+            if (def.lines == null || def.lines.Length == 0)
+            {
+                // No talk (step back): the button popped in, a short banner names it.
+                if (m_Bar != null && def.booster.HasValue && !string.IsNullOrEmpty(def.unlockedText))
+                    m_Bar.Toast(def.booster.Value, Boosters.Title(def.booster.Value) + " unlocked!", def.unlockedText, 2.6f);
+                Tutorials.MarkSeen(def);
+                yield break;
             }
             bool finished = false;
             Coach.Play(def.lines, ResolveFocus, () => finished = true);
@@ -200,7 +210,37 @@ namespace ExpandPuzzle
         void StartGuide(TutorialDef def)
         {
             m_Guide = def;
+            if (def.Live) Coach.PlayLive(def.lines, ResolveFocus);   // the king's caption; the hand shows the move
             Guide();
+        }
+
+        /// <summary>A live tutorial counts as seen once the player has done the thing (not when they only read about it).</summary>
+        void FinishLive(TutorialDef def, bool reached)
+        {
+            if (def == null || !def.Live) return;
+            if (reached) Tutorials.MarkSeen(def);
+            if (m_Coach != null) m_Coach.CloseLive();
+        }
+
+        /// <summary>The level is solved (by a move or a booster): a running live tutorial is done.</summary>
+        void TutorialOnSolved()
+        {
+            FinishLive(m_Guide, true);
+        }
+
+        /// <summary>Moves a live caption on when the player has done what its line asks for (slide, pump).</summary>
+        void AdvanceLiveCaption(StepResult r)
+        {
+            if (m_Guide == null || !m_Guide.Live || m_Coach == null) return;
+            int line = m_Coach.LiveLine;
+            while (line >= 0 && line < m_Guide.lines.Length - 1)
+            {
+                TutorialUntil until = m_Guide.lines[line].until;
+                bool done = until == TutorialUntil.Move || (until == TutorialUntil.Pump && r.kind == StepKind.Pump);
+                if (!done) break;
+                m_Coach.AdvanceLive();
+                line++;
+            }
         }
 
         /// <summary>Shows the next moves of a shortest solution from where the blob is now: arrows and the hand.</summary>
@@ -217,6 +257,7 @@ namespace ExpandPuzzle
 
         void StopGuide()
         {
+            FinishLive(m_Guide, false);   // (already closed when the goal was reached)
             m_Guide = null;
             ClearHint();
             ClearBlockHint();
@@ -225,6 +266,7 @@ namespace ExpandPuzzle
         /// <summary>The goal was reached: the hand goes away and the king hands over.</summary>
         void HandOver(TutorialDef def)
         {
+            FinishLive(def, true);
             StopGuide();
             if (m_Solved || string.IsNullOrEmpty(def.handOver)) return;
             Coach.Play(new[] { new TutorialLine(def.handOver) }, ResolveFocus, null);
@@ -234,6 +276,7 @@ namespace ExpandPuzzle
         {
             if (m_Guide == null) return;
             if (m_Solved) { m_Guide = null; return; }
+            AdvanceLiveCaption(r);
             if (GoalReached(m_Guide.guide, r))
             {
                 if (m_Guide.guide == TutorialGoal.Shape) { StopGuide(); return; }   // training board: the booster part follows

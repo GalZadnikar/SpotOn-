@@ -279,8 +279,9 @@ namespace ExpandPuzzle
             }
             if (starEffectAnchor != null && starEffectAnchor.parent != winBanner) starEffectAnchor.anchoredPosition += new Vector2(0f, extra * 0.5f - 6f);
 
-            m_ReplayButton = WinButton("Replay", "↻  Replay", secondaryButton, Ink, new Vector2(-148f, 34f), 244f, card);
-            m_NextButton = WinButton("Next", "Next  ▶", primaryButton, Color.white, new Vector2(132f, 34f), 284f, card);
+            // Plain words: the arrow glyphs are not in the game's fonts.
+            m_ReplayButton = WinButton("Replay", "Replay", secondaryButton, Ink, new Vector2(-148f, 34f), 244f, card);
+            m_NextButton = WinButton("Next", "Next", primaryButton, Color.white, new Vector2(132f, 34f), 284f, card);
             m_ReplayRt = (RectTransform)m_ReplayButton.transform;
             m_NextRt = (RectTransform)m_NextButton.transform;
             m_ReplayButton.onClick.AddListener(() => { if (ReplayClicked != null) ReplayClicked(); });
@@ -324,9 +325,9 @@ namespace ExpandPuzzle
             var label = new GameObject("Label", typeof(RectTransform));
             label.transform.SetParent(rt, false);
             var t = label.AddComponent<Text>();
-            t.font = UiFont;
-            t.fontSize = 40;
-            t.fontStyle = FontStyle.Bold;
+            t.font = TitleFont;
+            t.fontSize = 46;
+            t.fontStyle = titleFont != null ? FontStyle.Normal : FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = textColor;
             t.text = text;

@@ -18,15 +18,21 @@ namespace ExpandPuzzle
     /// </summary>
     public enum TutorialGoal { None, Solve, Pump, ColorPump, MovableWall, Loose, Trap, Linked, Shape }
 
+    /// <summary>Learning by doing: what the player has to do before a live caption moves on to its next line.</summary>
+    public enum TutorialUntil { Goal, Move, Pump }
+
     public struct TutorialLine
     {
         public string text;
         public TutorialFocus focus;
+        /// <summary>Live captions only (see <see cref="TutorialDef.Live"/>): the line stays until this has happened.</summary>
+        public TutorialUntil until;
 
-        public TutorialLine(string text, TutorialFocus focus = TutorialFocus.None)
+        public TutorialLine(string text, TutorialFocus focus = TutorialFocus.None, TutorialUntil until = TutorialUntil.Goal)
         {
             this.text = text;
             this.focus = focus;
+            this.until = until;
         }
     }
 
@@ -54,6 +60,13 @@ namespace ExpandPuzzle
         /// <summary>Shown in the booster banner ("Bomb unlocked!") when the real level comes back.</summary>
         public string unlockedText;
         public bool IsPractice { get { return practiceRows != null && practiceRows.Length > 0; } }
+
+        /// <summary>
+        /// Learn by doing: the king's lines are a caption while the hand shows the moves and the player makes them.
+        /// Nothing is blocked and nothing needs a tap; a line changes when the player has done what it says.
+        /// (Before, the king said "swipe" while the board was locked and a swipe only closed his bubble.)
+        /// </summary>
+        public bool Live { get { return guide != TutorialGoal.None && !IsPractice; } }
 
         // ---- booster used on the real level (star shower on the first forbidden level).
         /// <summary>After the talk the board is locked and the hand taps the booster until the player uses it (free).</summary>
@@ -89,8 +102,10 @@ namespace ExpandPuzzle
             id = "basics",
             lines = new[]
             {
-                new TutorialLine("Hi, I'm " + Gold + KingName + End + "! " + Coral + "Swipe" + End + " to slide your blob.", TutorialFocus.Blob),
-                new TutorialLine("Push into a " + Coral + "pump" + End + " to grow, then cover every dot. Follow my hand!", TutorialFocus.Pump),
+                // Each line waits for the player to do it: slide, then pump, then finish the level.
+                new TutorialLine("Hi, I'm " + Gold + KingName + End + "! " + Coral + "Swipe" + End + " to slide your blob.", TutorialFocus.Blob, TutorialUntil.Move),
+                new TutorialLine("Push into the " + Coral + "pump" + End + " to grow!", TutorialFocus.Pump, TutorialUntil.Pump),
+                new TutorialLine("Now cover " + Coral + "every dot" + End + "!", TutorialFocus.Target),
             },
             guide = TutorialGoal.Solve
         };
@@ -180,10 +195,10 @@ namespace ExpandPuzzle
             needsBoosters = true,
             booster = BoosterType.StepBack,
             afterFirstMove = true,
-            lines = new[]
-            {
-                new TutorialLine(Gold + "Step back" + End + " undoes your last move - the move count too.", TutorialFocus.BoosterStepBack),
-            }
+            // No talk: the arrow icon says it, and a speech bubble right after the player's first move only got
+            // in the way. The button pops in with a short banner; a dead end points at it too (GameManager.DeadEnd.cs).
+            lines = new TutorialLine[0],
+            unlockedText = "Takes your last move back."
         };
 
         // Star shower: handed over on the first level with forbidden tiles and used right there (forced, free).

@@ -172,8 +172,10 @@ namespace ExpandPuzzle
             var fitter = panelGo.AddComponent<ContentSizeFitter>();
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            Text titleText = MenuText(panel, title, 38, TextAnchor.MiddleCenter);
+            Text titleText = MenuText(panel, title, 44, TextAnchor.MiddleCenter);
             titleText.name = "Title";
+            titleText.font = TitleFont;
+            if (titleFont != null) titleText.fontStyle = FontStyle.Normal;
             titleText.color = new Color(0.3f, 0.36f, 0.4f, 1f);
             titleText.gameObject.AddComponent<LayoutElement>().preferredHeight = 54f;
 
@@ -241,6 +243,15 @@ namespace ExpandPuzzle
                 FitOverlay(m_DebugRoot, m_DebugPanel);
                 FitOverlay(m_SettingsRoot, m_SettingsPanel);
             }
+        }
+
+        /// <summary>The restart button's icon hops: "this is the way out" (dead end).</summary>
+        public void NudgeRestart()
+        {
+            if (restartButton == null || !restartButton.gameObject.activeInHierarchy) return;
+            // The icon, not the button: PressScale owns the button's own scale.
+            RectTransform icon = restartButton.transform.childCount > 0 ? restartButton.transform.GetChild(0) as RectTransform : null;
+            if (icon != null) PunchRect(icon);
         }
 
         void PunchRect(RectTransform rect)

@@ -140,6 +140,21 @@ namespace ExpandPuzzle
             PressScale.Pressed += OnButtonPressed;
         }
 
+        /// <summary>Debug panel: wipes everything the game has saved and starts again at the first level.</summary>
+        void ResetAllProgress()
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
+            Boosters.Add(BoosterType.Hint, 0);   // nothing added: tells the bar and the shop that the counts changed
+            if (ui != null)
+            {
+                ui.CloseMenus();
+                ui.SetScore(0);
+            }
+            LoadLevel(0, true);
+            if (ui != null) ui.RefreshPicker();
+        }
+
         void OnButtonPressed()
         {
             sound.Play(sound.click);
@@ -197,6 +212,8 @@ namespace ExpandPuzzle
 #endif
                 if (fx != null)
                     ui.AddDebugToggle("Star particles on win", () => fx.starParticlesOnWin, () => fx.starParticlesOnWin = !fx.starParticlesOnWin);
+                // Testers: back to a fresh install (stars, tutorials, boosters, skin and settings), then level 1.
+                ui.AddDebugToggle("Reset all progress", () => false, ResetAllProgress);
             }
             SetupBoosters();
             SetupTutorials();
@@ -333,11 +350,14 @@ namespace ExpandPuzzle
             RefreshFeedback(false);
             m_Blob.DropIn();
             m_Board.Ripple(m_Head, 0.06f, 16f);
-            sound.Play(sound.levelStart);
+            // Not on the very first board of a session: a sound before the player has done anything reads as a glitch.
+            if (s_LevelsBuilt++ > 0) sound.Play(sound.levelStart, 1f, 0.7f);
+            DeadEndClear();
             BoostersAfterLevelBuilt();
             TutorialsAfterLevelBuilt();
         }
 
+        static int s_LevelsBuilt;   // boards built since the app started
         int m_PumpStreak;    // pump presses in a row: each one sounds a little higher
         int m_LastStars = 3;
 
@@ -457,8 +477,9 @@ public bool Step(Vector2Int dir, bool isRepeat)
                 else m_Blob.Startle();   // everything that grew went straight into a trap
                 m_PumpStreak++;
                 float rise = 1f + sound.pumpPitchStep * Mathf.Min(m_PumpStreak - 1, 10);
-                sound.Play(sound.pump, rise);
-                sound.Play(sound.grow, rise);
+                // Two sounds on the most frequent action: each a bit quieter, so together they are not the loudest thing in the game.
+                sound.Play(sound.pump, rise, 0.7f);
+                sound.Play(sound.grow, rise, 0.7f);
                 Haptics.Medium();
                 GrowPops(r.added);
                 GrowPops(r.merged);
@@ -468,6 +489,7 @@ public bool Step(Vector2Int dir, bool isRepeat)
             AfterChange();
             HintAfterStep(dir);
             TutorialAfterStep(r);
+            DeadEndAfterChange();   // stuck? (GameManager.DeadEnd.cs)
             return true;
         }
 
@@ -717,6 +739,7 @@ public bool Step(Vector2Int dir, bool isRepeat)
             PiecesAfterUndo(snap.pieces);
             BoostersAfterUndo();
             TutorialAfterUndo();
+            DeadEndAfterChange();
         }
     }
 }

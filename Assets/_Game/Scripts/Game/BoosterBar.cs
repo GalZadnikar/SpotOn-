@@ -517,10 +517,15 @@ namespace ExpandPuzzle
                 }
                 case BoosterType.Clear:
                 {
-                    // One big four-point star and two small ones.
-                    float d = Star(p, new Vector2(-0.08f, -0.06f), 0.78f);
-                    d = Mathf.Min(d, Star(p, new Vector2(0.62f, 0.6f), 0.3f));
-                    return Mathf.Min(d, Star(p, new Vector2(0.6f, -0.62f), 0.2f));
+                    // A shooting star: a five-point star falling to the lower left, three streaks behind it.
+                    // (The four-point sparkles it used to be read as an "AI" button.)
+                    Vector2 q = p - new Vector2(-0.3f, -0.28f);
+                    float turn = 18f * Mathf.Deg2Rad, s = Mathf.Sin(turn), co = Mathf.Cos(turn);
+                    q = new Vector2(q.x * co - q.y * s, q.x * s + q.y * co);
+                    float d = Star5(q, 0.6f, 0.47f) - 0.045f;
+                    d = Mathf.Min(d, Segment(p, new Vector2(0.3f, 0.3f), new Vector2(0.8f, 0.8f), 0.07f));
+                    d = Mathf.Min(d, Segment(p, new Vector2(-0.02f, 0.5f), new Vector2(0.36f, 0.88f), 0.055f));
+                    return Mathf.Min(d, Segment(p, new Vector2(0.5f, -0.02f), new Vector2(0.88f, 0.36f), 0.055f));
                 }
                 default:
                 {
@@ -552,6 +557,21 @@ namespace ExpandPuzzle
             Vector2 pa = p - a, ba = b - a;
             float h = Mathf.Clamp01(Vector2.Dot(pa, ba) / ba.sqrMagnitude);
             return (pa - ba * h).magnitude - r;
+        }
+
+        /// <summary>A regular five-point star, one point up. <paramref name="inner"/>: how deep the notches go (0..1).</summary>
+        static float Star5(Vector2 p, float r, float inner)
+        {
+            var k1 = new Vector2(0.809016994f, -0.587785252f);
+            var k2 = new Vector2(-k1.x, k1.y);
+            p.x = Mathf.Abs(p.x);
+            p -= 2f * Mathf.Max(Vector2.Dot(k1, p), 0f) * k1;
+            p -= 2f * Mathf.Max(Vector2.Dot(k2, p), 0f) * k2;
+            p.x = Mathf.Abs(p.x);
+            p.y -= r;
+            Vector2 ba = inner * new Vector2(-k1.y, k1.x) - new Vector2(0f, 1f);
+            float h = Mathf.Clamp(Vector2.Dot(p, ba) / Vector2.Dot(ba, ba), 0f, r);
+            return (p - ba * h).magnitude * Mathf.Sign(p.y * ba.x - p.x * ba.y);
         }
 
         /// <summary>A four-point star with curved-in sides (not an exact distance, but close enough for a clean edge).</summary>

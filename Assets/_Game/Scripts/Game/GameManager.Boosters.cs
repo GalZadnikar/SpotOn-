@@ -128,6 +128,8 @@ namespace ExpandPuzzle
 
         void BoostersOnSolved()
         {
+            TutorialOnSolved();
+            DeadEndClear();
             if (m_Aiming) CancelAim();
             ClearHint();
             if (m_Bar != null) m_Bar.SetVisible(false);
@@ -470,6 +472,7 @@ namespace ExpandPuzzle
                 BoostersOnSolved();
                 StartCoroutine(WinRoutine());
             }
+            else DeadEndAfterChange();   // a bomb or the star shower can open a dead end again
         }
 
         Transform BuildProjectile(BoosterType type)

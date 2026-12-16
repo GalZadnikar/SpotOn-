@@ -19,6 +19,8 @@ namespace ExpandPuzzle
         }
 
         [Range(0f, 1f)] public float masterVolume = 0.8f;
+        [Tooltip("All game sounds (not the music) are turned down by this. Testers found them too loud next to the music.")]
+        [Range(0f, 1f)] public float effectsVolume = 0.6f;
 
         [Header("Background music")]
         [Tooltip("Tracks played one after another in random order. Leave empty for no music.")]
@@ -221,7 +223,7 @@ namespace ExpandPuzzle
 
             float jitter = sound.pitchJitter > 0f ? Random.Range(-sound.pitchJitter, sound.pitchJitter) : 0f;
             source.pitch = Mathf.Clamp(sound.pitch * pitchScale * (1f + jitter), 0.3f, 3f);
-            source.volume = Mathf.Clamp01(sound.volume * volumeScale * masterVolume);
+            source.volume = Mathf.Clamp01(sound.volume * volumeScale * masterVolume * effectsVolume);
             source.clip = sound.clip;
             source.Play();
         }
